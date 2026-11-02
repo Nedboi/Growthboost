@@ -214,6 +214,9 @@ Route::middleware(['auth:web'])->prefix('user')->name('user.')->group(function (
         Route::post('/ai', [\App\Http\Controllers\User\WhatsAppSettingsController::class, 'updateAiPreferences'])->name('ai.update');
         Route::get('/conversations', [\App\Http\Controllers\User\WhatsAppSettingsController::class, 'conversations'])->name('conversations');
         Route::get('/inbox', [\App\Http\Controllers\User\WhatsAppSettingsController::class, 'inbox'])->name('inbox');
+        Route::get('/templates', [\App\Http\Controllers\User\WhatsAppSettingsController::class, 'templates'])->name('templates');
+        Route::post('/templates', [\App\Http\Controllers\User\WhatsAppSettingsController::class, 'createTemplate'])->name('templates.create');
+        Route::post('/templates/sync', [\App\Http\Controllers\User\WhatsAppSettingsController::class, 'syncTemplates'])->name('templates.sync');
         Route::post('/conversations/{conversationId}/takeover', [\App\Http\Controllers\User\WhatsAppSettingsController::class, 'takeOver'])->name('conversations.takeover');
         Route::post('/conversations/{conversationId}/resume', [\App\Http\Controllers\User\WhatsAppSettingsController::class, 'resumeAi'])->name('conversations.resume');
         Route::get('/conversations/{conversationId}', [\App\Http\Controllers\User\WhatsAppSettingsController::class, 'show'])->name('conversations.show');

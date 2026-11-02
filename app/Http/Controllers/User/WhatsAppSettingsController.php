@@ -458,9 +458,137 @@ class WhatsAppSettingsController extends Controller
             : back()->with('success', translate($successMessage));
     }
 
-    /** Safe projection: NEVER exposes raw secrets (masked only). */
-    protected function presentConnection(TenantWhatsappSettings $connection): array
+    /**
+     * Phase 9: Template Management — list tenant's WhatsApp templates.
+     * Templates are owned by WhatsJet (Meta); GrowthBoost maintains a
+     * tenant-scoped local projection and syncs via the IntegrationGateway.
+     */
+    public function templates(Request $request)
     {
+        $tenant = auth_user('web')->tenant;
+
+        $integration = GrowthBoostWhatsappIntegration::where('tenant_id', $tenant->id)
+            ->where('connection_status', 'active')
+            ->first();
+
+        $templates = [];
+        $syncStatus = 'unknown';
+
+        if ($integration) {
+            $gateway = app(\App\Services\WhatsJet\IntegrationGateway::class);
+            $result = $gateway->getTemplates($tenant);
+
+            if ($result['success']) {
+                $templates = $result['data'] ?? [];
+                $syncStatus = 'synced';
+            } else {
+                $syncStatus = 'failed';
+            }
+        }
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'templates' => $templates,
+                'sync_status' => $syncStatus,
+            ]);
+        }
+
+        return view('user.whatsapp.templates', [
+            'templates' => $templates,
+            'syncStatus' => $syncStatus,
+            'integration' => $integration,
+            'meta_data' => ['title' => translate('WhatsApp Templates')],
+        ]);
+    }
+
+    /**
+     * Phase 9: Create/submit a WhatsApp template for Meta approval via WhatsJet.
+     */
+    public function createTemplate(Request $request)
+    {
+        $tenant = auth_user('web')->tenant;
+
+        $validator = Validator::make($request->all(), [
+            'template_name' => 'required|string|max:191',
+            'language' => 'required|string|max:10',
+            'category' => 'required|string|in:MARKETING,UTILITY,AUTHENTICATION',
+            'body_content' => 'required|string',
+            'header_content' => 'nullable|string',
+            'footer_content' => 'nullable|string',
+            'buttons' => 'nullable|array',
+        ]);
+
+        if ($validator->fails()) {
+            return $request->expectsJson()
+                ? response()->json(['errors' => $validator->errors()], 422)
+                : back()->withErrors($validator);
+        }
+
+        $integration = GrowthBoostWhatsappIntegration::where('tenant_id', $tenant->id)
+            ->where('connection_status', 'active')
+            ->first();
+
+        if (! $integration) {
+            return $request->expectsJson()
+                ? response()->json(['error' => 'WhatsApp not connected'], 403)
+                : back()->with('error', translate('Connect WhatsApp first.'));
+        }
+
+        $gateway = app(\App\Services\WhatsJet\IntegrationGateway::class);
+        $result = $gateway->createTemplate($tenant, [
+            'template_name' => $request->string('template_name'),
+            'language' => $request->string('language'),
+            'category' => $request->string('category'),
+            'body_content' => $request->string('body_content'),
+            'header_content' => $request->string('header_content'),
+            'footer_content' => $request->string('footer_content'),
+            'buttons' => $request->array('buttons'),
+        ]);
+
+        if ($result['success']) {
+            return $request->expectsJson()
+                ? response()->json(['status' => 'submitted', 'data' => $result['data']])
+                : back()->with('success', translate('Template submitted for approval.'));
+        }
+
+        return $request->expectsJson()
+            ? response()->json(['error' => $result['message'] ?? 'Template submission failed'], 422)
+            : back()->with('error', translate($result['message'] ?? 'Template submission failed.'));
+    }
+
+    /**
+     * Phase 9: Synchronize templates from WhatsJet.
+     */
+    public function syncTemplates(Request $request)
+    {
+        $tenant = auth_user('web')->tenant;
+
+        $integration = GrowthBoostWhatsappIntegration::where('tenant_id', $tenant->id)
+            ->where('connection_status', 'active')
+            ->first();
+
+        if (! $integration) {
+            return response()->json(['error' => 'WhatsApp not connected'], 403);
+        }
+
+        $gateway = app(\App\Services\WhatsJet\IntegrationGateway::class);
+        $result = $gateway->getTemplates($tenant);
+
+        if ($result['success']) {
+            return response()->json([
+                'status' => 'synced',
+                'templates' => $result['data'] ?? [],
+            ]);
+        }
+
+        return response()->json([
+            'status' => 'failed',
+            'error' => $result['message'] ?? 'Sync failed.',
+        ], 422);
+    }
+
+    /** Safe projection: NEVER exposes raw secrets (masked only). */
+    protected function presentConnection(TenantWhatsappSettings $connection): array    {
         return [
             'id' => $connection->id,
             'phone_id' => $connection->phone_id,
