@@ -657,6 +657,18 @@ Route::middleware([
             Route::post('install/update', 'installUpdate')->name('install.update');
         });
 
+        /** WhatsApp Provisioning Centre */
+        Route::controller(\App\Http\Controllers\Admin\WhatsAppProvisioningController::class)
+            ->name('whatsapp.')->prefix('whatsapp/')->group(function () {
+            Route::get('/', 'index')->name('provisioning');
+            Route::get('/{integration}', 'show')->name('show');
+            Route::post('/{integration}/activate', 'activate')->name('activate');
+            Route::post('/{integration}/suspend', 'suspend')->name('suspend');
+            Route::post('/{integration}/disconnect', 'disconnect')->name('disconnect');
+            Route::post('/{integration}/retry', 'retry')->name('retry');
+            Route::post('/{integration}/resync', 'resync')->name('resync');
+            Route::get('/{integration}/health', 'health')->name('health');
+        });
 
 
     });
