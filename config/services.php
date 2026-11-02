@@ -43,6 +43,15 @@ return [
         'api_key' => env('WHATJET_API_KEY'),
         'webhook_secret' => env('WHATJET_WEBHOOK_SECRET'),
         'timeout' => (int) env('WHATJET_TIMEOUT', 30),
+        'retries' => [
+            'max' => (int) env('WHATJET_RETRIES_MAX', 2),
+            'backoff_ms' => (int) env('WHATJET_RETRIES_BACKOFF_MS', 400),
+        ],
+        'timeouts' => [
+            'connect' => (int) env('WHATJET_TIMEOUT_CONNECT', 5),
+            'request' => (int) env('WHATJET_TIMEOUT_REQUEST', 30),
+            'provisioning' => (int) env('WHATJET_TIMEOUT_PROVISIONING', 120),
+        ],
     ],
 
     /*
