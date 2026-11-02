@@ -2,10 +2,10 @@
 
 namespace App\Services\AI\Workforce;
 
+use App\Models\GrowthBoostWhatsappIntegration;
 use App\Models\Tenant;
-use App\Models\TenantWhatsappSettings;
+use App\Services\WhatsJet\IntegrationGateway;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
@@ -13,11 +13,18 @@ use Illuminate\Support\Str;
  * WhatsAppSender
  *
  * Single tenant-scoped WhatsApp egress point for the whole AI workforce.
- * Resolves the tenant's own connected WhatsApp settings (never another
- * tenant's), applies retry/backoff and returns a normalized result.
+ * Resolves the tenant's own connected WhatsApp integration (never another
+ * tenant's), routes all outbound messages through the WhatsJet Integration
+ * Gateway (not direct Meta Graph API), applies retry/backoff and returns
+ * a normalized result.
  *
- * Credentials are read from TenantWhatsappSettings (encrypted at rest via
- * EncryptsAttributes) — never from the legacy ConnectedWebsite store.
+ * WhatsJet becomes the credential owner — GrowthBoost stores only
+ * identifiers + metadata in growthboost_whatsapp_integrations.
+ *
+ * Public interface is unchanged: send(Tenant, phone, message) -> array.
+ * All existing AI workers (CartRecovery, Referral, Reengagement,
+ * BackInStock, PriceDrop, FeedbackRecovery) continue to call this class
+ * without modification.
  */
 class WhatsAppSender
 {
@@ -27,63 +34,43 @@ class WhatsAppSender
             return ['success' => false, 'error' => 'no_phone'];
         }
 
-        $connection = TenantWhatsappSettings::where('tenant_id', $tenant->id)
-            ->where('phone_id', '!=', '')
-            ->where('is_connected', true)
-            ->where('verification_status', 'verified')
-            ->where('onboarding_state', 'ready')
+        $integration = GrowthBoostWhatsappIntegration::where('tenant_id', $tenant->id)
+            ->where('phone_number_id', '!=', '')
+            ->where('connection_status', 'active')
             ->first();
 
-        if (!$connection) {
+        if (!$integration) {
             return ['success' => false, 'error' => 'whatsapp_not_connected'];
         }
 
-        $accessToken = $connection->access_token;
-        $phoneId = $connection->phone_id;
+        $gateway = app(IntegrationGateway::class);
 
-        if (!$accessToken || !$phoneId) {
-            return ['success' => false, 'error' => 'whatsapp_credentials_missing'];
-        }
+        $result = $gateway->sendMessage($tenant, [
+            'phone_number' => $phone,
+            'message_body' => $message,
+            'message_type' => 'text',
+        ]);
 
-        $apiVersion = config('services.whatsapp.api_version', 'v22.0');
-
-        try {
-            $response = Http::retry(2, 500)
-                ->timeout(20)
-                ->withHeaders([
-                    'Authorization' => 'Bearer ' . $accessToken,
-                    'Content-Type' => 'application/json',
-                ])
-                ->post("https://graph.facebook.com/{$apiVersion}/{$phoneId}/messages", [
-                    'messaging_product' => 'whatsapp',
-                    'to' => $phone,
-                    'text' => ['body' => $message],
-                ]);
-
-            if ($response->successful()) {
-                $json = $response->json();
-                $messageId = $json['messages'][0]['id'] ?? null;
-
-                $this->recordOutbound($tenant, $phone, $message, $messageId);
-
-                return ['success' => true, 'response' => $json, 'message_id' => $messageId];
-            }
-
-            Log::channel('ai')->warning('WhatsApp send failed', [
+        if (! $result['success']) {
+            Log::channel('ai')->warning('WhatsApp send failed via WhatsJet', [
                 'tenant_id' => $tenant->id,
-                'status' => $response->status(),
-                'body' => substr((string) $response->body(), 0, 500),
+                'error' => $result['message'],
             ]);
 
-            return ['success' => false, 'error' => 'api_error', 'status' => $response->status()];
-        } catch (\Throwable $e) {
-            Log::channel('ai')->warning('WhatsApp send exception', [
-                'tenant_id' => $tenant->id,
-                'error' => $e->getMessage(),
-            ]);
-
-            return ['success' => false, 'error' => 'network_error'];
+            return ['success' => false, 'error' => 'api_error', 'message' => $result['message']];
         }
+
+        $data = $result['data'] ?? [];
+        $messageId = $data['provider_message_id'] ?? null;
+
+        $this->recordOutbound($tenant, $phone, $message, $messageId);
+
+        return [
+            'success' => true,
+            'response' => $data,
+            'message_id' => $messageId,
+            'provider' => 'whatjet',
+        ];
     }
 
     /**
@@ -118,6 +105,7 @@ class WhatsAppSender
                 'message_id' => $messageId,
                 'type' => 'text',
                 'thread_id' => $thread?->id,
+                'provider' => 'whatjet',
             ]),
             'created_at' => now(),
         ]);

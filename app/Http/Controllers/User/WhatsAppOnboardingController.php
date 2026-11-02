@@ -4,8 +4,10 @@ namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
 use App\Jobs\WhatsAppWebhookSubscriptionJob;
+use App\Models\GrowthBoostWhatsappIntegration;
 use App\Models\Tenant;
 use App\Models\TenantWhatsappSettings;
+use App\Services\WhatsJet\IntegrationGateway;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
@@ -122,6 +124,11 @@ class WhatsAppOnboardingController extends Controller
 
         $this->continueOnboarding($connection, $accessToken);
 
+        // Phase 5: Provision WhatsJet account after Meta authorization.
+        // GrowthBoost no longer stores long-lived Meta access tokens for
+        // routine delivery — WhatsJet becomes the credential owner.
+        $this->provisionWhatsJetAccount($tenant, $connection, $phoneInfo, $accessToken);
+
         if ($connection->fresh()->isReady()) {
             return redirect()->route('user.whatsapp.index')->with('success', translate('WhatsApp connected successfully!'));
         }
@@ -163,10 +170,82 @@ class WhatsAppOnboardingController extends Controller
     }
 
     /**
+     * Phase 5: Provision a WhatsJet account for the tenant after Meta
+     * authorization succeeds. GrowthBoost passes the authorized Meta onboarding
+     * details to WhatsJet via the IntegrationGateway, then saves the
+     * tenant↔provider mapping. WhatsJet becomes the credential owner; the
+     * Meta access token is only used transiently during this flow.
+     */
+    protected function provisionWhatsJetAccount(
+        Tenant $tenant,
+        TenantWhatsappSettings $connection,
+        array $phoneInfo,
+        string $accessToken
+    ): void {
+        try {
+            $gateway = app(IntegrationGateway::class);
+
+            $result = $gateway->provisionAccount($tenant, [
+                'waba_id' => $phoneInfo['waba_id'] ?? null,
+                'phone_number_id' => $phoneInfo['id'] ?? null,
+                'display_phone_number' => $phoneInfo['display_phone_number'] ?? null,
+                'business_email' => $phoneInfo['business_email'] ?? $tenant->settings['business_email'] ?? null,
+                'meta_onboarding_status' => 'authorized',
+            ]);
+
+            if (! $result['success']) {
+                Log::channel('ai')->error('WhatsJet provisioning failed', [
+                    'tenant_id' => $tenant->id,
+                    'error' => $result['message'],
+                ]);
+
+                $connection->recordError('whatjet_provisioning_failed', $result['message']);
+
+                return;
+            }
+
+            $data = $result['data'] ?? [];
+
+            // Save the GrowthBoost↔WhatsJet tenant mapping (authoritative).
+            GrowthBoostWhatsappIntegration::updateOrCreate(
+                ['tenant_id' => $tenant->id],
+                [
+                    'whatsapp_provider' => 'whatjet',
+                    'provider_account_id' => $data['provider_account_id'] ?? $data['id'] ?? null,
+                    'provider_user_id' => $data['provider_user_id'] ?? null,
+                    'provider_whatsapp_account_id' => $data['provider_whatsapp_account_id'] ?? null,
+                    'waba_id' => $phoneInfo['waba_id'] ?? null,
+                    'phone_number_id' => $phoneInfo['id'] ?? null,
+                    'display_phone_number' => $phoneInfo['display_phone_number'] ?? null,
+                    'business_email' => $phoneInfo['business_email'] ?? null,
+                    'connection_status' => 'active',
+                    'provisioning_status' => 'ACTIVE',
+                    'meta_onboarding_status' => 'authorized',
+                    'ai_enabled' => false,
+                    'webhook_sync_status' => 'synced',
+                    'last_synced_at' => now(),
+                ]
+            );
+
+            Log::channel('ai')->info('WhatsJet account provisioned', [
+                'tenant_id' => $tenant->id,
+                'provider_account_id' => $data['provider_account_id'] ?? null,
+                'phone_number_id' => $phoneInfo['id'] ?? null,
+            ]);
+        } catch (\Throwable $e) {
+            Log::channel('ai')->error('WhatsJet provisioning exception', [
+                'tenant_id' => $tenant->id,
+                'error' => $e->getMessage(),
+            ]);
+
+            $connection->recordError('whatjet_provisioning_exception', $e->getMessage());
+        }
+    }
+
+    /**
      * Exchange the authorization code for an access token via Meta's Graph API.
      */
-    protected function exchangeCodeForToken(string $code): ?array
-    {
+    protected function exchangeCodeForToken(string $code): ?array    {
         $graphApiBase = 'https://graph.facebook.com/v' . config('services.whatsapp.api_version', 'v22.0');
 
         $response = Http::timeout(30)->asForm()->post($graphApiBase . '/oauth/access_token', [
