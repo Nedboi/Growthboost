@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
+use App\Models\GrowthBoostWhatsappIntegration;
 use App\Models\Package;
+use App\Models\Tenant;
 use App\Models\TenantWhatsappSettings;
 use App\Models\WhatsappConversation;
 use App\Services\AI\Workforce\WorkerSettingsService;
@@ -64,6 +66,88 @@ class WhatsAppSettingsController extends Controller
 
         return view('user.whatsapp.index', $data + [
             'meta_data' => ['title' => translate('WhatsApp Sales Agent')],
+        ]);
+    }
+
+    /**
+     * Phase 8: Merchant WhatsApp Inbox — 3-pane layout.
+     *
+     * LEFT: conversation list (unread/open/closed, search).
+     * MIDDLE: message history for the selected conversation.
+     * RIGHT: customer profile, purchase history, AI status, human assignment.
+     *
+     * Everything is tenant-scoped via auth_user('web')->tenant.
+     */
+    public function inbox(Request $request)
+    {
+        $tenant = auth_user('web')->tenant;
+
+        $integration = GrowthBoostWhatsappIntegration::where('tenant_id', $tenant->id)
+            ->where('connection_status', 'active')
+            ->first();
+
+        $threads = WhatsappConversation::where('tenant_id', $tenant->id)
+            ->with('connection:id,phone_id,display_name,business_number')
+            ->orderByDesc('last_message_at')
+            ->paginate(20);
+
+        $selectedThread = null;
+        $messages = collect();
+        $customerProfile = null;
+
+        if ($request->filled('conversation_id')) {
+            $selectedThread = WhatsappConversation::where('tenant_id', $tenant->id)
+                ->find($request->integer('conversation_id'));
+
+            if ($selectedThread) {
+                $phone = preg_replace('/[^0-9+]/', '', (string) $selectedThread->external_customer_phone);
+
+                $messages = DB::table('sales_conversations')
+                    ->where('tenant_id', $tenant->id)
+                    ->where('channel', 'whatsapp')
+                    ->where(function ($q) use ($selectedThread) {
+                        $q->whereJsonContains('metadata->thread_id', (string) $selectedThread->id)
+                          ->orWhereJsonContains('metadata->thread_id', (int) $selectedThread->id);
+                    })
+                    ->orderBy('created_at', 'asc')
+                    ->get()
+                    ->map(function ($m) {
+                        $meta = is_string($m->metadata) ? json_decode($m->metadata, true) : (array) ($m->metadata ?? []);
+                        return [
+                            'id' => $m->id,
+                            'direction' => $meta['direction'] ?? 'outbound',
+                            'message' => $m->message,
+                            'created_at' => $m->created_at,
+                            'message_id' => $meta['message_id'] ?? null,
+                            'message_type' => $meta['type'] ?? 'text',
+                            'media_url' => $meta['media_url'] ?? null,
+                            'thread_id' => $meta['thread_id'] ?? null,
+                        ];
+                    });
+
+                $customerProfile = User::where('tenant_id', $tenant->id)
+                    ->where('phone', $phone)
+                    ->first();
+            }
+        }
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'integration' => $integration?->present(),
+                'threads' => $threads,
+                'selected_thread' => $selectedThread,
+                'messages' => $messages,
+                'customer_profile' => $customerProfile,
+            ]);
+        }
+
+        return view('user.whatsapp.inbox', [
+            'integration' => $integration,
+            'threads' => $threads,
+            'selectedThread' => $selectedThread,
+            'messages' => $messages,
+            'customerProfile' => $customerProfile,
+            'meta_data' => ['title' => translate('WhatsApp Inbox')],
         ]);
     }
 
