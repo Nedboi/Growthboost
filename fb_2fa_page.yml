@@ -1,0 +1,16 @@
+- generic [ref=f9e64]:
+  - generic [ref=f9e66]:
+    - generic [ref=f9e67]: Abel Emmanuel Chinedum • Facebook
+    - heading "Check your WhatsApp messages" [level=2] [ref=f9e68]
+    - generic [ref=f9e70]: Enter the code we sent to your WhatsApp account at **** *** **19.
+  - generic [ref=f9e76]:
+    - generic [ref=f9e77]:
+      - generic [ref=f9e82]:
+        - textbox "Code" [active] [ref=f9e83]
+        - generic: Code
+      - button [aria-hidden] [ref=f9e84]
+    - generic [ref=f9e91]:
+      - text: We can send a new code in
+      - strong [ref=f9e92]: 0:59
+    - button "Continue" [disabled] [ref=f9e95]
+    - button "Try another way" [ref=f9e101] [cursor=pointer]

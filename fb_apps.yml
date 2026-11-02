@@ -1,0 +1,98 @@
+- generic [ref=f35e2]:
+  - generic:
+    - iframe
+  - generic:
+    - iframe
+  - generic:
+    - iframe
+  - generic:
+    - iframe
+  - generic [ref=f35e3]:
+    - generic [ref=f35e9]:
+      - generic [ref=f35e10]:
+        - link [ref=f35e12] [cursor=pointer]:
+          - /url: /?no_redirect=true
+          - img "Meta logo" [ref=f35e14]
+        - tablist [ref=f35e23]:
+          - link "My Apps" [ref=f35e24] [cursor=pointer]:
+            - /url: /apps/
+          - link "Required actions" [ref=f35e28] [cursor=pointer]:
+            - /url: /required-actions/
+          - tab "Docs" [ref=f35e32] [cursor=pointer]
+          - tab "Tools" [ref=f35e38] [cursor=pointer]
+          - tab "Support" [ref=f35e44] [cursor=pointer]
+      - generic [ref=f35e50]:
+        - generic [ref=f35e51]:
+          - generic [ref=f35e52]: Search input
+          - textbox "Search input" [ref=f35e68]:
+            - /placeholder: Search...
+        - link [ref=f35e71] [cursor=pointer]:
+          - /url: "#"
+        - link "Facebook" [ref=f35e76] [cursor=pointer]:
+          - /url: "#"
+          - img "Facebook" [ref=f35e81]
+    - main [ref=f35e82]:
+      - generic [ref=f35e88]:
+        - generic [ref=f35e89]:
+          - generic [ref=f35e90]: Apps
+          - generic [ref=f35e91]:
+            - textbox [ref=f35e106]:
+              - /placeholder: Search by App Name or App ID
+            - link "Create App" [ref=f35e108] [cursor=pointer]:
+              - /url: /apps/creation/?app_creation_source=dfc_my_apps_app_create
+        - generic [ref=f35e113]:
+          - generic [ref=f35e119]:
+            - generic [ref=f35e120]:
+              - heading "Filter by" [level=3] [ref=f35e124]
+              - grid [ref=f35e125]:
+                - row [ref=f35e126]:
+                  - gridcell "All Apps (1)" [ref=f35e127] [cursor=pointer]:
+                    - generic [ref=f35e131]:
+                      - radio "All Apps (1)" [checked] [ref=f35e135]
+                      - generic [ref=f35e138]: All Apps (1)
+                - row [ref=f35e140]:
+                  - gridcell "Archived" [ref=f35e141] [cursor=pointer]:
+                    - generic [ref=f35e145]:
+                      - radio "Archived" [ref=f35e149]
+                      - generic [ref=f35e150]: Archived
+                - row [ref=f35e152]:
+                  - gridcell "Required actions" [ref=f35e153] [cursor=pointer]:
+                    - generic [ref=f35e157]:
+                      - radio "Required actions" [ref=f35e161]
+                      - generic [ref=f35e162]: Required actions
+            - generic [ref=f35e164]:
+              - heading "Business portfolio" [level=4] [ref=f35e165]
+              - link "Clear" [ref=f35e166] [cursor=pointer]:
+                - /url: "#"
+            - generic [ref=f35e167]:
+              - generic [ref=f35e168]: Business portfolio
+              - combobox "Business portfolio No business portfolio selected" [ref=f35e178] [cursor=pointer]:
+                - generic [ref=f35e179]: No business portfolio selected
+          - generic [ref=f35e189]:
+            - generic [ref=f35e192]:
+              - generic [ref=f35e197]:
+                - generic [ref=f35e198]: New app lifecycle tools in Social Technologies MCP
+                - generic [ref=f35e199]: Use your agent to create an app, add a use case and link the app to a business portfolio. These tools are rolling out to developers gradually.
+              - button "Explore docs" [ref=f35e200] [cursor=pointer]
+              - button "Close" [ref=f35e205] [cursor=pointer]
+            - generic [ref=f35e214]:
+              - heading "Admin Apps" [level=2] [ref=f35e216]
+              - generic [ref=f35e223]:
+                - generic [ref=f35e224]:
+                  - link [ref=f35e225] [cursor=pointer]:
+                    - /url: /apps/1317039170500976/dashboard/?business_id=108805230064242
+                  - generic [ref=f35e229]:
+                    - link [ref=f35e231] [cursor=pointer]:
+                      - /url: /apps/1317039170500976/dashboard/?business_id=108805230064242
+                      - heading "RetailAI" [level=3] [ref=f35e232]
+                    - generic [ref=f35e233]:
+                      - generic [ref=f35e234]: App ID
+                      - 'button ": 1317039170500976" [ref=f35e236]'
+                    - generic [ref=f35e239]: "Mode: Live"
+                    - generic [ref=f35e243]:
+                      - text: "Business:"
+                      - link "Re-Plenish Tech" [ref=f35e244] [cursor=pointer]:
+                        - /url: https://business.facebook.com/settings/people?business_id=108805230064242
+                - generic [ref=f35e246]:
+                  - generic [ref=f35e247]: Administrator
+                  - button "Open Dropdown" [ref=f35e253] [cursor=pointer]

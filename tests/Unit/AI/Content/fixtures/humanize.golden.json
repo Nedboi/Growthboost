@@ -1,0 +1,149 @@
+[
+ {
+  "input": {
+   "text": "In today's fast-paced world, businesses must adapt to the ever-evolving landscape of digital transformation. It's not just about leveraging technology; it's about embracing a paradigm shift. Let's dive deep into the transformative power of innovation."
+  },
+  "expected": {
+   "text": "Right now, businesses must adapt to the ever-evolving market of digital transformation. It's not just about using technology; it's about embracing a model shift. Let's get into the big power of innovation.\n",
+   "report": {
+    "invisible": [],
+    "typographic": [],
+    "lexical": [
+     {
+      "find": "in today's fast-paced world",
+      "replace": "right now",
+      "count": 1,
+      "family": "openers"
+     },
+     {
+      "find": "dive deep into",
+      "replace": "get into",
+      "count": 1,
+      "family": "verbs"
+     },
+     {
+      "find": "transformative",
+      "replace": "big",
+      "count": 1,
+      "family": "adjectives"
+     },
+     {
+      "find": "leveraging",
+      "replace": "using",
+      "count": 1,
+      "family": "verbs"
+     },
+     {
+      "find": "landscape",
+      "replace": "market",
+      "count": 1,
+      "family": "nouns"
+     },
+     {
+      "find": "paradigm",
+      "replace": "model",
+      "count": 1,
+      "family": "nouns"
+     }
+    ],
+    "structures": []
+   }
+  }
+ },
+ {
+  "input": {
+   "text": "I lost $18,000 on one missing contract clause in 2023. It was a Tuesday. My accountant found it in March and I still get angry about it. Nobody warns you that the expensive mistake is the one you make while everything is going well."
+  },
+  "expected": {
+   "text": "I lost $18,000 on one missing contract clause in 2023. It was a Tuesday. My accountant found it in March and I still get angry about it. Nobody warns you that the expensive mistake is the one you make while everything is going well.\n",
+   "report": {
+    "invisible": [],
+    "typographic": [],
+    "lexical": [],
+    "structures": []
+   }
+  }
+ },
+ {
+  "input": {
+   "text": "We sell candles. Last month we did $9,400. Before that we did $2,100. The difference was one pricing change and a display I built on a Saturday. If you sell anything handmade, watch the first ten seconds of this."
+  },
+  "expected": {
+   "text": "We sell candles. Last month we did $9,400. Before that we did $2,100. The difference was one pricing change and a display I built on a Saturday. If you sell anything handmade, watch the first ten seconds of this.\n",
+   "report": {
+    "invisible": [],
+    "typographic": [],
+    "lexical": [],
+    "structures": []
+   }
+  }
+ },
+ {
+  "input": {
+   "text": "So, um, hey guys, welcome back to my channel! Today I'm going to show you some really cool candle making stuff that you are definitely going to love. It's going to be so much fun, let's get started!"
+  },
+  "expected": {
+   "text": "So, um, hey guys, welcome back to my channel! Today I'm going to show you some really cool candle making stuff that you are definitely going to love. It's going to be so much fun, let's get started!\n",
+   "report": {
+    "invisible": [],
+    "typographic": [],
+    "lexical": [],
+    "structures": [
+     {
+      "name": "Video preamble (\"in this video I'm going to show you\")",
+      "count": 1,
+      "fix": "Delete it and start at the payoff. The first two seconds decide the whole reel."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "input": {
+   "text": "It's not just a candle. It's a mood. It's a ritual. It's the thing your customers come back for."
+  },
+  "expected": {
+   "text": "It's not just a candle. It's a mood. It's a ritual. It's the thing your customers come back for.\n",
+   "report": {
+    "invisible": [],
+    "typographic": [],
+    "lexical": [],
+    "structures": [
+     {
+      "name": "\"It's not just X, it's Y\"",
+      "count": 1,
+      "fix": "Say the one thing you actually mean. Delete the setup half."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "input": {
+   "text": "short text"
+  },
+  "expected": {
+   "text": "short text\n",
+   "report": {
+    "invisible": [],
+    "typographic": [],
+    "lexical": [],
+    "structures": []
+   }
+  }
+ },
+ {
+  "input": {
+   "text": ""
+  },
+  "expected": {
+   "text": "\n",
+   "report": {
+    "invisible": [],
+    "typographic": [],
+    "lexical": [],
+    "structures": []
+   }
+  }
+ }
+]

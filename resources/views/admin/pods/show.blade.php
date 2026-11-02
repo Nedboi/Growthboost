@@ -1,0 +1,13 @@
+@extends('admin.layouts.master')
+@section('content')
+    <div class="i-card-md">
+        <div class="card-header d-flex justify-content-between align-items-center"><h4 class="card-title">{{ $pod->name }}</h4><a href="{{ route("admin.pods.edit", $pod->id) }}" class="i-btn btn--sm success">Edit</a></div>
+        <div class="card-body">
+            <p class="text-muted">{{ $pod->description }}</p>
+            <p><span class="badge bg-info">{{ $pod->visibility ?? "public" }}</span> <span class="badge bg-secondary">{{ $pod->join_policy ?? "open" }}</span> <span class="badge bg-warning">{{ $pod->status ?? "active" }}</span> <span class="badge bg-light text-dark">{{ $pod->members->count() }} members</span></p>
+            <h5>{{ translate("Members") }}</h5>
+            <div class="table-responsive"><table class="table"><thead><tr><th>User</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead><tbody>@forelse($pod->members as $m)<tr><td>{{ optional($m->user)->name }}<br><small>{{ optional($m->user)->email }}</small></td><td>{{ $m->role }}</td><td>{{ $m->status }}</td><td class="d-flex gap-1 flex-wrap">@if($m->status=="pending")<form method="post" action="{{ route("admin.pods.members.approve", [$pod->id, $m->id]) }}">@csrf<button class="i-btn btn--sm success">Approve</button></form><form method="post" action="{{ route("admin.pods.members.reject", [$pod->id, $m->id]) }}">@csrf<button class="i-btn btn--sm danger">Reject</button></form>@endif<form method="post" action="{{ route("admin.pods.members.role", [$pod->id, $m->id]) }}">@csrf<select name="role">@foreach(["member","moderator","admin"] as $r)<option value="{{ $r }}" {{ $m->role==$r?"selected":"" }}>{{ $r }}</option>@endforeach</select><button class="i-btn btn--sm info">Role</button></form><form method="post" action="{{ route("admin.pods.members.remove", [$pod->id, $m->id]) }}" onsubmit="return confirm("Remove member?")">@csrf<button class="i-btn btn--sm danger">Remove</button></form></td></tr>@empty<tr><td colspan="4">{{ translate("No members.") }}</td></tr>@endforelse</tbody></table></div>
+            <h5 class="mt-4">{{ translate("Recent activity") }}</h5>@forelse($pod->posts as $p)<div class="border rounded p-2 mb-2"><strong>{{ optional($p->user)->name }}</strong> <span class="badge bg-primary">{{ $p->platform ?? "post" }}</span> <small class="text-muted">{{ $p->created_at?->diffForHumans() }}</small><br>{{ \Illuminate\Support\Str::limit($p->preview_text ?? $p->content, 160) }}@if($p->permalink)<br><a href="{{ $p->permalink }}" target="_blank" rel="noopener">View original post</a>@endif</div>@empty<p class="text-muted">{{ translate("No activity yet.") }}</p>@endforelse
+        </div>
+    </div>
+@endsection

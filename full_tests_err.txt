@@ -1,0 +1,37 @@
+
+=== ALL API ROUTES (221) ===
+GET api/ping
+GET api/webhooks/whatsapp
+POST api/webhooks/whatsapp
+GET api/webhooks/social/meta
+POST api/webhooks/social/meta
+POST api/webhooks/social/tiktok
+GET api/user
+GET api/contents
+POST api/contents
+GET api/contents/{content}
+PUT api/contents/{content}
+DELETE api/contents/{content}
+POST api/contents/{content}/adapt
+POST api/contents/{content}/publish
+POST api/contents/{content}/schedule
+GET api/websites/available-connectors
+GET api/websites
+POST api/websites
+GET api/websites/{website}
+PUT api/websites/{website}
+DELETE api/websites/{website}
+POST api/websites/{website}/connect
+POST api/websites/{website}/sync
+POST api/ai/seo-title
+POST api/ai/meta-description
+POST api/ai/product-description
+POST api/ai/blog-content
+POST api/ai/hashtags
+POST api/ai/keywords
+POST api/ai/social-captions
+=== END ===
+
+=== RESPONSE CONTENT ===
+{"status":"ok"}
+=== STATUS: 200

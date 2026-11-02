@@ -1,0 +1,11 @@
+PHPUnit 10.5.40 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.26
+Configuration: C:\xampp\htdocs\GrowthBoost\phpunit.xml
+
+D.............                                                    14 / 14 (100%)
+
+Time: 00:53.819, Memory: 70.00 MB
+
+OK, but there were issues!
+Tests: 14, Assertions: 57, Deprecations: 10.

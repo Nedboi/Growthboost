@@ -1,0 +1,510 @@
+- generic [active] [ref=f14e1]:
+  - generic [ref=f14e5]:
+    - banner:
+      - generic [ref=f14e6]:
+        - generic:
+          - generic:
+            - button [disabled] [aria-hidden]
+        - link "Facebook" [ref=f14e7] [cursor=pointer]:
+          - /url: /
+      - generic [ref=f14e16]:
+        - generic [ref=f14e17]:
+          - generic:
+            - generic:
+              - generic:
+                - button [aria-hidden]
+        - combobox "Search Facebook" [ref=f14e20]
+      - navigation "Facebook" [ref=f14e24]:
+        - list [ref=f14e25]:
+          - listitem [ref=f14e26]:
+            - link "Home" [ref=f14e30] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f14e34]:
+            - link "Reels" [ref=f14e37] [cursor=pointer]:
+              - /url: /reel/?s=tab
+          - listitem [ref=f14e42]:
+            - link "Marketplace" [ref=f14e45] [cursor=pointer]:
+              - /url: /marketplace/?ref=app_tab
+          - listitem [ref=f14e49]:
+            - link "Groups" [ref=f14e52] [cursor=pointer]:
+              - /url: /groups/
+          - listitem [ref=f14e56]:
+            - link "Gaming" [ref=f14e59] [cursor=pointer]:
+              - /url: /gaming/play/?store_visit_source=gaming_tab
+      - navigation "Account Controls and Settings" [ref=f14e65]:
+        - button "Facebook menu" [ref=f14e70] [cursor=pointer]
+        - generic [ref=f14e76]:
+          - button "Messenger, 1 unread" [ref=f14e77] [cursor=pointer]
+          - button [aria-hidden] [ref=f14e80] [cursor=pointer]:
+            - generic [ref=f14e83]:
+              - generic [ref=f14e84]: 1 Unread Chats
+              - generic [aria-hidden] [ref=f14e85]: "1"
+        - generic [ref=f14e89]:
+          - button "Notifications, 7 unread" [ref=f14e90] [cursor=pointer]
+          - button [aria-hidden] [ref=f14e93] [cursor=pointer]:
+            - generic [ref=f14e94]:
+              - generic [ref=f14e95]: Number of unread notifications
+              - generic [aria-hidden] [ref=f14e96]: "7"
+        - button "Account, your profile" [ref=f14e99] [cursor=pointer]:
+          - img "Your profile" [ref=f14e101]
+    - generic [ref=f14e116]:
+      - navigation "Shortcuts" [ref=f14e117]:
+        - generic [ref=f14e120]:
+          - heading "Facebook Menu" [level=2] [ref=f14e121]
+          - generic [ref=f14e123]:
+            - generic [ref=f14e124]:
+              - generic [ref=f14e125]:
+                - list [ref=f14e126]:
+                  - listitem [ref=f14e127]:
+                    - link "Abel Emmanuel Chinedum" [ref=f14e131] [cursor=pointer]:
+                      - /url: https://www.facebook.com/abel.chinedum
+                  - listitem [ref=f14e146]:
+                    - link "Meta AI" [ref=f14e150] [cursor=pointer]:
+                      - /url: https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.meta.ai%2F%3Futm_source%3Dfacebook_bookmarks%26fbclid%3DIwZXh0bgNhZW0CMTAAcGRvZgVicmlkETFhWWJLZU1UT3ZOV1JUbXpMc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABH-Zs1cio0vqm_1xXLK6RnJ9WI8gDz_kH2ibX40nuKcDeG4alw_NnKIoQ1WGl_aem_VYPIsDcUWpfU3n893XZhVQ&h=AUCGqrcSBIX4w3ZHNT7JlhKUAs9jqWpIIwZSG4CV5a9jj-hCjWBIz40SuxOV13lYPnpcWcAzq47QYQaCmatd9_NZyEf-HVDtS5Z59OROew3AJCDxCfJ2zLkiOGAcNz9s-uo
+                  - listitem [ref=f14e162]:
+                    - link "Friends" [ref=f14e166] [cursor=pointer]:
+                      - /url: https://www.facebook.com/friends/
+                  - listitem [ref=f14e178]:
+                    - link "Memories" [ref=f14e182] [cursor=pointer]:
+                      - /url: https://www.facebook.com/onthisday/?source=bookmark
+                  - listitem [ref=f14e194]:
+                    - link "Saved" [ref=f14e198] [cursor=pointer]:
+                      - /url: https://www.facebook.com/saved/?cref=28
+                  - listitem [ref=f14e210]:
+                    - link "Groups" [ref=f14e214] [cursor=pointer]:
+                      - /url: https://www.facebook.com/groups/?ref=bookmarks
+                  - listitem [ref=f14e226]:
+                    - link "Reels" [ref=f14e230] [cursor=pointer]:
+                      - /url: https://www.facebook.com/reel/?s=tab
+                  - listitem [ref=f14e242]:
+                    - link "Marketplace" [ref=f14e246] [cursor=pointer]:
+                      - /url: https://www.facebook.com/marketplace/?ref=bookmark
+                - button "See more explore items" [ref=f14e261] [cursor=pointer]:
+                  - generic [ref=f14e262]: See more
+                - separator [ref=f14e274]
+              - generic [ref=f14e275]:
+                - heading "Your shortcuts" [level=3] [ref=f14e285]
+                - list [ref=f14e288]:
+                  - listitem [ref=f14e289]:
+                    - link "Single mother and single father for marriage" [ref=f14e293] [cursor=pointer]:
+                      - /url: https://www.facebook.com/groups/527946191532882/
+                  - listitem [ref=f14e308]:
+                    - link "Married lesbians in Aba" [ref=f14e312] [cursor=pointer]:
+                      - /url: https://www.facebook.com/groups/1717179008883087/
+                  - listitem [ref=f14e327]:
+                    - link "LAGOS LINK UP (LLP)💞" [ref=f14e331] [cursor=pointer]:
+                      - /url: https://www.facebook.com/groups/189354195222458/
+                  - listitem [ref=f14e346]:
+                    - link "ABA SINGLES CONNECT" [ref=f14e350] [cursor=pointer]:
+                      - /url: https://www.facebook.com/groups/1188644631815250/
+                  - listitem [ref=f14e365]:
+                    - link "LOVE DOCTOR NATION" [ref=f14e369] [cursor=pointer]:
+                      - /url: https://www.facebook.com/groups/878405058582567/
+                - button "See more shortcuts" [ref=f14e387] [cursor=pointer]:
+                  - generic [ref=f14e388]: See more
+            - contentinfo "Facebook" [ref=f14e401]:
+              - list [ref=f14e403]:
+                - listitem [ref=f14e404]:
+                  - link "Privacy" [ref=f14e405] [cursor=pointer]:
+                    - /url: /privacy/policy/?entry_point=comet_dropdown
+                  - generic [ref=f14e406]: ·
+                - listitem [ref=f14e408]:
+                  - link "Terms" [ref=f14e409] [cursor=pointer]:
+                    - /url: /policies?ref=pf
+                  - generic [ref=f14e410]: ·
+                - listitem [ref=f14e412]:
+                  - link "Advertising" [ref=f14e413] [cursor=pointer]:
+                    - /url: /business/
+                  - generic [ref=f14e414]: ·
+                - listitem [ref=f14e416]:
+                  - link "Ad Choices" [ref=f14e417] [cursor=pointer]:
+                    - /url: /help/568137493302217
+                  - generic [ref=f14e423]: ·
+                - listitem [ref=f14e425]:
+                  - link "Cookies" [ref=f14e426] [cursor=pointer]:
+                    - /url: /policies/cookies/
+                  - generic [ref=f14e427]: ·
+                - listitem [ref=f14e429]:
+                  - button "More footer links" [ref=f14e430] [cursor=pointer]: More
+      - heading "Home" [level=1] [ref=f14e432]
+      - main [ref=f14e433]:
+        - generic [ref=f14e436]:
+          - link:
+            - /url: /?should_open_composer=false
+          - generic [ref=f14e438]:
+            - generic [ref=f14e443]:
+              - button "Close" [ref=f14e453] [cursor=pointer]
+              - generic [ref=f14e457]:
+                - heading "Remember Password" [level=3] [ref=f14e459]
+                - generic [ref=f14e461]: Next time you log in on this browser, just click your profile picture instead of typing a password.
+              - generic [ref=f14e464]:
+                - button "OK" [ref=f14e466] [cursor=pointer]
+                - button "Not Now" [ref=f14e471] [cursor=pointer]
+            - region "Create a post" [ref=f14e478]:
+              - generic [ref=f14e479]:
+                - heading "Create a post" [level=3] [ref=f14e480]
+                - link "Abel Emmanuel Chinedum's Timeline" [ref=f14e481] [cursor=pointer]:
+                  - /url: https://www.facebook.com/abel.chinedum
+                - button "What's on your mind, Abel?" [ref=f14e488] [cursor=pointer]
+                - generic [ref=f14e491]:
+                  - button "Live video" [ref=f14e493] [cursor=pointer]
+                  - button "Photo/video" [ref=f14e497] [cursor=pointer]
+                  - button "Feeling/activity" [ref=f14e501] [cursor=pointer]
+            - region "Stories" [ref=f14e509]:
+              - heading "Stories" [level=3] [ref=f14e510]
+              - generic [ref=f14e511]:
+                - generic [aria-hidden]:
+                  - button [disabled]
+                - grid "stories tray" [ref=f14e513]:
+                  - row [ref=f14e514]:
+                    - generic [ref=f14e516]:
+                      - gridcell [ref=f14e517]:
+                        - link "Create story" [ref=f14e519] [cursor=pointer]:
+                          - /url: /stories/create/
+                      - gridcell [ref=f14e533]:
+                        - link "Joy Ononuju's story" [ref=f14e537] [cursor=pointer]:
+                          - /url: /stories/1602668983146848/UzpfSVNDOjExMDY5NzUyNTIzNDA2MDE=/?bucket_count=9&source=story_tray
+                          - generic [ref=f14e543]:
+                            - generic [ref=f14e544]:
+                              - generic:
+                                - generic:
+                                  - generic:
+                                    - img "Joy Ononuju"
+                                    - generic: Active
+                            - generic [ref=f14e547]: Joy Ononuju
+                      - gridcell [ref=f14e549]:
+                        - link "Blessing Chukwuemelie's story" [ref=f14e553] [cursor=pointer]:
+                          - /url: /stories/822447931428174/UzpfSVNDOjQ2OTU0OTcyNzc0NDE1MTE=/?bucket_count=9&source=story_tray
+                          - generic [ref=f14e558]:
+                            - generic [ref=f14e559]:
+                              - generic:
+                                - generic:
+                                  - generic:
+                                    - img "Blessing Chukwuemelie"
+                            - generic [ref=f14e562]: Blessing Chukwuemelie
+                      - gridcell [ref=f14e564]:
+                        - link "Queenie Gold's story" [ref=f14e568] [cursor=pointer]:
+                          - /url: /stories/1071603983330413/UzpfSVNDOjE4ODk0NzM1MDIyMTYwMTc=/?bucket_count=9&source=story_tray
+                          - generic [ref=f14e573]:
+                            - generic [ref=f14e574]:
+                              - generic:
+                                - generic:
+                                  - generic:
+                                    - img "Queenie Gold"
+                            - generic [ref=f14e577]: Queenie Gold
+                      - gridcell [ref=f14e579]:
+                        - link "Mark Vivian's story" [ref=f14e583] [cursor=pointer]:
+                          - /url: /stories/109027130186302/UzpfSVNDOjIwNDUxMDcyNDI4NjAyNTY=/?bucket_count=9&source=story_tray
+                          - generic [ref=f14e588]:
+                            - generic [ref=f14e589]:
+                              - generic:
+                                - generic:
+                                  - generic:
+                                    - img "Mark Vivian"
+                            - generic [ref=f14e592]: Mark Vivian
+                      - gridcell [ref=f14e594]:
+                        - link "Amarachi Cyprian's story" [ref=f14e598] [cursor=pointer]:
+                          - /url: /stories/102014788299864/UzpfSVNDOjE4NDEwNjc0NDY5MTY0MDc=/?bucket_count=9&source=story_tray
+                          - generic [ref=f14e603]:
+                            - generic [ref=f14e604]:
+                              - generic:
+                                - generic:
+                                  - generic:
+                                    - img "Amarachi Cyprian"
+                            - generic [ref=f14e607]: Amarachi Cyprian
+                      - gridcell [ref=f14e609]:
+                        - link "Favour Jonas's story" [ref=f14e613] [cursor=pointer]:
+                          - /url: /stories/1344404762319559/UzpfSVNDOjE2NTg2MjQ5MDU4NDU2MzI=/?bucket_count=9&source=story_tray
+                          - generic [ref=f14e618]:
+                            - generic [ref=f14e619]:
+                              - generic:
+                                - generic:
+                                  - generic:
+                                    - img "Favour Jonas"
+                            - generic [ref=f14e622]: Favour Jonas
+                      - gridcell [ref=f14e624]:
+                        - link "Itz Glowie Nwabueze's story" [ref=f14e628] [cursor=pointer]:
+                          - /url: /stories/1539852646129091/UzpfSVNDOjIyNzIxNTk3OTY5MTA5MzI=/?bucket_count=9&source=story_tray
+                          - generic [ref=f14e633]:
+                            - generic [ref=f14e634]:
+                              - generic:
+                                - generic:
+                                  - generic:
+                                    - img "Itz Glowie Nwabueze"
+                            - generic [ref=f14e637]: Itz Glowie Nwabueze
+                      - gridcell [ref=f14e639]:
+                        - link "Princess Nsima Monday's story" [ref=f14e643] [cursor=pointer]:
+                          - /url: /stories/440254190069125/UzpfSVNDOjE0NTI4ODQwMTAxMjIxNjg=/?bucket_count=9&source=story_tray
+                          - generic [ref=f14e648]:
+                            - generic [ref=f14e649]:
+                              - generic:
+                                - generic:
+                                  - generic:
+                                    - img "Princess Nsima Monday"
+                            - generic [ref=f14e652]: Princess Nsima Monday
+                      - gridcell [ref=f14e654]:
+                        - link "Anyanwu Chinaemerem Cynthia's story" [ref=f14e658] [cursor=pointer]:
+                          - /url: /stories/491382987947653/UzpfSVNDOjExNTE5MTAyNDcxNjkzNTU=/?bucket_count=9&source=story_tray
+                          - generic [ref=f14e663]:
+                            - generic [ref=f14e664]:
+                              - generic:
+                                - generic:
+                                  - generic:
+                                    - img "Anyanwu Chinaemerem Cynthia"
+                            - generic [ref=f14e667]: Anyanwu Chinaemerem Cynthia
+                      - gridcell [ref=f14e669]:
+                        - link "Joseph Vivian Chinenye's story" [ref=f14e673] [cursor=pointer]:
+                          - /url: /stories/106859065272485/UzpfSVNDOjI3NDQxNTIyMTkzMjExMzI=/?bucket_count=9&source=story_tray
+                          - generic [ref=f14e678]:
+                            - generic [ref=f14e679]:
+                              - generic:
+                                - generic:
+                                  - generic:
+                                    - img "Joseph Vivian Chinenye"
+                                    - generic: Active
+                            - generic [ref=f14e682]: Joseph Vivian Chinenye
+                      - gridcell [aria-hidden] [ref=f14e684]:
+                        - status [ref=f14e686]
+                - button "Next items" [ref=f14e696] [cursor=pointer]
+            - generic [ref=f14e700]:
+              - heading "Feed posts" [level=3] [ref=f14e701]
+              - generic [ref=f14e702]:
+                - generic [ref=f14e718]:
+                  - blockquote [ref=f14e720]:
+                    - generic [ref=f14e721]: Facebook
+                  - blockquote [ref=f14e723]:
+                    - generic [ref=f14e724]: Facebook
+                  - blockquote [ref=f14e726]:
+                    - generic [ref=f14e727]: Facebook
+                  - blockquote [ref=f14e729]:
+                    - generic [ref=f14e730]: Facebook
+                  - blockquote [ref=f14e732]:
+                    - generic [ref=f14e733]: Facebook
+                  - blockquote [ref=f14e735]:
+                    - generic [ref=f14e736]: Facebook
+                  - blockquote [ref=f14e738]:
+                    - generic [ref=f14e739]: Facebook
+                  - blockquote [ref=f14e741]:
+                    - generic [ref=f14e742]: Facebook
+                  - blockquote [ref=f14e744]:
+                    - generic [ref=f14e745]: Facebook
+                  - blockquote [ref=f14e747]:
+                    - generic [ref=f14e748]: Facebook
+                  - blockquote [ref=f14e750]:
+                    - generic [ref=f14e751]: Facebook
+                  - generic [ref=f14e754]:
+                    - generic:
+                      - blockquote [ref=f14e756]:
+                        - generic [ref=f14e757]: Facebook
+                      - blockquote [ref=f14e759]:
+                        - generic [ref=f14e760]: Facebook
+                      - blockquote [ref=f14e762]:
+                        - generic [ref=f14e763]: Facebook
+                      - blockquote [ref=f14e765]:
+                        - generic [ref=f14e766]: Facebook
+                      - blockquote [ref=f14e768]:
+                        - generic [ref=f14e769]: Facebook
+                      - blockquote [ref=f14e771]:
+                        - generic [ref=f14e772]: Facebook
+                      - blockquote [ref=f14e774]:
+                        - generic [ref=f14e775]: Facebook
+                      - blockquote [ref=f14e777]:
+                        - generic [ref=f14e778]: Facebook
+                      - blockquote [ref=f14e780]:
+                        - generic [ref=f14e781]: Facebook
+                      - blockquote [ref=f14e783]:
+                        - generic [ref=f14e784]: Facebook
+                      - blockquote [ref=f14e786]:
+                        - generic [ref=f14e787]: Facebook
+                      - blockquote [ref=f14e789]:
+                        - generic [ref=f14e790]: Facebook
+                      - blockquote [ref=f14e792]:
+                        - generic [ref=f14e793]: Facebook
+                      - blockquote [ref=f14e795]:
+                        - generic [ref=f14e796]: Facebook
+                      - blockquote [ref=f14e798]:
+                        - generic [ref=f14e799]: Facebook
+                      - blockquote [ref=f14e801]:
+                        - generic [ref=f14e802]: Facebook
+                      - blockquote [ref=f14e804]:
+                        - generic [ref=f14e805]: Facebook
+                      - blockquote [ref=f14e807]:
+                        - generic [ref=f14e808]: Facebook
+                      - blockquote [ref=f14e810]:
+                        - generic [ref=f14e811]: Facebook
+                      - blockquote [ref=f14e813]:
+                        - generic [ref=f14e814]: Facebook
+                      - blockquote [ref=f14e816]:
+                        - generic [ref=f14e817]: Facebook
+                      - blockquote [ref=f14e819]:
+                        - generic [ref=f14e820]: Facebook
+                    - generic [ref=f14e822]:
+                      - link "Lovelyn Ehiagwina" [ref=f14e826] [cursor=pointer]:
+                        - /url: https://www.facebook.com/lovelyn.ehiagwina?__cft__[0]=AZi3k3ZqVAk1oiGbnDjQqGMKfjCyBUW6RjDmvDe2aAEXf2DOghFxACvNGZGDI319kG-1xkXS5Ve5dyqesMzF34fzVAJ0o6xu6YoyNUWH6MBmVexrRmS9M5J8ELGg6FNE1fbu1ekjUztpcy7zQrk8Ny_WjhPh0xSYjoKFYN-Z&__tn__=%3C%3C%2CP-R
+                        - img "Lovelyn Ehiagwina" [ref=f14e828]
+                      - generic [ref=f14e833]:
+                        - heading [level=4] [ref=f14e837]:
+                          - generic [ref=f14e840]:
+                            - link "Lovelyn Ehiagwina" [ref=f14e846] [cursor=pointer]:
+                              - /url: https://www.facebook.com/lovelyn.ehiagwina?__cft__[0]=AZi3k3ZqVAk1oiGbnDjQqGMKfjCyBUW6RjDmvDe2aAEXf2DOghFxACvNGZGDI319kG-1xkXS5Ve5dyqesMzF34fzVAJ0o6xu6YoyNUWH6MBmVexrRmS9M5J8ELGg6FNE1fbu1ekjUztpcy7zQrk8Ny_WjhPh0xSYjoKFYN-Z&__tn__=-]C%2CP-R
+                            - text: updated her profile picture.
+                        - generic [ref=f14e849]:
+                          - link [ref=f14e853] [cursor=pointer]:
+                            - /url: "?__cft__[0]=AZi3k3ZqVAk1oiGbnDjQqGMKfjCyBUW6RjDmvDe2aAEXf2DOghFxACvNGZGDI319kG-1xkXS5Ve5dyqesMzF34fzVAJ0o6xu6YoyNUWH6MBmVexrRmS9M5J8ELGg6FNE1fbu1ekjUztpcy7zQrk8Ny_WjhPh0xSYjoKFYN-Z&__tn__=%2CO%2CP-R#?cke"
+                            - generic "2 hours ago" [ref=f14e855]:
+                              - generic [ref=f14e856]:
+                                - generic [ref=f14e857]: s͏
+                                - generic [ref=f14e858]: r͏
+                                - generic [ref=f14e859]: e͏
+                                - generic [ref=f14e860]: p͏
+                                - generic [ref=f14e861]: o͏
+                                - generic [ref=f14e862]: n͏
+                                - generic [ref=f14e863]: o͏
+                                - generic [ref=f14e864]: t͏
+                                - generic [ref=f14e865]: d͏
+                                - generic [ref=f14e866]: S͏
+                                - generic [ref=f14e867]: 1͏
+                                - generic [ref=f14e868]: 5͏
+                                - generic [ref=f14e869]: a͏
+                                - generic [ref=f14e870]: 7͏
+                                - generic [ref=f14e871]: h͏
+                                - generic [ref=f14e872]: 0͏
+                                - generic [ref=f14e873]: 2͏
+                                - generic [ref=f14e874]: 2͏
+                                - generic [ref=f14e875]: h͏
+                                - generic [ref=f14e876]: 2͏
+                                - generic [ref=f14e877]: 5͏
+                                - generic [ref=f14e878]: 0͏
+                                - generic [ref=f14e879]: 1͏
+                                - generic [ref=f14e880]: 2͏
+                                - generic [ref=f14e881]: 1͏
+                                - generic [ref=f14e882]: 0͏
+                                - generic [ref=f14e883]: l͏
+                                - generic [ref=f14e884]: i͏
+                                - generic [ref=f14e885]: f͏
+                                - generic [ref=f14e886]: l͏
+                                - generic [ref=f14e887]: c͏
+                                - generic [ref=f14e888]: f͏
+                                - generic [ref=f14e889]: u͏
+                                - generic [ref=f14e890]: 8͏
+                                - generic [ref=f14e891]: i͏
+                                - generic [ref=f14e892]: t͏
+                                - generic [ref=f14e893]: 8͏
+                                - generic [ref=f14e894]: 7͏
+                                - generic [ref=f14e895]: 0͏
+                                - generic [ref=f14e896]: 5͏
+                                - generic [ref=f14e897]: 2͏
+                                - generic [ref=f14e898]: 6͏
+                                - generic [ref=f14e899]: f͏
+                                - generic [ref=f14e900]: t͏
+                                - generic [ref=f14e901]: 8͏
+                                - generic [ref=f14e902]: 4͏
+                                - generic [ref=f14e903]: l͏
+                                - generic [ref=f14e904]: f͏
+                                - generic [ref=f14e905]: c͏
+                                - generic [ref=f14e906]: 6͏
+                                - generic [ref=f14e907]: l͏
+                                - generic [ref=f14e908]: f͏
+                                - generic [ref=f14e909]: u͏
+                                - generic [ref=f14e910]: 3͏
+                                - generic [ref=f14e911]: 5͏
+                                - generic [ref=f14e912]: h͏
+                                - generic [ref=f14e913]: f͏
+                                - generic [ref=f14e914]: m͏
+                                - generic [ref=f14e915]: 0͏
+                                - generic [ref=f14e916]: 5͏
+                          - generic [ref=f14e917]: ·
+                          - img "Shared with Public" [ref=f14e923]
+                      - button "Actions for this post by Lovelyn Ehiagwina" [ref=f14e931] [cursor=pointer]
+                      - link "Hide post by Lovelyn Ehiagwina" [ref=f14e937] [cursor=pointer]:
+                        - /url: "#"
+                    - link [ref=f14e944] [cursor=pointer]:
+                      - /url: https://www.facebook.com/photo/?fbid=4468963793357774&set=a.1380885088832342&__cft__[0]=AZi3k3ZqVAk1oiGbnDjQqGMKfjCyBUW6RjDmvDe2aAEXf2DOghFxACvNGZGDI319kG-1xkXS5Ve5dyqesMzF34fzVAJ0o6xu6YoyNUWH6MBmVexrRmS9M5J8ELGg6FNE1fbu1ekjUztpcy7zQrk8Ny_WjhPh0xSYjoKFYN-Z&__tn__=~H-R
+                      - img "No photo description available." [ref=f14e946]
+                    - generic [ref=f14e953]:
+                      - generic [ref=f14e954]:
+                        - button "React with Like to Lovelyn Ehiagwina's post" [ref=f14e955] [cursor=pointer]:
+                          - generic [ref=f14e956]: "26"
+                        - button "React to Lovelyn Ehiagwina's post" [ref=f14e962] [cursor=pointer]
+                      - button "Comment on Lovelyn Ehiagwina's post" [ref=f14e966] [cursor=pointer]:
+                        - generic [ref=f14e967]: "7"
+                      - button "Share, send this to friends or post it on your profile." [ref=f14e973] [cursor=pointer]
+                      - toolbar "See who reacted to this" [ref=f14e978]:
+                        - generic [ref=f14e979]:
+                          - 'button "Like: 17 people" [ref=f14e983] [cursor=pointer]'
+                          - 'button "Love: 9 people" [ref=f14e987] [cursor=pointer]'
+                  - blockquote [ref=f14e989]:
+                    - generic [ref=f14e990]: Facebook
+                  - blockquote [ref=f14e992]:
+                    - generic [ref=f14e993]: Facebook
+                  - blockquote [ref=f14e995]:
+                    - generic [ref=f14e996]: Facebook
+                  - blockquote [ref=f14e998]:
+                    - generic [ref=f14e999]: Facebook
+                  - blockquote [ref=f14e1001]:
+                    - generic [ref=f14e1002]: Facebook
+                  - blockquote [ref=f14e1004]:
+                    - generic [ref=f14e1005]: Facebook
+                  - blockquote [ref=f14e1007]:
+                    - generic [ref=f14e1008]: Facebook
+                  - blockquote [ref=f14e1010]:
+                    - generic [ref=f14e1011]: Facebook
+                  - blockquote [ref=f14e1013]:
+                    - generic [ref=f14e1014]: Facebook
+                  - blockquote [ref=f14e1016]:
+                    - generic [ref=f14e1017]: Facebook
+                  - blockquote [ref=f14e1019]:
+                    - generic [ref=f14e1020]: Facebook
+                - generic [ref=f14e1022]:
+                  - article [ref=f14e1023]:
+                    - status "Loading..." [ref=f14e1024]
+                  - article [ref=f14e1037]:
+                    - status "Loading..." [ref=f14e1038]
+      - complementary [ref=f14e1051]:
+        - generic [ref=f14e1057]:
+          - generic [ref=f14e1060]:
+            - heading "Sponsored" [level=3] [ref=f14e1069]
+            - generic [ref=f14e1072]:
+              - generic [ref=f14e1077]:
+                - link "Fast and secure e-signing. Adobe.com" [ref=f14e1078] [cursor=pointer]:
+                  - /url: https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.adobe.com%2Facrobat%2Ffree-trial-download.html%3F%253Fsdid%3DF4KHZPJT%26mv%3Dsocial%26mv2%3Dpaidsoc%26utm_medium%3Dpaid%26utm_source%3Dfb%26utm_id%3D120241934011670732_v2_s01_i97938707_af1%26utm_content%3D120252091727050732%26utm_term%3D120241934011670732%26utm_campaign%3D120241934011580732%26fbclid%3DIwZXh0bgNhZW0BMABwZG9mBWFkaWQBqzij75LPLGJyaWQRMWFZYktlTVRPdk5XUlRtekxzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEflcFReuSGloMDE6v-8r5ATFi6js7OfZKtiZoUMCAWHHiDie76BjlqCG5K83I_aem_QOR_s7E7maRT1beNN1ML-Q&h=AUCGqrcSBIX4w3ZHNT7JlhKUAs9jqWpIIwZSG4CV5a9jj-hCjWBIz40SuxOV13lYPnpcWcAzq47QYQaCmatd9_NZyEf-HVDtS5Z59OROew3AJCDxCfJ2zLkiOGAcNz9s-uo&__tn__=*I&c[0]=AUBu_y61EdowQJ2LWSbUkdXOaaNNKkMWqknMV13p3TWilzgwwAiYT3K5FzttuN4EYpe5oqyKNGNj8ltSC6-ZKTtkRoEmZJxgf0DnJ7IuUDP1vJKLAyvswa09942ZMjVGxi47F7SHcvdtAgOdzYDY9WUppw3HSyJJJW2ue4_aWswg-73BYhsHCiGb5zkXo4CB-nLhf_letb0grzqv_bjILOw
+                  - generic [ref=f14e1087]:
+                    - generic [ref=f14e1088]: Fast and secure e-signing.
+                    - generic [ref=f14e1091]: Adobe.com
+                - button "Open menu for Adobe Acrobat sponsored content" [ref=f14e1097] [cursor=pointer]
+              - generic [ref=f14e1105]:
+                - link "0% Markup Fees on API whatchimp.com" [ref=f14e1106] [cursor=pointer]:
+                  - /url: https://l.facebook.com/l.php?u=https%3A%2F%2Fwhatchimp.com%2Fspecial-offer%2F%3Futm_source%3Dfb%26utm_medium%3DBOFU%2520%25C2%25B7%2520Offer%26utm_campaign%3DBOFU%2520Angles%26utm_content%3DSpecial%2520Offer%2520-%252050%2525%2520Off%26Ad.Id%3D120250428062230238%26Placement%3DFacebook_Right_Column%26utm_id%3D120250428048570238_v2_s02_i97938707_af1%26utm_term%3D120250428048570238%26fbclid%3DIwZXh0bgNhZW0BMABwZG9mBWFkaWQBqzcgkRYqbmJyaWQRMWFZYktlTVRPdk5XUlRtekxzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEflcFReuSGloMDE6v-8r5ATFi6js7OfZKtiZoUMCAWHHiDie76BjlqCG5K83I_aem_daRtaEls-aCXfQ79-ActPw&h=AUCGqrcSBIX4w3ZHNT7JlhKUAs9jqWpIIwZSG4CV5a9jj-hCjWBIz40SuxOV13lYPnpcWcAzq47QYQaCmatd9_NZyEf-HVDtS5Z59OROew3AJCDxCfJ2zLkiOGAcNz9s-uo&__tn__=*I&c[0]=AUDnO6zNV384UOcOoOAErNJcRJ6D7jSBi0VDGEgfN5rTtgZz6iC2iUGZqI5pQvUtj4TGYPQuh8rHPgYrMwn960dwmmRWH_OFFWLXZHFrqFXktLl3I4yONQhI04HAcNEm_PGmyONca_ndISHmoIHMm1DxrKZ84S-pY2BFukPFoKKRknBuk8bDwsTay6FQvT2Q3AtN_W1EuTbBKrRc1MkHlGI
+                  - generic [ref=f14e1115]:
+                    - generic [ref=f14e1116]: 0% Markup Fees on API
+                    - generic [ref=f14e1119]: whatchimp.com
+                - button "Open menu for WhatChimp sponsored content" [ref=f14e1125] [cursor=pointer]
+          - generic [ref=f14e1130]:
+            - generic [ref=f14e1137]:
+              - heading "Friend requests" [level=3] [ref=f14e1139]
+              - link "See all" [ref=f14e1146] [cursor=pointer]:
+                - /url: /friends/
+            - generic [ref=f14e1152]:
+              - link "Chukwuelue John Raymond" [ref=f14e1154] [cursor=pointer]:
+                - /url: /friends/requests/?profile_id=100002891316731&__tn__=%3C
+              - generic [ref=f14e1161]:
+                - generic [ref=f14e1163]:
+                  - generic [ref=f14e1166]:
+                    - link "Chukwuelue John Raymond" [ref=f14e1170] [cursor=pointer]:
+                      - /url: /friends/requests/?profile_id=100002891316731
+                    - generic "3 weeks ago" [ref=f14e1178]: 3w
+                  - button "1 mutual friend" [ref=f14e1184] [cursor=pointer]
+                - generic [ref=f14e1187]:
+                  - button "Confirm" [ref=f14e1189] [cursor=pointer]
+                  - button "Delete" [ref=f14e1194] [cursor=pointer]
+          - generic [ref=f14e1199]:
+            - heading "Birthdays" [level=3] [ref=f14e1208]
+            - link "Nkiru Okoye and 9 others have birthdays today." [ref=f14e1213] [cursor=pointer]:
+              - /url: /events/birthdays/
+              - generic [ref=f14e1222]:
+                - text: Nkiru Okoye and
+                - generic [ref=f14e1223]: 9 others
+                - text: have birthdays today.
+    - button "New message" [ref=f14e1228] [cursor=pointer]
+  - generic:
+    - list

@@ -1,0 +1,345 @@
+[
+ {
+  "input": {
+   "text": "We raised $12,000 in 9 days from a single post.\nHere is exactly what we changed.\n\nSave this for later.",
+   "cut": 125,
+   "keywords": []
+  },
+  "expected": {
+   "characters": 102,
+   "limit": 2200,
+   "truncate_at": 125,
+   "visible": "We raised $12,000 in 9 days from a single post.\nHere is exactly what we changed.\n\nSave this for later.",
+   "truncated": false,
+   "first_line_chars": 47,
+   "hashtags": [],
+   "mentions": [],
+   "links": [],
+   "emoji": 0,
+   "asks": [
+    "save this"
+   ],
+   "checks": [
+    {
+     "check": "LENGTH",
+     "status": "PASS",
+     "detail": "102 / 2200 characters"
+    },
+    {
+     "check": "FIRST LINE",
+     "status": "PASS",
+     "detail": "47 characters, lands whole"
+    },
+    {
+     "check": "HOOK IS CONCRETE",
+     "status": "PASS",
+     "detail": "3 number(s) or name(s) in the visible window"
+    },
+    {
+     "check": "HASHTAGS",
+     "status": "PASS",
+     "detail": "0 tag(s)"
+    },
+    {
+     "check": "TAG PLACEMENT",
+     "status": "PASS",
+     "detail": "no tags to place"
+    },
+    {
+     "check": "LINKS",
+     "status": "PASS",
+     "detail": "no dead links in the body"
+    },
+    {
+     "check": "ONE ASK",
+     "status": "PASS",
+     "detail": "one call to action: save this"
+    },
+    {
+     "check": "EMOJI",
+     "status": "PASS",
+     "detail": "0 emoji, 0.0 per 100 characters"
+    }
+   ],
+   "verdict": "READY"
+  }
+ },
+ {
+  "input": {
+   "text": "#viral #fyp #explore #reels #love\nOur new candle is live and we could not be happier about it!",
+   "cut": 125,
+   "keywords": [
+    "candle",
+    "candles"
+   ]
+  },
+  "expected": {
+   "characters": 94,
+   "limit": 2200,
+   "truncate_at": 125,
+   "visible": "#viral #fyp #explore #reels #love\nOur new candle is live and we could not be happier about it!",
+   "truncated": false,
+   "first_line_chars": 33,
+   "hashtags": [
+    "#viral",
+    "#fyp",
+    "#explore",
+    "#reels",
+    "#love"
+   ],
+   "mentions": [],
+   "links": [],
+   "emoji": 0,
+   "asks": [],
+   "checks": [
+    {
+     "check": "LENGTH",
+     "status": "PASS",
+     "detail": "94 / 2200 characters"
+    },
+    {
+     "check": "FIRST LINE",
+     "status": "FAIL",
+     "detail": "opens on a hashtag or a mention, which is the one position worth a sentence"
+    },
+    {
+     "check": "HOOK IS CONCRETE",
+     "status": "WARN",
+     "detail": "0 number(s) or name(s) in the visible window - nothing checkable before the tap"
+    },
+    {
+     "check": "HASHTAGS",
+     "status": "WARN",
+     "detail": "5 tags, at the cap, and 5 of them generic. Spend the five on topics"
+    },
+    {
+     "check": "TAG PLACEMENT",
+     "status": "WARN",
+     "detail": "a hashtag is inside the visible window, spending feed space on a label"
+    },
+    {
+     "check": "LINKS",
+     "status": "PASS",
+     "detail": "no dead links in the body"
+    },
+    {
+     "check": "ONE ASK",
+     "status": "WARN",
+     "detail": "no call to action. Decide what this post is for"
+    },
+    {
+     "check": "EMOJI",
+     "status": "PASS",
+     "detail": "0 emoji, 0.0 per 100 characters"
+    },
+    {
+     "check": "SEARCH TERMS",
+     "status": "WARN",
+     "detail": "1/2 present, 1 in the visible window. Missing: candles"
+    }
+   ],
+   "verdict": "FIX"
+  }
+ },
+ {
+  "input": {
+   "text": "Hey everyone! Quick question for you today. Do you think handmade candles are worth it? Let me know in the comments below, and don't forget to follow for more!\n\nAlso check out our website at www.example.com for more info.",
+   "cut": 125,
+   "keywords": []
+  },
+  "expected": {
+   "characters": 221,
+   "limit": 2200,
+   "truncate_at": 125,
+   "visible": "Hey everyone! Quick question for you today. Do you think handmade candles are worth it? Let me know in the comments below, an",
+   "truncated": true,
+   "first_line_chars": 159,
+   "hashtags": [],
+   "mentions": [],
+   "links": [
+    "www.example.com"
+   ],
+   "emoji": 0,
+   "asks": [
+    "follow"
+   ],
+   "checks": [
+    {
+     "check": "LENGTH",
+     "status": "PASS",
+     "detail": "221 / 2200 characters"
+    },
+    {
+     "check": "FIRST LINE",
+     "status": "WARN",
+     "detail": "159 characters, so it gets cut at 125 mid-thought. Fine if the cut is a cliffhanger, bad if it is a subordinate clause"
+    },
+    {
+     "check": "HOOK IS CONCRETE",
+     "status": "PASS",
+     "detail": "2 number(s) or name(s) in the visible window"
+    },
+    {
+     "check": "HASHTAGS",
+     "status": "PASS",
+     "detail": "0 tag(s)"
+    },
+    {
+     "check": "TAG PLACEMENT",
+     "status": "PASS",
+     "detail": "no tags to place"
+    },
+    {
+     "check": "LINKS",
+     "status": "WARN",
+     "detail": "1 link(s) in the caption, and captions are not clickable. Move it to the bio or the DM"
+    },
+    {
+     "check": "ONE ASK",
+     "status": "PASS",
+     "detail": "one call to action: follow"
+    },
+    {
+     "check": "EMOJI",
+     "status": "PASS",
+     "detail": "0 emoji, 0.0 per 100 characters"
+    }
+   ],
+   "verdict": "REVIEW"
+  }
+ },
+ {
+  "input": {
+   "text": "Our best month ever: $18,400 revenue.\n\nThe only change was pricing.",
+   "cut": 125,
+   "keywords": [
+    "pricing",
+    "revenue"
+   ]
+  },
+  "expected": {
+   "characters": 67,
+   "limit": 2200,
+   "truncate_at": 125,
+   "visible": "Our best month ever: $18,400 revenue.\n\nThe only change was pricing.",
+   "truncated": false,
+   "first_line_chars": 37,
+   "hashtags": [],
+   "mentions": [],
+   "links": [],
+   "emoji": 0,
+   "asks": [],
+   "checks": [
+    {
+     "check": "LENGTH",
+     "status": "PASS",
+     "detail": "67 / 2200 characters"
+    },
+    {
+     "check": "FIRST LINE",
+     "status": "PASS",
+     "detail": "37 characters, lands whole"
+    },
+    {
+     "check": "HOOK IS CONCRETE",
+     "status": "PASS",
+     "detail": "2 number(s) or name(s) in the visible window"
+    },
+    {
+     "check": "HASHTAGS",
+     "status": "PASS",
+     "detail": "0 tag(s)"
+    },
+    {
+     "check": "TAG PLACEMENT",
+     "status": "PASS",
+     "detail": "no tags to place"
+    },
+    {
+     "check": "LINKS",
+     "status": "PASS",
+     "detail": "no dead links in the body"
+    },
+    {
+     "check": "ONE ASK",
+     "status": "WARN",
+     "detail": "no call to action. Decide what this post is for"
+    },
+    {
+     "check": "EMOJI",
+     "status": "PASS",
+     "detail": "0 emoji, 0.0 per 100 characters"
+    },
+    {
+     "check": "SEARCH TERMS",
+     "status": "PASS",
+     "detail": "2/2 present, 2 in the visible window"
+    }
+   ],
+   "verdict": "REVIEW"
+  }
+ },
+ {
+  "input": {
+   "text": "We're opening our studio doors on Friday. Come by and say hi!",
+   "cut": 125,
+   "keywords": []
+  },
+  "expected": {
+   "characters": 61,
+   "limit": 2200,
+   "truncate_at": 125,
+   "visible": "We're opening our studio doors on Friday. Come by and say hi!",
+   "truncated": false,
+   "first_line_chars": 61,
+   "hashtags": [],
+   "mentions": [],
+   "links": [],
+   "emoji": 0,
+   "asks": [],
+   "checks": [
+    {
+     "check": "LENGTH",
+     "status": "PASS",
+     "detail": "61 / 2200 characters"
+    },
+    {
+     "check": "FIRST LINE",
+     "status": "PASS",
+     "detail": "61 characters, lands whole"
+    },
+    {
+     "check": "HOOK IS CONCRETE",
+     "status": "PASS",
+     "detail": "2 number(s) or name(s) in the visible window"
+    },
+    {
+     "check": "HASHTAGS",
+     "status": "PASS",
+     "detail": "0 tag(s)"
+    },
+    {
+     "check": "TAG PLACEMENT",
+     "status": "PASS",
+     "detail": "no tags to place"
+    },
+    {
+     "check": "LINKS",
+     "status": "PASS",
+     "detail": "no dead links in the body"
+    },
+    {
+     "check": "ONE ASK",
+     "status": "WARN",
+     "detail": "no call to action. Decide what this post is for"
+    },
+    {
+     "check": "EMOJI",
+     "status": "PASS",
+     "detail": "0 emoji, 0.0 per 100 characters"
+    }
+   ],
+   "verdict": "REVIEW"
+  }
+ }
+]

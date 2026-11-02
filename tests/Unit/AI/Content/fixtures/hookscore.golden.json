@@ -1,0 +1,1358 @@
+[
+ {
+  "hook": "I lost $18,000 on one missing contract.",
+  "results": {
+   "LENGTH": [
+    100.0,
+    "7 words, 39 chars, ~2.5s spoken (want 5-12 words)"
+   ],
+   "SPECIFICITY": [
+    75,
+    "1 concrete marker(s): $18,000"
+   ],
+   "STAKES": [
+    100.0,
+    "2 tension marker(s): lost, a price"
+   ],
+   "FRONTLOAD": [
+    100.0,
+    "payload at word 2"
+   ],
+   "ADDRESS": [
+    70.0,
+    "first person, no viewer named"
+   ]
+  },
+  "overall": 81.4,
+  "verdict": "STRONG",
+  "flags": [],
+  "payload": {
+   "checks": {
+    "LENGTH": {
+     "score": 100.0,
+     "detail": "7 words, 39 chars, ~2.5s spoken (want 5-12 words)"
+    },
+    "SPECIFICITY": {
+     "score": 75,
+     "detail": "1 concrete marker(s): $18,000"
+    },
+    "STAKES": {
+     "score": 100.0,
+     "detail": "2 tension marker(s): lost, a price"
+    },
+    "FRONTLOAD": {
+     "score": 100.0,
+     "detail": "payload at word 2"
+    },
+    "ADDRESS": {
+     "score": 70.0,
+     "detail": "first person, no viewer named"
+    }
+   },
+   "weakest": "ADDRESS",
+   "flags": [],
+   "score": 81.4,
+   "verdict": "STRONG"
+  }
+ },
+ {
+  "hook": "In this video I'm going to show you how to grow.",
+  "results": {
+   "LENGTH": [
+    100.0,
+    "11 words, 48 chars, ~4.0s spoken (want 5-12 words)"
+   ],
+   "SPECIFICITY": [
+    15.0,
+    "0 concrete marker(s) - no number, no name, nothing checkable"
+   ],
+   "STAKES": [
+    20.0,
+    "0 tension marker(s) - nothing is at stake in this line"
+   ],
+   "FRONTLOAD": [
+    0.0,
+    "no payload word anywhere in the line; weak opener \"in this\""
+   ],
+   "ADDRESS": [
+    100.0,
+    "speaks to the viewer"
+   ]
+  },
+  "overall": 13.2,
+  "verdict": "WEAK",
+  "flags": [
+   "Video preamble. Delete it and open on the payoff."
+  ],
+  "payload": {
+   "checks": {
+    "LENGTH": {
+     "score": 100.0,
+     "detail": "11 words, 48 chars, ~4.0s spoken (want 5-12 words)"
+    },
+    "SPECIFICITY": {
+     "score": 15.0,
+     "detail": "0 concrete marker(s) - no number, no name, nothing checkable"
+    },
+    "STAKES": {
+     "score": 20.0,
+     "detail": "0 tension marker(s) - nothing is at stake in this line"
+    },
+    "FRONTLOAD": {
+     "score": 0.0,
+     "detail": "no payload word anywhere in the line; weak opener \"in this\""
+    },
+    "ADDRESS": {
+     "score": 100.0,
+     "detail": "speaks to the viewer"
+    }
+   },
+   "weakest": "FRONTLOAD",
+   "flags": [
+    "Video preamble. Delete it and open on the payoff."
+   ],
+   "score": 13.2,
+   "verdict": "WEAK"
+  }
+ },
+ {
+  "hook": "Stop scrolling if you sell handmade soap.",
+  "results": {
+   "LENGTH": [
+    100.0,
+    "7 words, 41 chars, ~2.5s spoken (want 5-12 words)"
+   ],
+   "SPECIFICITY": [
+    15.0,
+    "0 concrete marker(s) - no number, no name, nothing checkable"
+   ],
+   "STAKES": [
+    70.0,
+    "1 tension marker(s): stop"
+   ],
+   "FRONTLOAD": [
+    100.0,
+    "payload at word 1"
+   ],
+   "ADDRESS": [
+    100.0,
+    "speaks to the viewer"
+   ]
+  },
+  "overall": 37.199999999999996,
+  "verdict": "WEAK",
+  "flags": [
+   "Opens with \"stop scrolling\". Asking for attention proves you have not earned it."
+  ],
+  "payload": {
+   "checks": {
+    "LENGTH": {
+     "score": 100.0,
+     "detail": "7 words, 41 chars, ~2.5s spoken (want 5-12 words)"
+    },
+    "SPECIFICITY": {
+     "score": 15.0,
+     "detail": "0 concrete marker(s) - no number, no name, nothing checkable"
+    },
+    "STAKES": {
+     "score": 70.0,
+     "detail": "1 tension marker(s): stop"
+    },
+    "FRONTLOAD": {
+     "score": 100.0,
+     "detail": "payload at word 1"
+    },
+    "ADDRESS": {
+     "score": 100.0,
+     "detail": "speaks to the viewer"
+    }
+   },
+   "weakest": "SPECIFICITY",
+   "flags": [
+    "Opens with \"stop scrolling\". Asking for attention proves you have not earned it."
+   ],
+   "score": 37.2,
+   "verdict": "WEAK"
+  }
+ },
+ {
+  "hook": "Nobody tells you this about pricing until it's too late.",
+  "results": {
+   "LENGTH": [
+    100.0,
+    "10 words, 56 chars, ~3.6s spoken (want 5-12 words)"
+   ],
+   "SPECIFICITY": [
+    15.0,
+    "0 concrete marker(s) - no number, no name, nothing checkable"
+   ],
+   "STAKES": [
+    100.0,
+    "2 tension marker(s): nobody, until"
+   ],
+   "FRONTLOAD": [
+    100.0,
+    "payload at word 1"
+   ],
+   "ADDRESS": [
+    100.0,
+    "speaks to the viewer"
+   ]
+  },
+  "overall": 55.8,
+  "verdict": "OK",
+  "flags": [],
+  "payload": {
+   "checks": {
+    "LENGTH": {
+     "score": 100.0,
+     "detail": "10 words, 56 chars, ~3.6s spoken (want 5-12 words)"
+    },
+    "SPECIFICITY": {
+     "score": 15.0,
+     "detail": "0 concrete marker(s) - no number, no name, nothing checkable"
+    },
+    "STAKES": {
+     "score": 100.0,
+     "detail": "2 tension marker(s): nobody, until"
+    },
+    "FRONTLOAD": {
+     "score": 100.0,
+     "detail": "payload at word 1"
+    },
+    "ADDRESS": {
+     "score": 100.0,
+     "detail": "speaks to the viewer"
+    }
+   },
+   "weakest": "SPECIFICITY",
+   "flags": [],
+   "score": 55.8,
+   "verdict": "OK"
+  }
+ },
+ {
+  "hook": "Hey guys, welcome back to my channel.",
+  "results": {
+   "LENGTH": [
+    100.0,
+    "7 words, 37 chars, ~2.5s spoken (want 5-12 words)"
+   ],
+   "SPECIFICITY": [
+    15.0,
+    "0 concrete marker(s) - no number, no name, nothing checkable"
+   ],
+   "STAKES": [
+    20.0,
+    "0 tension marker(s) - nothing is at stake in this line"
+   ],
+   "FRONTLOAD": [
+    0.0,
+    "no payload word anywhere in the line; weak opener \"hey\""
+   ],
+   "ADDRESS": [
+    70.0,
+    "first person, no viewer named"
+   ]
+  },
+  "overall": 9.599999999999998,
+  "verdict": "WEAK",
+  "flags": [
+   "Greeting. Nobody came to the feed to be greeted."
+  ],
+  "payload": {
+   "checks": {
+    "LENGTH": {
+     "score": 100.0,
+     "detail": "7 words, 37 chars, ~2.5s spoken (want 5-12 words)"
+    },
+    "SPECIFICITY": {
+     "score": 15.0,
+     "detail": "0 concrete marker(s) - no number, no name, nothing checkable"
+    },
+    "STAKES": {
+     "score": 20.0,
+     "detail": "0 tension marker(s) - nothing is at stake in this line"
+    },
+    "FRONTLOAD": {
+     "score": 0.0,
+     "detail": "no payload word anywhere in the line; weak opener \"hey\""
+    },
+    "ADDRESS": {
+     "score": 70.0,
+     "detail": "first person, no viewer named"
+    }
+   },
+   "weakest": "FRONTLOAD",
+   "flags": [
+    "Greeting. Nobody came to the feed to be greeted."
+   ],
+   "score": 9.6,
+   "verdict": "WEAK"
+  }
+ },
+ {
+  "hook": "We replaced Shopify and it cost us $4,200 a month.",
+  "results": {
+   "LENGTH": [
+    100.0,
+    "10 words, 50 chars, ~3.6s spoken (want 5-12 words)"
+   ],
+   "SPECIFICITY": [
+    100.0,
+    "2 concrete marker(s): $4,200, Shopify"
+   ],
+   "STAKES": [
+    100.0,
+    "3 tension marker(s): cost, replaced, a price"
+   ],
+   "FRONTLOAD": [
+    100.0,
+    "payload at word 2"
+   ],
+   "ADDRESS": [
+    70.0,
+    "first person, no viewer named"
+   ]
+  },
+  "overall": 84.4,
+  "verdict": "STRONG",
+  "flags": [],
+  "payload": {
+   "checks": {
+    "LENGTH": {
+     "score": 100.0,
+     "detail": "10 words, 50 chars, ~3.6s spoken (want 5-12 words)"
+    },
+    "SPECIFICITY": {
+     "score": 100.0,
+     "detail": "2 concrete marker(s): $4,200, Shopify"
+    },
+    "STAKES": {
+     "score": 100.0,
+     "detail": "3 tension marker(s): cost, replaced, a price"
+    },
+    "FRONTLOAD": {
+     "score": 100.0,
+     "detail": "payload at word 2"
+    },
+    "ADDRESS": {
+     "score": 70.0,
+     "detail": "first person, no viewer named"
+    }
+   },
+   "weakest": "ADDRESS",
+   "flags": [],
+   "score": 84.4,
+   "verdict": "STRONG"
+  }
+ },
+ {
+  "hook": "3 ways to price handmade candles without guessing.",
+  "results": {
+   "LENGTH": [
+    100.0,
+    "8 words, 50 chars, ~2.9s spoken (want 5-12 words)"
+   ],
+   "SPECIFICITY": [
+    75,
+    "1 concrete marker(s): 3"
+   ],
+   "STAKES": [
+    70.0,
+    "1 tension marker(s): without"
+   ],
+   "FRONTLOAD": [
+    100.0,
+    "payload at word 1"
+   ],
+   "ADDRESS": [
+    35.0,
+    "third person, nobody in the room"
+   ]
+  },
+  "overall": 59.6,
+  "verdict": "OK",
+  "flags": [],
+  "payload": {
+   "checks": {
+    "LENGTH": {
+     "score": 100.0,
+     "detail": "8 words, 50 chars, ~2.9s spoken (want 5-12 words)"
+    },
+    "SPECIFICITY": {
+     "score": 75,
+     "detail": "1 concrete marker(s): 3"
+    },
+    "STAKES": {
+     "score": 70.0,
+     "detail": "1 tension marker(s): without"
+    },
+    "FRONTLOAD": {
+     "score": 100.0,
+     "detail": "payload at word 1"
+    },
+    "ADDRESS": {
+     "score": 35.0,
+     "detail": "third person, nobody in the room"
+    }
+   },
+   "weakest": "ADDRESS",
+   "flags": [],
+   "score": 59.6,
+   "verdict": "OK"
+  }
+ },
+ {
+  "hook": "Here are the numbers from our worst month.",
+  "results": {
+   "LENGTH": [
+    100.0,
+    "8 words, 42 chars, ~2.9s spoken (want 5-12 words)"
+   ],
+   "SPECIFICITY": [
+    15.0,
+    "0 concrete marker(s) - no number, no name, nothing checkable"
+   ],
+   "STAKES": [
+    70.0,
+    "1 tension marker(s): worst"
+   ],
+   "FRONTLOAD": [
+    70.0,
+    "payload at word 7, could move forward"
+   ],
+   "ADDRESS": [
+    70.0,
+    "first person, no viewer named"
+   ]
+  },
+  "overall": 45.0,
+  "verdict": "WEAK",
+  "flags": [],
+  "payload": {
+   "checks": {
+    "LENGTH": {
+     "score": 100.0,
+     "detail": "8 words, 42 chars, ~2.9s spoken (want 5-12 words)"
+    },
+    "SPECIFICITY": {
+     "score": 15.0,
+     "detail": "0 concrete marker(s) - no number, no name, nothing checkable"
+    },
+    "STAKES": {
+     "score": 70.0,
+     "detail": "1 tension marker(s): worst"
+    },
+    "FRONTLOAD": {
+     "score": 70.0,
+     "detail": "payload at word 7, could move forward"
+    },
+    "ADDRESS": {
+     "score": 70.0,
+     "detail": "first person, no viewer named"
+    }
+   },
+   "weakest": "SPECIFICITY",
+   "flags": [],
+   "score": 45.0,
+   "verdict": "WEAK"
+  }
+ },
+ {
+  "hook": "Your first 10 clients will come from this one trick.",
+  "results": {
+   "LENGTH": [
+    100.0,
+    "10 words, 52 chars, ~3.6s spoken (want 5-12 words)"
+   ],
+   "SPECIFICITY": [
+    75,
+    "1 concrete marker(s): 10"
+   ],
+   "STAKES": [
+    70.0,
+    "1 tension marker(s): first"
+   ],
+   "FRONTLOAD": [
+    70.0,
+    "payload at word 2; weak opener \"yo\""
+   ],
+   "ADDRESS": [
+    100.0,
+    "speaks to the viewer"
+   ]
+  },
+  "overall": 77.8,
+  "verdict": "STRONG",
+  "flags": [],
+  "payload": {
+   "checks": {
+    "LENGTH": {
+     "score": 100.0,
+     "detail": "10 words, 52 chars, ~3.6s spoken (want 5-12 words)"
+    },
+    "SPECIFICITY": {
+     "score": 75,
+     "detail": "1 concrete marker(s): 10"
+    },
+    "STAKES": {
+     "score": 70.0,
+     "detail": "1 tension marker(s): first"
+    },
+    "FRONTLOAD": {
+     "score": 70.0,
+     "detail": "payload at word 2; weak opener \"yo\""
+    },
+    "ADDRESS": {
+     "score": 100.0,
+     "detail": "speaks to the viewer"
+    }
+   },
+   "weakest": "STAKES",
+   "flags": [],
+   "score": 77.8,
+   "verdict": "STRONG"
+  }
+ },
+ {
+  "hook": "The fastest way to fix your pricing page.",
+  "results": {
+   "LENGTH": [
+    100.0,
+    "8 words, 41 chars, ~2.9s spoken (want 5-12 words)"
+   ],
+   "SPECIFICITY": [
+    15.0,
+    "0 concrete marker(s) - no number, no name, nothing checkable"
+   ],
+   "STAKES": [
+    20.0,
+    "0 tension marker(s) - nothing is at stake in this line"
+   ],
+   "FRONTLOAD": [
+    30.0,
+    "no payload word anywhere in the line"
+   ],
+   "ADDRESS": [
+    100.0,
+    "speaks to the viewer"
+   ]
+  },
+  "overall": 37.8,
+  "verdict": "WEAK",
+  "flags": [],
+  "payload": {
+   "checks": {
+    "LENGTH": {
+     "score": 100.0,
+     "detail": "8 words, 41 chars, ~2.9s spoken (want 5-12 words)"
+    },
+    "SPECIFICITY": {
+     "score": 15.0,
+     "detail": "0 concrete marker(s) - no number, no name, nothing checkable"
+    },
+    "STAKES": {
+     "score": 20.0,
+     "detail": "0 tension marker(s) - nothing is at stake in this line"
+    },
+    "FRONTLOAD": {
+     "score": 30.0,
+     "detail": "no payload word anywhere in the line"
+    },
+    "ADDRESS": {
+     "score": 100.0,
+     "detail": "speaks to the viewer"
+    }
+   },
+   "weakest": "SPECIFICITY",
+   "flags": [],
+   "score": 37.8,
+   "verdict": "WEAK"
+  }
+ },
+ {
+  "hook": "In today's fast-paced world, businesses must adapt.",
+  "results": {
+   "LENGTH": [
+    100.0,
+    "7 words, 51 chars, ~2.5s spoken (want 5-12 words)"
+   ],
+   "SPECIFICITY": [
+    15.0,
+    "0 concrete marker(s) - no number, no name, nothing checkable"
+   ],
+   "STAKES": [
+    20.0,
+    "0 tension marker(s) - nothing is at stake in this line"
+   ],
+   "FRONTLOAD": [
+    0.0,
+    "no payload word anywhere in the line; weak opener \"in today\""
+   ],
+   "ADDRESS": [
+    35.0,
+    "third person, nobody in the room"
+   ]
+  },
+  "overall": 20.4,
+  "verdict": "WEAK",
+  "flags": [],
+  "payload": {
+   "checks": {
+    "LENGTH": {
+     "score": 100.0,
+     "detail": "7 words, 51 chars, ~2.5s spoken (want 5-12 words)"
+    },
+    "SPECIFICITY": {
+     "score": 15.0,
+     "detail": "0 concrete marker(s) - no number, no name, nothing checkable"
+    },
+    "STAKES": {
+     "score": 20.0,
+     "detail": "0 tension marker(s) - nothing is at stake in this line"
+    },
+    "FRONTLOAD": {
+     "score": 0.0,
+     "detail": "no payload word anywhere in the line; weak opener \"in today\""
+    },
+    "ADDRESS": {
+     "score": 35.0,
+     "detail": "third person, nobody in the room"
+    }
+   },
+   "weakest": "FRONTLOAD",
+   "flags": [],
+   "score": 20.4,
+   "verdict": "WEAK"
+  }
+ },
+ {
+  "hook": "I spent 5 years running a studio. Here's what nobody tells you.",
+  "results": {
+   "LENGTH": [
+    88.0,
+    "12 words, 63 chars, ~4.4s spoken (want 5-12 words)"
+   ],
+   "SPECIFICITY": [
+    100.0,
+    "2 concrete marker(s): 5 years, Here"
+   ],
+   "STAKES": [
+    70.0,
+    "1 tension marker(s): nobody"
+   ],
+   "FRONTLOAD": [
+    100.0,
+    "payload at word 3"
+   ],
+   "ADDRESS": [
+    100.0,
+    "speaks to the viewer"
+   ]
+  },
+  "overall": 82.96,
+  "verdict": "STRONG",
+  "flags": [],
+  "payload": {
+   "checks": {
+    "LENGTH": {
+     "score": 88.0,
+     "detail": "12 words, 63 chars, ~4.4s spoken (want 5-12 words)"
+    },
+    "SPECIFICITY": {
+     "score": 100.0,
+     "detail": "2 concrete marker(s): 5 years, Here"
+    },
+    "STAKES": {
+     "score": 70.0,
+     "detail": "1 tension marker(s): nobody"
+    },
+    "FRONTLOAD": {
+     "score": 100.0,
+     "detail": "payload at word 3"
+    },
+    "ADDRESS": {
+     "score": 100.0,
+     "detail": "speaks to the viewer"
+    }
+   },
+   "weakest": "STAKES",
+   "flags": [],
+   "score": 83.0,
+   "verdict": "STRONG"
+  }
+ },
+ {
+  "hook": "What would you do with an extra $3,000 a month?",
+  "results": {
+   "LENGTH": [
+    100.0,
+    "10 words, 47 chars, ~3.6s spoken (want 5-12 words)"
+   ],
+   "SPECIFICITY": [
+    75,
+    "1 concrete marker(s): $3,000"
+   ],
+   "STAKES": [
+    70.0,
+    "1 tension marker(s): a price"
+   ],
+   "FRONTLOAD": [
+    40.0,
+    "payload at word 8, too late"
+   ],
+   "ADDRESS": [
+    100.0,
+    "speaks to the viewer"
+   ]
+  },
+  "overall": 62.199999999999996,
+  "verdict": "OK",
+  "flags": [],
+  "payload": {
+   "checks": {
+    "LENGTH": {
+     "score": 100.0,
+     "detail": "10 words, 47 chars, ~3.6s spoken (want 5-12 words)"
+    },
+    "SPECIFICITY": {
+     "score": 75,
+     "detail": "1 concrete marker(s): $3,000"
+    },
+    "STAKES": {
+     "score": 70.0,
+     "detail": "1 tension marker(s): a price"
+    },
+    "FRONTLOAD": {
+     "score": 40.0,
+     "detail": "payload at word 8, too late"
+    },
+    "ADDRESS": {
+     "score": 100.0,
+     "detail": "speaks to the viewer"
+    }
+   },
+   "weakest": "FRONTLOAD",
+   "flags": [],
+   "score": 62.2,
+   "verdict": "OK"
+  }
+ },
+ {
+  "hook": "Save this before you set your prices.",
+  "results": {
+   "LENGTH": [
+    100.0,
+    "7 words, 37 chars, ~2.5s spoken (want 5-12 words)"
+   ],
+   "SPECIFICITY": [
+    15.0,
+    "0 concrete marker(s) - no number, no name, nothing checkable"
+   ],
+   "STAKES": [
+    70.0,
+    "1 tension marker(s): before"
+   ],
+   "FRONTLOAD": [
+    100.0,
+    "payload at word 3"
+   ],
+   "ADDRESS": [
+    100.0,
+    "speaks to the viewer"
+   ]
+  },
+  "overall": 52.199999999999996,
+  "verdict": "OK",
+  "flags": [],
+  "payload": {
+   "checks": {
+    "LENGTH": {
+     "score": 100.0,
+     "detail": "7 words, 37 chars, ~2.5s spoken (want 5-12 words)"
+    },
+    "SPECIFICITY": {
+     "score": 15.0,
+     "detail": "0 concrete marker(s) - no number, no name, nothing checkable"
+    },
+    "STAKES": {
+     "score": 70.0,
+     "detail": "1 tension marker(s): before"
+    },
+    "FRONTLOAD": {
+     "score": 100.0,
+     "detail": "payload at word 3"
+    },
+    "ADDRESS": {
+     "score": 100.0,
+     "detail": "speaks to the viewer"
+    }
+   },
+   "weakest": "SPECIFICITY",
+   "flags": [],
+   "score": 52.2,
+   "verdict": "OK"
+  }
+ },
+ {
+  "hook": "Everyone says you need more followers. They're wrong.",
+  "results": {
+   "LENGTH": [
+    100.0,
+    "8 words, 53 chars, ~2.9s spoken (want 5-12 words)"
+   ],
+   "SPECIFICITY": [
+    75,
+    "1 concrete marker(s): They"
+   ],
+   "STAKES": [
+    70.0,
+    "1 tension marker(s): wrong"
+   ],
+   "FRONTLOAD": [
+    40.0,
+    "payload at word 8, too late"
+   ],
+   "ADDRESS": [
+    100.0,
+    "speaks to the viewer"
+   ]
+  },
+  "overall": 62.199999999999996,
+  "verdict": "OK",
+  "flags": [],
+  "payload": {
+   "checks": {
+    "LENGTH": {
+     "score": 100.0,
+     "detail": "8 words, 53 chars, ~2.9s spoken (want 5-12 words)"
+    },
+    "SPECIFICITY": {
+     "score": 75,
+     "detail": "1 concrete marker(s): They"
+    },
+    "STAKES": {
+     "score": 70.0,
+     "detail": "1 tension marker(s): wrong"
+    },
+    "FRONTLOAD": {
+     "score": 40.0,
+     "detail": "payload at word 8, too late"
+    },
+    "ADDRESS": {
+     "score": 100.0,
+     "detail": "speaks to the viewer"
+    }
+   },
+   "weakest": "FRONTLOAD",
+   "flags": [],
+   "score": 62.2,
+   "verdict": "OK"
+  }
+ },
+ {
+  "hook": "The number one reason reels get no views.",
+  "results": {
+   "LENGTH": [
+    100.0,
+    "8 words, 41 chars, ~2.9s spoken (want 5-12 words)"
+   ],
+   "SPECIFICITY": [
+    15.0,
+    "0 concrete marker(s) - no number, no name, nothing checkable"
+   ],
+   "STAKES": [
+    70.0,
+    "1 tension marker(s): no"
+   ],
+   "FRONTLOAD": [
+    70.0,
+    "payload at word 7, could move forward"
+   ],
+   "ADDRESS": [
+    35.0,
+    "third person, nobody in the room"
+   ]
+  },
+  "overall": 40.8,
+  "verdict": "WEAK",
+  "flags": [],
+  "payload": {
+   "checks": {
+    "LENGTH": {
+     "score": 100.0,
+     "detail": "8 words, 41 chars, ~2.9s spoken (want 5-12 words)"
+    },
+    "SPECIFICITY": {
+     "score": 15.0,
+     "detail": "0 concrete marker(s) - no number, no name, nothing checkable"
+    },
+    "STAKES": {
+     "score": 70.0,
+     "detail": "1 tension marker(s): no"
+    },
+    "FRONTLOAD": {
+     "score": 70.0,
+     "detail": "payload at word 7, could move forward"
+    },
+    "ADDRESS": {
+     "score": 35.0,
+     "detail": "third person, nobody in the room"
+    }
+   },
+   "weakest": "SPECIFICITY",
+   "flags": [],
+   "score": 40.8,
+   "verdict": "WEAK"
+  }
+ },
+ {
+  "hook": "This was $1,200 before I changed one thing.",
+  "results": {
+   "LENGTH": [
+    100.0,
+    "8 words, 43 chars, ~2.9s spoken (want 5-12 words)"
+   ],
+   "SPECIFICITY": [
+    75,
+    "1 concrete marker(s): $1,200"
+   ],
+   "STAKES": [
+    100.0,
+    "2 tension marker(s): before, a price"
+   ],
+   "FRONTLOAD": [
+    100.0,
+    "payload at word 3"
+   ],
+   "ADDRESS": [
+    70.0,
+    "first person, no viewer named"
+   ]
+  },
+  "overall": 81.4,
+  "verdict": "STRONG",
+  "flags": [],
+  "payload": {
+   "checks": {
+    "LENGTH": {
+     "score": 100.0,
+     "detail": "8 words, 43 chars, ~2.9s spoken (want 5-12 words)"
+    },
+    "SPECIFICITY": {
+     "score": 75,
+     "detail": "1 concrete marker(s): $1,200"
+    },
+    "STAKES": {
+     "score": 100.0,
+     "detail": "2 tension marker(s): before, a price"
+    },
+    "FRONTLOAD": {
+     "score": 100.0,
+     "detail": "payload at word 3"
+    },
+    "ADDRESS": {
+     "score": 70.0,
+     "detail": "first person, no viewer named"
+    }
+   },
+   "weakest": "ADDRESS",
+   "flags": [],
+   "score": 81.4,
+   "verdict": "STRONG"
+  }
+ },
+ {
+  "hook": "Don't do this in your first 90 days.",
+  "results": {
+   "LENGTH": [
+    100.0,
+    "8 words, 36 chars, ~2.9s spoken (want 5-12 words)"
+   ],
+   "SPECIFICITY": [
+    75,
+    "1 concrete marker(s): 90 days"
+   ],
+   "STAKES": [
+    100.0,
+    "2 tension marker(s): don't, first"
+   ],
+   "FRONTLOAD": [
+    100.0,
+    "payload at word 1"
+   ],
+   "ADDRESS": [
+    100.0,
+    "speaks to the viewer"
+   ]
+  },
+  "overall": 87.0,
+  "verdict": "STRONG",
+  "flags": [],
+  "payload": {
+   "checks": {
+    "LENGTH": {
+     "score": 100.0,
+     "detail": "8 words, 36 chars, ~2.9s spoken (want 5-12 words)"
+    },
+    "SPECIFICITY": {
+     "score": 75,
+     "detail": "1 concrete marker(s): 90 days"
+    },
+    "STAKES": {
+     "score": 100.0,
+     "detail": "2 tension marker(s): don't, first"
+    },
+    "FRONTLOAD": {
+     "score": 100.0,
+     "detail": "payload at word 1"
+    },
+    "ADDRESS": {
+     "score": 100.0,
+     "detail": "speaks to the viewer"
+    }
+   },
+   "weakest": "SPECIFICITY",
+   "flags": [],
+   "score": 87.0,
+   "verdict": "STRONG"
+  }
+ },
+ {
+  "hook": "Quitting my agency cost me $18,000 and taught me everything.",
+  "results": {
+   "LENGTH": [
+    100.0,
+    "10 words, 60 chars, ~3.6s spoken (want 5-12 words)"
+   ],
+   "SPECIFICITY": [
+    75,
+    "1 concrete marker(s): $18,000"
+   ],
+   "STAKES": [
+    100.0,
+    "3 tension marker(s): cost, quitting, a price"
+   ],
+   "FRONTLOAD": [
+    100.0,
+    "payload at word 1"
+   ],
+   "ADDRESS": [
+    70.0,
+    "first person, no viewer named"
+   ]
+  },
+  "overall": 81.4,
+  "verdict": "STRONG",
+  "flags": [],
+  "payload": {
+   "checks": {
+    "LENGTH": {
+     "score": 100.0,
+     "detail": "10 words, 60 chars, ~3.6s spoken (want 5-12 words)"
+    },
+    "SPECIFICITY": {
+     "score": 75,
+     "detail": "1 concrete marker(s): $18,000"
+    },
+    "STAKES": {
+     "score": 100.0,
+     "detail": "3 tension marker(s): cost, quitting, a price"
+    },
+    "FRONTLOAD": {
+     "score": 100.0,
+     "detail": "payload at word 1"
+    },
+    "ADDRESS": {
+     "score": 70.0,
+     "detail": "first person, no viewer named"
+    }
+   },
+   "weakest": "ADDRESS",
+   "flags": [],
+   "score": 81.4,
+   "verdict": "STRONG"
+  }
+ },
+ {
+  "hook": "Why most handmade businesses fail in year one.",
+  "results": {
+   "LENGTH": [
+    100.0,
+    "8 words, 46 chars, ~2.9s spoken (want 5-12 words)"
+   ],
+   "SPECIFICITY": [
+    15.0,
+    "0 concrete marker(s) - no number, no name, nothing checkable"
+   ],
+   "STAKES": [
+    70.0,
+    "1 tension marker(s): fail"
+   ],
+   "FRONTLOAD": [
+    70.0,
+    "payload at word 5, could move forward"
+   ],
+   "ADDRESS": [
+    35.0,
+    "third person, nobody in the room"
+   ]
+  },
+  "overall": 40.8,
+  "verdict": "WEAK",
+  "flags": [],
+  "payload": {
+   "checks": {
+    "LENGTH": {
+     "score": 100.0,
+     "detail": "8 words, 46 chars, ~2.9s spoken (want 5-12 words)"
+    },
+    "SPECIFICITY": {
+     "score": 15.0,
+     "detail": "0 concrete marker(s) - no number, no name, nothing checkable"
+    },
+    "STAKES": {
+     "score": 70.0,
+     "detail": "1 tension marker(s): fail"
+    },
+    "FRONTLOAD": {
+     "score": 70.0,
+     "detail": "payload at word 5, could move forward"
+    },
+    "ADDRESS": {
+     "score": 35.0,
+     "detail": "third person, nobody in the room"
+    }
+   },
+   "weakest": "SPECIFICITY",
+   "flags": [],
+   "score": 40.8,
+   "verdict": "WEAK"
+  }
+ },
+ {
+  "hook": "Cheap prices killed my business for two years.",
+  "results": {
+   "LENGTH": [
+    100.0,
+    "8 words, 46 chars, ~2.9s spoken (want 5-12 words)"
+   ],
+   "SPECIFICITY": [
+    75,
+    "1 concrete marker(s): two"
+   ],
+   "STAKES": [
+    70.0,
+    "1 tension marker(s): killed"
+   ],
+   "FRONTLOAD": [
+    100.0,
+    "payload at word 3"
+   ],
+   "ADDRESS": [
+    70.0,
+    "first person, no viewer named"
+   ]
+  },
+  "overall": 77.8,
+  "verdict": "STRONG",
+  "flags": [],
+  "payload": {
+   "checks": {
+    "LENGTH": {
+     "score": 100.0,
+     "detail": "8 words, 46 chars, ~2.9s spoken (want 5-12 words)"
+    },
+    "SPECIFICITY": {
+     "score": 75,
+     "detail": "1 concrete marker(s): two"
+    },
+    "STAKES": {
+     "score": 70.0,
+     "detail": "1 tension marker(s): killed"
+    },
+    "FRONTLOAD": {
+     "score": 100.0,
+     "detail": "payload at word 3"
+    },
+    "ADDRESS": {
+     "score": 70.0,
+     "detail": "first person, no viewer named"
+    }
+   },
+   "weakest": "STAKES",
+   "flags": [],
+   "score": 77.8,
+   "verdict": "STRONG"
+  }
+ },
+ {
+  "hook": "The $5 coffee that cost me $5,000.",
+  "results": {
+   "LENGTH": [
+    100.0,
+    "7 words, 34 chars, ~2.5s spoken (want 5-12 words)"
+   ],
+   "SPECIFICITY": [
+    100.0,
+    "2 concrete marker(s): $5, $5,000"
+   ],
+   "STAKES": [
+    100.0,
+    "2 tension marker(s): cost, a price"
+   ],
+   "FRONTLOAD": [
+    100.0,
+    "payload at word 2"
+   ],
+   "ADDRESS": [
+    70.0,
+    "first person, no viewer named"
+   ]
+  },
+  "overall": 84.4,
+  "verdict": "STRONG",
+  "flags": [],
+  "payload": {
+   "checks": {
+    "LENGTH": {
+     "score": 100.0,
+     "detail": "7 words, 34 chars, ~2.5s spoken (want 5-12 words)"
+    },
+    "SPECIFICITY": {
+     "score": 100.0,
+     "detail": "2 concrete marker(s): $5, $5,000"
+    },
+    "STAKES": {
+     "score": 100.0,
+     "detail": "2 tension marker(s): cost, a price"
+    },
+    "FRONTLOAD": {
+     "score": 100.0,
+     "detail": "payload at word 2"
+    },
+    "ADDRESS": {
+     "score": 70.0,
+     "detail": "first person, no viewer named"
+    }
+   },
+   "weakest": "ADDRESS",
+   "flags": [],
+   "score": 84.4,
+   "verdict": "STRONG"
+  }
+ },
+ {
+  "hook": "You need to hear this before you launch.",
+  "results": {
+   "LENGTH": [
+    100.0,
+    "8 words, 40 chars, ~2.9s spoken (want 5-12 words)"
+   ],
+   "SPECIFICITY": [
+    15.0,
+    "0 concrete marker(s) - no number, no name, nothing checkable"
+   ],
+   "STAKES": [
+    70.0,
+    "1 tension marker(s): before"
+   ],
+   "FRONTLOAD": [
+    40.0,
+    "payload at word 6, could move forward; weak opener \"yo\""
+   ],
+   "ADDRESS": [
+    100.0,
+    "speaks to the viewer"
+   ]
+  },
+  "overall": 45.0,
+  "verdict": "WEAK",
+  "flags": [],
+  "payload": {
+   "checks": {
+    "LENGTH": {
+     "score": 100.0,
+     "detail": "8 words, 40 chars, ~2.9s spoken (want 5-12 words)"
+    },
+    "SPECIFICITY": {
+     "score": 15.0,
+     "detail": "0 concrete marker(s) - no number, no name, nothing checkable"
+    },
+    "STAKES": {
+     "score": 70.0,
+     "detail": "1 tension marker(s): before"
+    },
+    "FRONTLOAD": {
+     "score": 40.0,
+     "detail": "payload at word 6, could move forward; weak opener \"yo\""
+    },
+    "ADDRESS": {
+     "score": 100.0,
+     "detail": "speaks to the viewer"
+    }
+   },
+   "weakest": "SPECIFICITY",
+   "flags": [],
+   "score": 45.0,
+   "verdict": "WEAK"
+  }
+ },
+ {
+  "hook": "Before and after: my studio's entire lighting setup.",
+  "results": {
+   "LENGTH": [
+    100.0,
+    "8 words, 52 chars, ~2.9s spoken (want 5-12 words)"
+   ],
+   "SPECIFICITY": [
+    15.0,
+    "0 concrete marker(s) - no number, no name, nothing checkable"
+   ],
+   "STAKES": [
+    70.0,
+    "1 tension marker(s): before"
+   ],
+   "FRONTLOAD": [
+    100.0,
+    "payload at word 1"
+   ],
+   "ADDRESS": [
+    70.0,
+    "first person, no viewer named"
+   ]
+  },
+  "overall": 48.6,
+  "verdict": "WEAK",
+  "flags": [],
+  "payload": {
+   "checks": {
+    "LENGTH": {
+     "score": 100.0,
+     "detail": "8 words, 52 chars, ~2.9s spoken (want 5-12 words)"
+    },
+    "SPECIFICITY": {
+     "score": 15.0,
+     "detail": "0 concrete marker(s) - no number, no name, nothing checkable"
+    },
+    "STAKES": {
+     "score": 70.0,
+     "detail": "1 tension marker(s): before"
+    },
+    "FRONTLOAD": {
+     "score": 100.0,
+     "detail": "payload at word 1"
+    },
+    "ADDRESS": {
+     "score": 70.0,
+     "detail": "first person, no viewer named"
+    }
+   },
+   "weakest": "SPECIFICITY",
+   "flags": [],
+   "score": 48.6,
+   "verdict": "WEAK"
+  }
+ }
+]

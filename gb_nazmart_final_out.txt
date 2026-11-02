@@ -1,0 +1,45 @@
+
+Deprecated: Laravel\Sanctum\HasApiTokens::createToken(): Implicitly marking parameter $expiresAt as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\vendor\laravel\sanctum\src\HasApiTokens.php on line 46
+
+Deprecated: Laravel\Sanctum\Guard::isValidBearerToken(): Implicitly marking parameter $token as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\vendor\laravel\sanctum\src\Guard.php on line 131
+
+Deprecated: App\Traits\Fileable::getimageURL(): Implicitly marking parameter $file as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\app\Traits\Fileable.php on line 222
+
+Deprecated: App\Traits\Fileable::getFilePath(): Implicitly marking parameter $file as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\app\Traits\Fileable.php on line 257
+
+   DEPR  Tests\Feature\NazmartIdentityHookTest
+  ! queue identity provisioning dispatches job for unlinked user → Return type of Carbon\Traits\Date::createF… 214.21s  
+  ✓ queue identity provisioning is noop when integration disabled                                                0.46s  
+  ✓ queue identity provisioning is noop for linked user                                                          0.33s  
+  ✓ failed identity is requeued on next login                                                                    0.24s  
+  ✓ explicit retry redispatches stuck provisioning row                                                           0.26s  
+  ✓ identity retry endpoint requires auth and dispatches job                                                    11.12s  
+  ✓ stores page shows identity onboarding state                                                                  6.03s  
+
+   PASS  Tests\Feature\NazmartIntegrationTest
+  ✓ client signs requests with hmac headers                                                                      3.00s  
+  ✓ mutations without idempotency key are rejected client side                                                   0.14s  
+  ✓ structured error is raised for api failures                                                                  0.06s  
+  ✓ identity provisioning creates and persists mapping                                                           0.11s  
+  ✓ identity provisioning failure marks link failed and is retryable                                             0.64s  
+
+   PASS  Tests\Feature\NazmartProductPostTest
+  ✓ product post creates nazmart product and records canonical url                                               0.24s  
+  ✓ product retry does not duplicate the nazmart product                                                         0.17s  
+  ✓ product creation requires mandatory fields                                                                   0.14s  
+  ✓ product creation blocked without active store                                                                0.17s  
+  ✓ product creation sends post image url when present                                                           0.15s  
+  ✓ channel statuses record per channel results and merge                                                        0.19s  
+
+   PASS  Tests\Feature\NazmartStoreProvisioningTest
+  ✓ store creation job provisions and is idempotent                                                              2.33s  
+  ✓ store creation conflict marks failed with error code                                                         0.27s  
+  ✓ double submission creates a single store link                                                                0.53s  
+  ✓ store status endpoint enforces tenant isolation                                                              0.88s  
+
+   PASS  Tests\Feature\SocialProductPublishingTest
+  ✓ publishes product through nazmart and stores url                                                             3.12s  
+
+  Tests:    1 deprecated, 22 passed (80 assertions)
+  Duration: 257.58s
+

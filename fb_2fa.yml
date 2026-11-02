@@ -1,0 +1,15 @@
+- generic [ref=f9e16]:
+  - generic [ref=f9e19]:
+    - generic [ref=f9e22]:
+      - generic [ref=f9e23]: Abel Emmanuel Chinedum • Facebook
+      - heading "Use face scan, fingerprint or screen lock to confirm it's you" [level=2] [ref=f9e24]
+      - generic [ref=f9e26]: Your saved passkey securely and quickly confirms it's you, the same way you unlock your device.
+    - generic [ref=f9e39]:
+      - text: If a QR code appears in the next step, scan it with your
+      - strong [ref=f9e40]: Android
+      - text: where your passkey is saved.
+  - generic [ref=f9e44]:
+    - generic [ref=f9e46]:
+      - status "Loading..." [ref=f9e51]
+      - button "Continue" [disabled] [ref=f9e53]
+    - button "Try another way" [ref=f9e59] [cursor=pointer]

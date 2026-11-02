@@ -1,0 +1,226 @@
+[
+ {
+  "input": {
+   "text": "In today's fast-paced world, businesses must adapt to the ever-evolving landscape of digital transformation. It's not just about leveraging technology; it's about embracing a paradigm shift. Let's dive deep into the transformative power of innovation."
+  },
+  "expected": {
+   "text": "In today's fast-paced world, businesses must adapt to the ever-evolving landscape of digital transformation. It's not just about leveraging technology; it's about embracing a paradigm shift. Let's dive deep into the transformative power of innovation.",
+   "checks": {
+    "BURSTINESS": {
+     "score": 50.0,
+     "detail": "too short to judge"
+    },
+    "SPECIFICITY": {
+     "score": 0.0,
+     "detail": "0 concrete markers, 0.0 per 100 words (want 4+)"
+    },
+    "SLOP DENSITY": {
+     "score": 0.0,
+     "detail": "6 stock terms, 16.2 per 100 words (dive deep into, in today's fast-paced world, landscape, leveraging, ...)"
+    },
+    "FINGERPRINT": {
+     "score": 100.0,
+     "detail": "0 invisible, 0 em dash, 0 curly quote, 0 ellipsis, 0 hard space"
+    },
+    "VOICE": {
+     "score": 65.0,
+     "detail": "10.8 contractions, 0.0 personal pronouns per 100 words, 0 structural tell(s)"
+    }
+   },
+   "human_score": 25.8,
+   "verdict": "FLAGGED"
+  }
+ },
+ {
+  "input": {
+   "text": "I lost $18,000 on one missing contract clause in 2023. It was a Tuesday. My accountant found it in March and I still get angry about it. Nobody warns you that the expensive mistake is the one you make while everything is going well."
+  },
+  "expected": {
+   "text": "I lost $18,000 on one missing contract clause in 2023. It was a Tuesday. My accountant found it in March and I still get angry about it. Nobody warns you that the expensive mistake is the one you make while everything is going well.",
+   "checks": {
+    "BURSTINESS": {
+     "score": 44.0,
+     "detail": "variation 0.43 across 4 sentences (want 0.55+)"
+    },
+    "SPECIFICITY": {
+     "score": 100.0,
+     "detail": "5 concrete markers, 11.9 per 100 words (want 4+)"
+    },
+    "SLOP DENSITY": {
+     "score": 100.0,
+     "detail": "0 stock terms, 0.0 per 100 words"
+    },
+    "FINGERPRINT": {
+     "score": 100.0,
+     "detail": "0 invisible, 0 em dash, 0 curly quote, 0 ellipsis, 0 hard space"
+    },
+    "VOICE": {
+     "score": 65.0,
+     "detail": "0.0 contractions, 11.9 personal pronouns per 100 words, 0 structural tell(s)"
+    }
+   },
+   "human_score": 66.7,
+   "verdict": "REVIEW"
+  }
+ },
+ {
+  "input": {
+   "text": "We sell candles. Last month we did $9,400. Before that we did $2,100. The difference was one pricing change and a display I built on a Saturday. If you sell anything handmade, watch the first ten seconds of this."
+  },
+  "expected": {
+   "text": "We sell candles. Last month we did $9,400. Before that we did $2,100. The difference was one pricing change and a display I built on a Saturday. If you sell anything handmade, watch the first ten seconds of this.",
+   "checks": {
+    "BURSTINESS": {
+     "score": 70.5,
+     "detail": "variation 0.56 across 5 sentences (want 0.55+)"
+    },
+    "SPECIFICITY": {
+     "score": 100.0,
+     "detail": "5 concrete markers, 13.5 per 100 words (want 4+)"
+    },
+    "SLOP DENSITY": {
+     "score": 100.0,
+     "detail": "0 stock terms, 0.0 per 100 words"
+    },
+    "FINGERPRINT": {
+     "score": 100.0,
+     "detail": "0 invisible, 0 em dash, 0 curly quote, 0 ellipsis, 0 hard space"
+    },
+    "VOICE": {
+     "score": 65.0,
+     "detail": "0.0 contractions, 13.5 personal pronouns per 100 words, 0 structural tell(s)"
+    }
+   },
+   "human_score": 78.3,
+   "verdict": "PASS"
+  }
+ },
+ {
+  "input": {
+   "text": "So, um, hey guys, welcome back to my channel! Today I'm going to show you some really cool candle making stuff that you are definitely going to love. It's going to be so much fun, let's get started!"
+  },
+  "expected": {
+   "text": "So, um, hey guys, welcome back to my channel! Today I'm going to show you some really cool candle making stuff that you are definitely going to love. It's going to be so much fun, let's get started!",
+   "checks": {
+    "BURSTINESS": {
+     "score": 50.0,
+     "detail": "too short to judge"
+    },
+    "SPECIFICITY": {
+     "score": 0.0,
+     "detail": "0 concrete markers, 0.0 per 100 words (want 4+)"
+    },
+    "SLOP DENSITY": {
+     "score": 100.0,
+     "detail": "0 stock terms, 0.0 per 100 words"
+    },
+    "FINGERPRINT": {
+     "score": 100.0,
+     "detail": "0 invisible, 0 em dash, 0 curly quote, 0 ellipsis, 0 hard space"
+    },
+    "VOICE": {
+     "score": 93.4,
+     "detail": "7.9 contractions, 10.5 personal pronouns per 100 words, 1 structural tell(s) [in-this-video]"
+    }
+   },
+   "human_score": 41.2,
+   "verdict": "FLAGGED"
+  }
+ },
+ {
+  "input": {
+   "text": "It's not just a candle. It's a mood. It's a ritual. It's the thing your customers come back for."
+  },
+  "expected": {
+   "text": "It's not just a candle. It's a mood. It's a ritual. It's the thing your customers come back for.",
+   "checks": {
+    "BURSTINESS": {
+     "score": 43.9,
+     "detail": "variation 0.43 across 4 sentences (want 0.55+)"
+    },
+    "SPECIFICITY": {
+     "score": 50.0,
+     "detail": "too short to judge"
+    },
+    "SLOP DENSITY": {
+     "score": 100.0,
+     "detail": "0 stock terms, 0.0 per 100 words"
+    },
+    "FINGERPRINT": {
+     "score": 100.0,
+     "detail": "0 invisible, 0 em dash, 0 curly quote, 0 ellipsis, 0 hard space"
+    },
+    "VOICE": {
+     "score": 50.0,
+     "detail": "too short to judge"
+    }
+   },
+   "human_score": 58.8,
+   "verdict": "REVIEW"
+  }
+ },
+ {
+  "input": {
+   "text": "short text"
+  },
+  "expected": {
+   "text": "short text",
+   "checks": {
+    "BURSTINESS": {
+     "score": 50.0,
+     "detail": "too short to judge"
+    },
+    "SPECIFICITY": {
+     "score": 50.0,
+     "detail": "too short to judge"
+    },
+    "SLOP DENSITY": {
+     "score": 100.0,
+     "detail": "0 stock terms, 0.0 per 100 words"
+    },
+    "FINGERPRINT": {
+     "score": 100.0,
+     "detail": "0 invisible, 0 em dash, 0 curly quote, 0 ellipsis, 0 hard space"
+    },
+    "VOICE": {
+     "score": 50.0,
+     "detail": "too short to judge"
+    }
+   },
+   "human_score": 62.0,
+   "verdict": "REVIEW"
+  }
+ },
+ {
+  "input": {
+   "text": ""
+  },
+  "expected": {
+   "text": "",
+   "checks": {
+    "BURSTINESS": {
+     "score": 50.0,
+     "detail": "too short to judge"
+    },
+    "SPECIFICITY": {
+     "score": 50.0,
+     "detail": "too short to judge"
+    },
+    "SLOP DENSITY": {
+     "score": 50.0,
+     "detail": "empty"
+    },
+    "FINGERPRINT": {
+     "score": 100.0,
+     "detail": "0 invisible, 0 em dash, 0 curly quote, 0 ellipsis, 0 hard space"
+    },
+    "VOICE": {
+     "score": 50.0,
+     "detail": "too short to judge"
+    }
+   },
+   "human_score": 56.0,
+   "verdict": "REVIEW"
+  }
+ }
+]

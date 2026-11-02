@@ -1,0 +1,362 @@
+- generic [ref=e2]:
+  - generic:
+    - iframe
+  - generic:
+    - iframe
+  - generic:
+    - iframe
+  - generic:
+    - iframe
+  - generic [ref=e3]:
+    - navigation "Main" [ref=e7]:
+      - generic [ref=e14]:
+        - generic [ref=e16]:
+          - button "Open mobile navigation menu" [ref=e18] [cursor=pointer]
+          - link "Meta home" [ref=e23] [cursor=pointer]:
+            - /url: https://developers.facebook.com/
+            - img "Meta" [ref=e24]
+        - generic [ref=e27]:
+          - link "Login" [ref=e28] [cursor=pointer]:
+            - /url: https://business.facebook.com/business/loginpage/?next=https%3A%2F%2Fdevelopers.facebook.com%2F
+          - button [ref=e29] [cursor=pointer]:
+            - img "Search" [ref=e30]
+    - generic [ref=e33]:
+      - generic [ref=e40]:
+        - paragraph [ref=e41]: Build your first Meta VR app and compete for a share of $1M. Terms and conditions apply.
+        - link [ref=e42] [cursor=pointer]:
+          - /url: https://l.facebook.com/l.php?u=https%3A%2F%2Fstart-developer-competition-26.devpost.com%2F&h=AUDwP0RF6HQkeL_gl5X-Uta4OvbN-Ivhx-o6wWooiWzzHCbi38Q_k-rUuJg0wQHN5zVNlFNcNZb0vzxnW8IowSpDXocHqabqHThPdvvgy6aqqkSgddVvtaCBUId0JzVhDh9aNWZT0fV10uHAqfbMBA
+          - paragraph [ref=e43]: Learn more
+      - generic [ref=e45]:
+        - generic [ref=e53]:
+          - heading "Social technologies" [level=1] [ref=e54]
+          - paragraph [ref=e55]: Build technologies that help people connect, find communities and grow businesses.
+        - heading "Get started" [level=3] [ref=e61]
+        - generic [ref=e64]:
+          - link [ref=e68] [cursor=pointer]:
+            - /url: /social-technologies/products/
+            - paragraph [ref=e69]: Explore all products
+          - link [ref=e77] [cursor=pointer]:
+            - /url: /docs/
+            - paragraph [ref=e78]: Browse documentation
+          - link [ref=e86] [cursor=pointer]:
+            - /url: /tools/
+            - paragraph [ref=e87]: Developer tools
+          - link [ref=e95] [cursor=pointer]:
+            - /url: /support/
+            - paragraph [ref=e96]: Get support
+        - heading "What's new" [level=2] [ref=e105]
+        - group "Slideshow" [ref=e108]:
+          - button "Previous Slide" [ref=e109] [cursor=pointer]
+          - button "Next Slide" [ref=e115] [cursor=pointer]
+          - generic [ref=e122]:
+            - generic [ref=e124]:
+              - img "Build with Muse Spark" [ref=e130]
+              - generic [ref=e133]:
+                - paragraph [ref=e134]: Experience Meta Connect 2026
+                - link "Watch sessions (opens in new tab)" [ref=e135] [cursor=pointer]:
+                  - /url: https://developers.meta.com/connect/?utm_source=DFC_home&utm_medium=web&utm_campaign=meta_model_api&utm_content=DFC_home_slider
+                  - text: Watch sessions
+            - group [aria-hidden] [ref=e136]
+            - group [aria-hidden] [ref=e146]:
+              - generic [ref=e156]:
+                - generic:
+                  - generic:
+                    - paragraph: Business Messaging onboarding made easy
+                    - paragraph: Simplify business onboarding with Embedded signup v4
+                    - link:
+                      - /url: https://developers.facebook.com/blog/post/2025/12/03/simplify-business-onboarding-with-embedded-signup-v4
+                      - text: See how
+            - group [aria-hidden] [ref=e157]:
+              - generic [ref=e167]:
+                - generic:
+                  - generic:
+                    - paragraph: Marketing API
+                    - paragraph: Latest Updates for Ads on Threads
+                    - link:
+                      - /url: https://developers.facebook.com/blog/post/2026/03/25/marketing-api-latest-updates-for-ads-on-threads
+                      - text: Learn more
+            - group [aria-hidden] [ref=e168]:
+              - generic [ref=e178]:
+                - generic:
+                  - generic:
+                    - paragraph: Introducing Graph API v25.0 and Marketing API v25.0
+                    - link:
+                      - /url: https://developers.facebook.com/blog/post/2026/02/18/introducing-graph-api-v25-and-marketing-api-v25
+                      - text: Learn more
+            - group [aria-hidden] [ref=e179]:
+              - generic [ref=e189]:
+                - generic:
+                  - generic:
+                    - paragraph: Experience Meta Connect 2026
+                    - link:
+                      - /url: https://developers.meta.com/connect/?utm_source=DFC_home&utm_medium=web&utm_campaign=meta_model_api&utm_content=DFC_home_slider
+                      - text: Watch sessions
+            - group [aria-hidden] [ref=e190]:
+              - generic [ref=e200]:
+                - generic:
+                  - generic:
+                    - paragraph: Meta Model API
+                    - paragraph: Access Muse Spark on Meta Model API. Start building agentic, coding, and multimodal workflows in minutes.
+                    - link:
+                      - /url: https://dev.meta.ai/?utm_source=DFC_home&utm_medium=web&utm_campaign=meta_model_api&utm_content=DFC_home_slider
+                      - text: start building
+            - group [aria-hidden] [ref=e201]:
+              - generic [ref=e211]:
+                - generic:
+                  - generic:
+                    - paragraph: Business Messaging onboarding made easy
+                    - paragraph: Simplify business onboarding with Embedded signup v4
+                    - link:
+                      - /url: https://developers.facebook.com/blog/post/2025/12/03/simplify-business-onboarding-with-embedded-signup-v4
+                      - text: See how
+            - group [aria-hidden] [ref=e212]
+        - generic [ref=e226]:
+          - heading "Build with us" [level=2] [ref=e227]
+          - paragraph [ref=e228]: Learn more about our social technologies solutions that can help you create, grow and connect across Facebook, Instagram, Messenger, WhatsApp, and Threads.
+          - generic [ref=e229]:
+            - button [ref=e231] [cursor=pointer]:
+              - paragraph [ref=e235]: Facebook
+            - button [ref=e241] [cursor=pointer]:
+              - paragraph [ref=e245]: Messenger
+          - generic [ref=e250]:
+            - button [ref=e252] [cursor=pointer]:
+              - paragraph [ref=e256]: Instagram
+            - button [ref=e262] [cursor=pointer]:
+              - paragraph [ref=e266]: WhatsApp
+          - button [ref=e273] [cursor=pointer]:
+            - paragraph [ref=e277]: Threads
+        - generic [ref=e283]:
+          - paragraph [ref=e285]: SUCCESS STORIES
+          - heading "200M+ businesses use our services every month to connect with customers and grow." [level=3] [ref=e288]
+          - generic [ref=e290]:
+            - generic [ref=e292]:
+              - link [ref=e293] [cursor=pointer]:
+                - /url: /success-stories/Concepto-Movil/
+                - generic [ref=e297]:
+                  - heading "Concepto Móvil" [level=4] [ref=e299]
+                  - paragraph [ref=e301]: Concepto Móvil boosts business solutions and aligns teams through Meta Certification.
+              - link [ref=e304] [cursor=pointer]:
+                - /url: /success-stories/Concepto-Movil/
+                - paragraph [ref=e305]: Learn more
+            - generic [ref=e311]:
+              - link [ref=e312] [cursor=pointer]:
+                - /url: https://developers.facebook.com/success-stories/Universal-Studios/
+                - generic [ref=e316]:
+                  - heading "Universal Pictures" [level=4] [ref=e318]
+                  - paragraph [ref=e320]: Engaging fans through interactive multimedia messaging campaigns.
+              - link [ref=e323] [cursor=pointer]:
+                - /url: https://developers.facebook.com/success-stories/Universal-Studios/
+                - paragraph [ref=e324]: Learn more
+            - generic [ref=e330]:
+              - link [ref=e331] [cursor=pointer]:
+                - /url: https://developers.facebook.com/success-stories/HDFC-whatsapp/
+                - generic [ref=e335]:
+                  - heading "Housing Development Finance Corporation" [level=4] [ref=e337]
+                  - paragraph [ref=e339]: Developing a faster, simpler and convenient way to help customers determine their home loan eligibility.
+              - link [ref=e342] [cursor=pointer]:
+                - /url: https://developers.facebook.com/success-stories/HDFC-whatsapp/
+                - paragraph [ref=e343]: Learn more
+          - button "View success stories" [ref=e352] [cursor=pointer]
+        - generic [ref=e356]:
+          - generic [ref=e357]:
+            - heading "Explore all our products" [level=2] [ref=e359]
+            - paragraph [ref=e361]: Social technologies offer a wide range of solutions that can help you grow, build community and monetize your apps.
+          - generic [ref=e362]:
+            - generic [ref=e364]:
+              - generic [ref=e365]:
+                - generic [ref=e366]:
+                  - paragraph [ref=e367]: Ads and Monetization
+                  - paragraph [ref=e368]: Reach billions of people with Meta ads and monetization solutions to grow your business.
+                - link [ref=e369] [cursor=pointer]:
+                  - /url: /social-technologies/ads-monetization/
+                  - paragraph [ref=e370]: Overview
+              - generic [ref=e371]:
+                - generic [ref=e372]:
+                  - paragraph [ref=e373]: Artificial Intelligence
+                  - paragraph [ref=e374]: Utilize industry-leading open and accessible AI tools for scale.
+                - link [ref=e375] [cursor=pointer]:
+                  - /url: /social-technologies/products/?filter-id=ai
+                  - paragraph [ref=e376]: Overview
+              - generic [ref=e377]:
+                - generic [ref=e378]:
+                  - paragraph [ref=e379]: Authentication
+                  - paragraph [ref=e380]: Implement convenient and secure authentication methods, supported by robust authorization protocols.
+                - link [ref=e381] [cursor=pointer]:
+                  - /url: /social-technologies/products/?filter-id=authentication-authorization
+                  - paragraph [ref=e382]: Overview
+              - generic [ref=e383]:
+                - generic [ref=e384]:
+                  - paragraph [ref=e385]: Business Messaging
+                  - paragraph [ref=e386]: Do more with conversations by getting the right messages to the right people at the right time.
+                - link [ref=e387] [cursor=pointer]:
+                  - /url: /social-technologies/business-messaging/
+                  - paragraph [ref=e388]: Overview
+              - generic [ref=e389]:
+                - generic [ref=e390]:
+                  - paragraph [ref=e391]: Gaming
+                  - paragraph [ref=e392]: Access a suite of innovative gaming platforms and services.
+                - link [ref=e393] [cursor=pointer]:
+                  - /url: /social-technologies/products/?filter-id=gaming
+                  - paragraph [ref=e394]: Overview
+              - generic [ref=e395]:
+                - generic [ref=e396]:
+                  - paragraph [ref=e397]: Open Source
+                  - paragraph [ref=e398]: Empower the community through open source technology.
+                - link [ref=e399] [cursor=pointer]:
+                  - /url: https://l.facebook.com/l.php?u=https%3A%2F%2Fopensource.fb.com%2F&h=AUBPbJwaKb_SPGEiY9KyPnz7sKSu6R01p8HyhC-6oYaDaIMMmZBlwvcbDmbklJSiU88DK9EEpKhGvYHIB81FpFyw7EQvI_FF8xB6Zot6jNruT80USEEGUxOzm5Y0JFsS4tc55qMJiTkXJaZ_gzOxLg
+                  - paragraph [ref=e400]: Overview
+              - generic [ref=e401]:
+                - generic [ref=e402]:
+                  - paragraph [ref=e403]: Social Integrations
+                  - paragraph [ref=e404]: Connect with and engage billions of people using our Meta technologies with our social integrations.
+                - link [ref=e405] [cursor=pointer]:
+                  - /url: /social-technologies/social-integrations/
+                  - paragraph [ref=e406]: Overview
+            - generic [ref=e408]:
+              - separator [ref=e409]
+              - button "Explore all products" [ref=e410] [cursor=pointer]
+              - separator [ref=e412]
+        - generic [ref=e416]:
+          - heading "Latest news" [level=3] [ref=e418]
+          - generic [ref=e420]:
+            - generic [ref=e421]:
+              - 'link "Link to the blog: Announcing WhatsApp Business Tools MCP: Set up and manage WhatsApp business from your AI agent" [ref=e423] [cursor=pointer]':
+                - /url: https://developers.facebook.com/blog/post/2026/09/15/whatsapp-business-messaging-mcp-ai-agent/
+                - 'generic "Featured Card Image: Announcing WhatsApp Business Tools MCP: Set up and manage WhatsApp business from your AI agent" [ref=e424]':
+                  - 'img "Featured Card Image: Announcing WhatsApp Business Tools MCP: Set up and manage WhatsApp business from your AI agent" [ref=e425]'
+                - generic [ref=e426]:
+                  - heading "SEPTEMBER 15, 2026" [level=6] [ref=e427]
+                  - 'heading "Announcing WhatsApp Business Tools MCP: Set up and manage WhatsApp business from your AI agent" [level=3] [ref=e428]'
+                  - paragraph [ref=e429]: Your AI agent can now set up WhatsApp business messaging Getting a WhatsApp Business integration running means moving between the Developer Console, Business Manager, the API reference, and your editor, then pasting an access token somewhere it shouldn't live. It's a lot of setup before you write any real code.WhatsApp Business Tools MCP changes...
+                  - paragraph [ref=e430]: Developer Tools, WhatsApp
+              - 'link "Link to the blog: Login with Facebook open beta: faster logins, less maintenance" [ref=e432] [cursor=pointer]':
+                - /url: https://developers.facebook.com/blog/post/2026/08/27/new-from-facebook-login-beta/
+                - 'generic "Featured Card Image: Login with Facebook open beta: faster logins, less maintenance" [ref=e433]':
+                  - 'img "Featured Card Image: Login with Facebook open beta: faster logins, less maintenance" [ref=e434]'
+                - generic [ref=e435]:
+                  - heading "AUGUST 27, 2026" [level=6] [ref=e436]
+                  - 'heading "Login with Facebook open beta: faster logins, less maintenance" [level=3] [ref=e437]'
+                  - paragraph [ref=e438]: "Login with Facebook is entering open beta on August 27, 2026, bringing a wave of improvements focused on one thing: fewer steps and less maintenance. Here is what is available in the open beta, what each feature does, and what it takes to adopt. Please see each section below for integration instructions. 1. Single Sign On (one tap) onAndroidandWeb..."
+                  - paragraph [ref=e439]: Business Tools, Platforms, Facebook, Facebook Login
+              - 'link "Link to the blog: Meta AI Developer Assistant Now Available for Developer Support" [ref=e441] [cursor=pointer]':
+                - /url: https://developers.facebook.com/blog/post/2026/08/04/meta-ai-developer-assistant-now-available/
+                - 'generic "Featured Card Image: Meta AI Developer Assistant Now Available for Developer Support" [ref=e442]':
+                  - 'img "Featured Card Image: Meta AI Developer Assistant Now Available for Developer Support" [ref=e443]'
+                - generic [ref=e444]:
+                  - heading "AUGUST 4, 2026" [level=6] [ref=e445]
+                  - heading "Meta AI Developer Assistant Now Available for Developer Support" [level=3] [ref=e446]
+                  - paragraph [ref=e447]: Today, we’re bringing Meta AI Developer Assistant to the developer support experience on developers.facebook.com by rolling out a revamped developer support experience powered by Meta AI Developer Assistant. When you visit developers.facebook.com/support, you’ll find an AI-powered assistant ready to help you troubleshoot issues, navigate compliance...
+                  - paragraph [ref=e448]: Developer Tools
+            - generic [ref=e449]:
+              - separator [ref=e450]
+              - button "Button to direct to the M4D all products page" [ref=e451] [cursor=pointer]:
+                - generic [ref=e452]: More on the blog
+              - separator [ref=e453]
+        - generic [ref=e459]:
+          - generic [ref=e460]:
+            - heading "Get our newsletter" [level=3] [ref=e461]
+            - paragraph [ref=e462]: Sign up for monthly updates from Meta for Developers.
+          - button "Sign up" [ref=e463] [cursor=pointer]
+    - contentinfo [ref=e469]:
+      - generic [ref=e470]:
+        - separator [aria-hidden] [ref=e471]
+        - generic [ref=e473]:
+          - generic [ref=e475]:
+            - generic [ref=e477]:
+              - img "Meta" [ref=e479]
+              - list [ref=e481]:
+                - listitem:
+                  - link "Facebook":
+                    - /url: https://www.facebook.com/MetaforDevelopers
+                    - img "Facebook"
+                - listitem:
+                  - link "Instagram":
+                    - /url: https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.instagram.com%2Fmetafordevelopers%2F&h=AUDZQB_ysc20oeMyMN0HuEgbbjv7hV5xURljyO0zuBhu51tZh29DtKY9eIfHXj48zbYldexX1umL4HONfa2qa6Ctr0-pFZu90Wl2zFwBK80_548rdcpLeECNnjgZPEweWVHeJYyDgQ3oCJM24hROMg
+                    - img "Instagram"
+                - listitem:
+                  - link "X":
+                    - /url: https://l.facebook.com/l.php?u=https%3A%2F%2Ftwitter.com%2Fmetafordevs&h=AUDZQB_ysc20oeMyMN0HuEgbbjv7hV5xURljyO0zuBhu51tZh29DtKY9eIfHXj48zbYldexX1umL4HONfa2qa6Ctr0-pFZu90Wl2zFwBK80_548rdcpLeECNnjgZPEweWVHeJYyDgQ3oCJM24hROMg
+                    - img "X"
+                - listitem:
+                  - link "LinkedIn":
+                    - /url: https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.linkedin.com%2Fshowcase%2Fmeta-for-developers%2F&h=AUDZQB_ysc20oeMyMN0HuEgbbjv7hV5xURljyO0zuBhu51tZh29DtKY9eIfHXj48zbYldexX1umL4HONfa2qa6Ctr0-pFZu90Wl2zFwBK80_548rdcpLeECNnjgZPEweWVHeJYyDgQ3oCJM24hROMg
+                    - img "LinkedIn"
+                - listitem:
+                  - link "YouTube":
+                    - /url: https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.youtube.com%2FMetaDevelopers%2F&h=AUDZQB_ysc20oeMyMN0HuEgbbjv7hV5xURljyO0zuBhu51tZh29DtKY9eIfHXj48zbYldexX1umL4HONfa2qa6Ctr0-pFZu90Wl2zFwBK80_548rdcpLeECNnjgZPEweWVHeJYyDgQ3oCJM24hROMg
+                    - img "YouTube"
+            - generic [ref=e483]:
+              - generic [ref=e486]:
+                - heading "Build with Meta" [level=2] [ref=e487]
+                - list [ref=e490]:
+                  - listitem [ref=e491]:
+                    - link "AI" [ref=e494] [cursor=pointer]:
+                      - /url: https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.llama.com%2F&h=AUDZQB_ysc20oeMyMN0HuEgbbjv7hV5xURljyO0zuBhu51tZh29DtKY9eIfHXj48zbYldexX1umL4HONfa2qa6Ctr0-pFZu90Wl2zFwBK80_548rdcpLeECNnjgZPEweWVHeJYyDgQ3oCJM24hROMg
+                  - listitem [ref=e495]:
+                    - link "Meta Horizon" [ref=e498] [cursor=pointer]:
+                      - /url: https://l.facebook.com/l.php?u=https%3A%2F%2Fdevelopers.meta.com%2Fhorizon%2F&h=AUDZQB_ysc20oeMyMN0HuEgbbjv7hV5xURljyO0zuBhu51tZh29DtKY9eIfHXj48zbYldexX1umL4HONfa2qa6Ctr0-pFZu90Wl2zFwBK80_548rdcpLeECNnjgZPEweWVHeJYyDgQ3oCJM24hROMg
+                  - listitem [ref=e499]:
+                    - link "Social technologies" [ref=e502] [cursor=pointer]:
+                      - /url: /social-technologies/
+                  - listitem [ref=e503]:
+                    - link "Wearables" [ref=e506] [cursor=pointer]:
+                      - /url: https://l.facebook.com/l.php?u=https%3A%2F%2Fdevelopers.meta.com%2Fwearables%2F&h=AUDZQB_ysc20oeMyMN0HuEgbbjv7hV5xURljyO0zuBhu51tZh29DtKY9eIfHXj48zbYldexX1umL4HONfa2qa6Ctr0-pFZu90Wl2zFwBK80_548rdcpLeECNnjgZPEweWVHeJYyDgQ3oCJM24hROMg
+              - generic [ref=e509]:
+                - heading "News" [level=2] [ref=e510]
+                - list [ref=e513]:
+                  - listitem [ref=e514]:
+                    - link "Meta for Developers" [ref=e517] [cursor=pointer]:
+                      - /url: https://l.facebook.com/l.php?u=https%3A%2F%2Fdevelopers.meta.com%2Fblog%2F&h=AUDZQB_ysc20oeMyMN0HuEgbbjv7hV5xURljyO0zuBhu51tZh29DtKY9eIfHXj48zbYldexX1umL4HONfa2qa6Ctr0-pFZu90Wl2zFwBK80_548rdcpLeECNnjgZPEweWVHeJYyDgQ3oCJM24hROMg
+                  - listitem [ref=e518]:
+                    - link "Blog" [ref=e521] [cursor=pointer]:
+                      - /url: /blog/
+                  - listitem [ref=e522]:
+                    - link "Success stories" [ref=e525] [cursor=pointer]:
+                      - /url: /success-stories/
+              - generic [ref=e528]:
+                - heading "Support" [level=2] [ref=e529]
+                - list [ref=e532]:
+                  - listitem [ref=e533]:
+                    - link "Developer Support" [ref=e536] [cursor=pointer]:
+                      - /url: /support/
+                  - listitem [ref=e537]:
+                    - link "Bug tool" [ref=e540] [cursor=pointer]:
+                      - /url: /support/bugs/
+                  - listitem [ref=e541]:
+                    - link "Platform status" [ref=e544] [cursor=pointer]:
+                      - /url: https://l.facebook.com/l.php?u=https%3A%2F%2Fmetastatus.com%2F&h=AUDZQB_ysc20oeMyMN0HuEgbbjv7hV5xURljyO0zuBhu51tZh29DtKY9eIfHXj48zbYldexX1umL4HONfa2qa6Ctr0-pFZu90Wl2zFwBK80_548rdcpLeECNnjgZPEweWVHeJYyDgQ3oCJM24hROMg
+                  - listitem [ref=e545]:
+                    - link "Developer community forum" [ref=e548] [cursor=pointer]:
+                      - /url: https://www.facebook.com/groups/fbdevelopers/
+                  - listitem [ref=e549]:
+                    - link "Report an incident" [ref=e552] [cursor=pointer]:
+                      - /url: /incident/report/
+              - generic [ref=e555]:
+                - heading "About us" [level=2] [ref=e556]
+                - list [ref=e559]:
+                  - listitem [ref=e560]:
+                    - link "About" [ref=e563] [cursor=pointer]:
+                      - /url: https://l.facebook.com/l.php?u=https%3A%2F%2Fabout.fb.com%2F&h=AUDZQB_ysc20oeMyMN0HuEgbbjv7hV5xURljyO0zuBhu51tZh29DtKY9eIfHXj48zbYldexX1umL4HONfa2qa6Ctr0-pFZu90Wl2zFwBK80_548rdcpLeECNnjgZPEweWVHeJYyDgQ3oCJM24hROMg
+                  - listitem [ref=e564]:
+                    - link "Careers" [ref=e567] [cursor=pointer]:
+                      - /url: https://www.facebook.com/careers
+              - generic [ref=e570]:
+                - heading "Terms and policies" [level=2] [ref=e571]
+                - list [ref=e574]:
+                  - listitem [ref=e575]:
+                    - link "Responsible platform initiatives" [ref=e578] [cursor=pointer]:
+                      - /url: /products/responsible-platform-initiatives/
+                  - listitem [ref=e579]:
+                    - link "Platform terms" [ref=e582] [cursor=pointer]:
+                      - /url: /terms/dfc_platform_terms/
+                  - listitem [ref=e583]:
+                    - link "Developer policies" [ref=e586] [cursor=pointer]:
+                      - /url: /devpolicy/
+                  - listitem [ref=e587]:
+                    - link "Privacy policy" [ref=e590] [cursor=pointer]:
+                      - /url: https://www.facebook.com/about/privacy
+                  - listitem [ref=e591]:
+                    - link "Cookies" [ref=e594] [cursor=pointer]:
+                      - /url: https://www.facebook.com/help/cookies
+          - button "Change language" [ref=e599] [cursor=pointer]:
+            - generic [ref=e600]: English (US)

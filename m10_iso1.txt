@@ -1,0 +1,6 @@
+PHPUnit 10.5.40 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.26
+Configuration: C:\xampp\htdocs\GrowthBoost\phpunit.xml
+
+No tests executed!

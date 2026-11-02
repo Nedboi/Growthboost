@@ -1,0 +1,30 @@
+PHPUnit 10.5.40 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.26
+Configuration: C:\xampp\htdocs\GrowthBoost\phpunit.xml
+
+
+Deprecated: Sentry\State\Scope::__construct(): Implicitly marking parameter $propagationContext as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\vendor\sentry\sentry\src\State\Scope.php on line 85
+
+Deprecated: Laravel\Sanctum\HasApiTokens::createToken(): Implicitly marking parameter $expiresAt as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\vendor\laravel\sanctum\src\HasApiTokens.php on line 46
+D......
+Deprecated: Laravel\Sanctum\Guard::isValidBearerToken(): Implicitly marking parameter $token as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\vendor\laravel\sanctum\src\Guard.php on line 131
+...................F                                       27 / 27 (100%)
+
+Time: 01:43.331, Memory: 24.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\AiWorkforceOrchestrationTest::test_quiet_hours_do_not_mask_dedupe_or_frequency_reasons
+Failed asserting that two strings are equal.
+--- Expected
++++ Actual
+@@ @@
+-'frequency_capped'
++'quiet_hours'
+
+C:\xampp\htdocs\GrowthBoost\tests\Feature\AiWorkforceOrchestrationTest.php:610
+C:\xampp\htdocs\GrowthBoost\vendor\laravel\framework\src\Illuminate\Foundation\Testing\TestCase.php:61
+
+FAILURES!
+Tests: 27, Assertions: 131, Failures: 1, Deprecations: 1.

@@ -1,0 +1,852 @@
+
+Deprecated: Laravel\Sanctum\HasApiTokens::createToken(): Implicitly marking parameter $expiresAt as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\vendor\laravel\sanctum\src\HasApiTokens.php on line 46
+
+Deprecated: Laravel\Sanctum\Guard::isValidBearerToken(): Implicitly marking parameter $token as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\vendor\laravel\sanctum\src\Guard.php on line 131
+
+   FAIL  Tests\Feature\NazmartIdentityHookTest
+  ! queue identity provisioning dispatches job for unlinked user → Return type of Carbon\Traits\Date::createFr… 86.12s  
+  ✓ queue identity provisioning is noop when integration disabled                                                0.23s  
+  ✓ queue identity provisioning is noop for linked user                                                          0.21s  
+  ✓ failed identity is requeued on next login                                                                    0.28s  
+  ✓ explicit retry redispatches stuck provisioning row                                                           0.25s  
+  ✓ identity retry endpoint requires auth and dispatches job                                                     1.29s  
+  ⨯ stores page shows identity onboarding state                                                                  4.97s  
+
+   PASS  Tests\Feature\NazmartIntegrationTest
+  ✓ client signs requests with hmac headers                                                                      0.37s  
+  ✓ mutations without idempotency key are rejected client side                                                   0.13s  
+  ✓ structured error is raised for api failures                                                                  0.17s  
+  ✓ identity provisioning creates and persists mapping                                                           0.16s  
+  ✓ identity provisioning failure marks link failed and is retryable                                             0.27s  
+
+   PASS  Tests\Feature\NazmartProductPostTest
+  ✓ product post creates nazmart product and records canonical url                                               0.24s  
+  ✓ product retry does not duplicate the nazmart product                                                         0.15s  
+  ✓ product creation requires mandatory fields                                                                   0.13s  
+  ✓ product creation blocked without active store                                                                0.17s  
+
+   PASS  Tests\Feature\NazmartStoreProvisioningTest
+  ✓ store creation job provisions and is idempotent                                                              0.26s  
+  ✓ store creation conflict marks failed with error code                                                         0.24s  
+  ✓ double submission creates a single store link                                                                0.38s  
+  ✓ store status endpoint enforces tenant isolation                                                              0.28s  
+
+   PASS  Tests\Feature\SocialProductPublishingTest
+  ✓ publishes product through nazmart and stores url                                                             0.38s  
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\NazmartIdentityHookTest > stores page shows identity onboarding state                          
+  Failed asserting that '<!DOCTYPE html>\n
+<html lang="en" class="sr">\n
+  <head>\n
+    <meta charset="UTF-8" />\n
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n
+    <meta name="csrf-token" content="xlB1OGgwCDYPxgpNlW3rZazSxy7bFi1H9ijkoGiz" />\n
+\n
+    <title>demo_site : My Stores</title>\n
+     <meta name="description" content='demo description' />\n
+<meta name='keywords' content='demo'>\n
+<link  nonce="NKxrVhAEHd3w60hC9PSbRrMIbQeGL5k7" rel="shortcut icon" href="http://localhost/default-image/150x50" type="image/x-icon">\n
+\n
+<meta name='copyright' content='@@@@'>\n
+\n
+<link  nonce="NKxrVhAEHd3w60hC9PSbRrMIbQeGL5k7" rel="apple-touch-icon" href="http://localhost/default-image/150x50">\n
+<meta name="mobile-web-app-capable" content="yes">\n
+<meta name="apple-mobile-web-app-status-bar-style" content="black">\n
+<meta name="apple-mobile-web-app-title" content="demo_site : My Stores">\n
+\n
+<meta property="og:type" content='website' />\n
+<meta property="og:title" content='demo_site : My Stores' />\n
+\n
+<meta property="og:description" content='demo description' />\n
+<meta property="og:image" content='http://localhost/default-image/150x50' />\n
+<meta property="og:image:type" content='image/png'>\n
+<meta property="og:image:width" content='150'>\n
+<meta property="og:image:height" content='50'>\n
+<meta property="og:url" content="http://localhost/user/stores" />\n
+<meta property="og:locale" content="en_En" />\n
+<meta property="og:site_name" content='demo_site' />\n
+\n
+<meta name='og:email' content='demo@gmail.com'>\n
+<meta name='og:phone_number' content='0xxxxxxxx'>\n
+\n
+<meta itemprop="name" content="demo_site : My Stores">\n
+<meta itemprop="description" content="demo description">\n
+<meta itemprop="image" content="http://localhost/default-image/150x50">\n
+\n
+<meta name="twitter:title" content='My Stores' />\n
+<meta name="twitter:description" content='demo description' />\n
+<meta name="twitter:card" content='summary' />\n
+<meta name="twitter:image" content='http://localhost/default-image/150x50' />\n
+<link  nonce="NKxrVhAEHd3w60hC9PSbRrMIbQeGL5k7" rel="canonical" href="http://localhost/user/stores" />\n
+<meta name="robots" content='follow' />\n
+<meta property="base_url" content="http://localhost">\n
+\n
+    <link nonce="NKxrVhAEHd3w60hC9PSbRrMIbQeGL5k7" rel="shortcut icon" href="http://localhost/default-image/25x25" >\n
+    <link nonce="NKxrVhAEHd3w60hC9PSbRrMIbQeGL5k7" rel="manifest" href="http://localhost/pwa/manifest.json">\r\n
+<link nonce="NKxrVhAEHd3w60hC9PSbRrMIbQeGL5k7" rel="apple-touch-icon" sizes="180x180" href="http://localhost/GrowthBoost/public/pwa/icons/apple-touch-icon.png">\r\n
+<link nonce="NKxrVhAEHd3w60hC9PSbRrMIbQeGL5k7" rel="icon" type="image/png" sizes="192x192" href="http://localhost/GrowthBoost/public/pwa/icons/icon-192.png">\r\n
+<meta name="mobile-web-app-capable" content="yes">\r\n
+<meta name="apple-mobile-web-app-capable" content="yes">\r\n
+<meta name="apple-mobile-web-app-title" content="demo_site">\r\n
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\r\n
+<meta name="format-detection" content="telephone=no">\r\n
+<link nonce="NKxrVhAEHd3w60hC9PSbRrMIbQeGL5k7" rel="stylesheet" href="http://localhost/GrowthBoost/assets/frontend/css/pwa.css">\r\n
+<script nonce="NKxrVhAEHd3w60hC9PSbRrMIbQeGL5k7">\r\n
+    window.gbPwaWorkerUrl = "http:\/\/localhost\/sw.js";\r\n
+    window.gbPwaScope = "http:\/\/localhost\/";\r\n
+    window.gbPwaIcon = "http:\/\/localhost\/GrowthBoost\/public\/pwa\/icons\/icon-192.png";\r\n
+</script>\r\n
+    <link  nonce="NKxrVhAEHd3w60hC9PSbRrMIbQeGL5k7" href="http://localhost/GrowthBoost/assets/global/css/bootstrap.min.css" rel="stylesheet" type="text/css" />\n
+    <link nonce="NKxrVhAEHd3w60hC9PSbRrMIbQeGL5k7" href="http://localhost/GrowthBoost/assets/global/css/bootstrap-icons.min.css" rel="stylesheet" type="text/css" />\n
+    <link  nonce="NKxrVhAEHd3w60hC9PSbRrMIbQeGL5k7 "href="http://localhost/GrowthBoost/assets/frontend/css/swiper-bundle.min.css" rel="stylesheet" type="text/css" />\n
+    <link  nonce="NKxrVhAEHd3w60hC9PSbRrMIbQeGL5k7 "href="http://localhost/GrowthBoost/assets/frontend/css/venobox.min.css" rel="stylesheet" type="text/css" />\n
+    <link nonce="NKxrVhAEHd3w60hC9PSbRrMIbQeGL5k7 "href="http://localhost/GrowthBoost/assets/global/css/nice-select.css" rel="stylesheet" type="text/css" />\n
+    <link nonce="NKxrVhAEHd3w60hC9PSbRrMIbQeGL5k7 "href="http://localhost/GrowthBoost/assets/global/css/select2.min.css" rel="stylesheet" type="text/css" />\n
+    <link nonce="NKxrVhAEHd3w60hC9PSbRrMIbQeGL5k7"  href="http://localhost/GrowthBoost/assets/global/css/aos.css" rel="stylesheet" type="text/css" />\n
+    <link nonce="NKxrVhAEHd3w60hC9PSbRrMIbQeGL5k7" href="http://localhost/GrowthBoost/assets/frontend/css/root.css" rel="stylesheet" type="text/css" />\n
+    <link nonce="NKxrVhAEHd3w60hC9PSbRrMIbQeGL5k7" href="http://localhost/GrowthBoost/assets/frontend/css/common.css" rel="stylesheet" type="text/css" />\n
+               <link nonce="NKxrVhAEHd3w60hC9PSbRrMIbQeGL5k7" href="http://localhost/GrowthBoost/assets/frontend/css/dashboard.css" rel="stylesheet" type="text/css" />\n
+         <link nonce="NKxrVhAEHd3w60hC9PSbRrMIbQeGL5k7" href="http://localhost/GrowthBoost/assets/global/css/simplebar.min.css" rel="stylesheet" type="text/css" />\n
+          <link nonce="NKxrVhAEHd3w60hC9PSbRrMIbQeGL5k7" href="http://localhost/GrowthBoost/assets/frontend/css/custom.css" rel="stylesheet" type="text/css" />\n
+    <link nonce="NKxrVhAEHd3w60hC9PSbRrMIbQeGL5k7" href="http://localhost/GrowthBoost/assets/global/css/toastr.css" rel="stylesheet" type="text/css" />\n
+    \n
+        <style nonce="NKxrVhAEHd3w60hC9PSbRrMIbQeGL5k7">\n
+\n
+:root{\n
+    --color-primary:  #7f56d9 !important;\n
+    --color-primary-light: rgba(127,86,217,0.09) !important;\n
+    --color-primary-light-2: rgba(127,86,217,0.2) !important;\n
+    --color-primary-light-3: rgba(127,86,217,0.03) !important;\n
+    --color-secondary: #ffbf00 !important;\n
+    --color-secondary-light:rgba(255,191,0,0.09) !important;\n
+    --text-primary:#24282c !important;\n
+    --text-secondary:#545454 !important;\n
+    --color-primary-text: #ffffff !important;\n
+    --color-secondary-text: #6a7b65 !important;\n
+}\n
+</style>\n
+        \n
+\n
+    <style nonce="NKxrVhAEHd3w60hC9PSbRrMIbQeGL5k7">\n
+        .auth .auth-left{\n
+            z-index: 1;\n
+            overflow: hidden;\n
+        }\n
+        .auth .auth-left::before {\n
+          content: url("http://localhost/GrowthBoost/assets/images/default/auth-bg.png");\n
+          display: block;\n
+          width: 94%;\n
+          z-index: 2;\n
+          height: 94%;\n
+          position: absolute;\n
+          bottom: 0;\n
+          right: 0;\n
+          z-index: -1;\n
+        }\n
+\n
+   </style>\n
+  </head>\n
+  <body>\n
+\n
+\n
+\n
+      \n
+                       <header class="gb-header">\n
+    \n
+    <div class="gb-header-container">\n
+        <button class="gb-menu-btn sidebar-trigger d-xl-none d-flex">\n
+            <span></span>\n
+            <span></span>\n
+            <span></span>\n
+        </button>\n
+\n
+        <div class="gb-logo">\n
+            <a href="http://localhost/user/dashboard">\n
+                                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgNTAiPjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iNTAiIGZpbGw9IiM2ZjQyYzEiLz48dGV4dCB4PSIxMCIgeT0iMzUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IndoaXRlIj5Hcm93dGhCb29zdDxzcGFuIHN0eWxlPSJmb250LXNpemU6MTQiPkFJPC9zcGFuPjwvdGV4dD48L3N2Zz4=" alt="GrowthBoost AI" style="max-width:180px;height:auto;" />\n
+                            </a>\n
+        </div>\n
+\n
+        <div class="gb-header-actions">\n
+            <div class="gb-nav-item">\n
+                <a target="_blank" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Browse Frontend" href="http://localhost">\n
+                    <i class="bi bi-globe-americas"></i>\n
+                </a>\n
+            </div>\n
+\n
+            <div class="gb-nav-item gb-notifications">\n
+                <div class="dropdown">\n
+                    <a class="dropdown-toggle gb-noti-btn" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">\n
+                        <i class="bi bi-bell"></i>\n
+                                            </a>\n
+                    <div class="dropdown-menu dropdown-menu-end gb-noti-dropdown">\n
+                        <div class="gb-noti-header">\n
+                            <h6>Notifications</h6>\n
+                                                    </div>\n
+                        <ul class="gb-noti-list" data-simplebar>\n
+                                                            <li class="gb-noti-empty">\n
+                                    <p class="text-danger">Nothing Found !!</p>\n
+                                </li>\n
+                                                    </ul>\n
+                                            </div>\n
+                </div>\n
+            </div>\n
+\n
+            <div class="gb-nav-item gb-profile">\n
+                <div class="dropdown">\n
+                    <a class="dropdown-toggle gb-profile-btn" href="javascript:void(0)" role="button" data-bs-toggle="dropdown" aria-expanded="false">\n
+                        <img src="http://localhost/default-image/150x150" alt="profile" class="gb-profile-img" />\n
+                    </a>\n
+                    <div class="dropdown-menu dropdown-menu-end gb-profile-dropdown">\n
+                        <div class="gb-profile-header">\n
+                            <h6>Welcome, <span class="gb-user-name">Hook Merchant</span>!</h6>\n
+                            <div class="gb-balance gb-balance-md">\n
+                                <span class="gb-balance-label">Balance</span>\n
+                                <span class="gb-balance-amount">0</span>\n
+                            </div>\n
+                        </div>\n
+                        <ul class="gb-profile-menu">\n
+                            <li>\n
+                                <a href="http://localhost/user/profile" class="dropdown-item">\n
+                                    <i class="bi bi-person"></i> My Account\n
+                                </a>\n
+                            </li>\n
+                            <li>\n
+                                <a href="http://localhost/user/deposit" class="dropdown-item">\n
+                                    <i class="bi bi-wallet"></i> Deposit\n
+                                </a>\n
+                            </li>\n
+                            <li>\n
+                                <a href="http://localhost/user/withdraw" class="dropdown-item">\n
+                                    <i class="bi bi-layer-backward"></i> Withdraw\n
+                                </a>\n
+                            </li>\n
+                            <li>\n
+                                <a href="http://localhost/user/logout" class="dropdown-item">\n
+                                    <i class="bi bi-box-arrow-left"></i> Logout\n
+                                </a>\n
+                            </li>\n
+                        </ul>\n
+                    </div>\n
+                </div>\n
+            </div>\n
+        </div>\n
+    </div>\n
+</header>\n
+\n
+<aside class="aside">\n
+        <div class="side-content">\n
+        <a href="http://localhost/user/dashboard" class="sidebar-logo d-block">\n
+            <div class="site-logo">\n
+                <img class="img-fluid" src="http://localhost/default-image/150x50" alt="site-logo.jpg" />\n
+            </div>\n
+        </a>\n
+\n
+        <div class="sidemenu-wrapper">\n
+            <div class="sidebar-body" data-simplebar>\n
+                <ul class="sidemenu-list">\n
+                    <li class="side-menu-title">\n
+                        Main\n
+                    </li>\n
+\n
+                    <li class="sidemenu-item">\n
+                        <a href="http://localhost/user/dashboard" class="sidemenu-link ">\n
+                            <div class="sidemenu-icon">\n
+                                <i class="bi bi-grid-1x2"></i>\n
+                            </div>\n
+                            <span>\n
+                                Dashboard\n
+                            </span>\n
+                        </a>\n
+                    </li>\n
+\n
+                    <li class="sidemenu-item">\n
+                        <a href="http://localhost/user/stores" class="sidemenu-link active">\n
+                            <div class="sidemenu-icon">\n
+                                <i class="bi bi-shop"></i>\n
+                            </div>\n
+                            <span>\n
+                                My Stores\n
+                            </span>\n
+                        </a>\n
+                    </li>\n
+\n
+                    \n
+                    <li class="sidemenu-item">\n
+                        <a href="javascript:void(0)" class="sidemenu-link sidemenu-collapse\n
+                            ">\n
+                            <div class="sidemenu-icon">\n
+                                <i class="bi bi-stickies"></i>\n
+                            </div>\n
+                            <span>\n
+                                Post Feed\n
+                                <small><i class="bi bi-chevron-down"></i></small>\n
+                            </span>\n
+                        </a>\n
+\n
+                        <div class="side-menu-dropdown ">\n
+                            <ul class="sub-menu">\n
+                                <li class="sub-menu-item">\n
+                                    <a class="sidebar-menu-link " href="http://localhost/user/post/create">\n
+                                        <span>\n
+                                            <i class="bi bi-pencil-square"></i>\n
+                                        </span>\n
+                                        <p>\n
+                                            Create Post\n
+                                        </p>\n
+                                    </a>\n
+                                </li>\n
+\n
+                                <li class="sub-menu-item">\n
+                                    <a class="sidebar-menu-link " href="http://localhost/user/posts">\n
+                                        <span>\n
+                                            <i class="bi bi-newspaper"></i>\n
+                                        </span>\n
+                                        <p>\n
+                                            All Post\n
+                                        </p>\n
+                                    </a>\n
+                                </li>\n
+                            </ul>\n
+                        </div>\n
+                    </li>\n
+\n
+                    <li class="sidemenu-item">\n
+                        <a href="javascript:void(0)" class="sidemenu-link sidemenu-collapse\n
+                            ">\n
+                            <div class="sidemenu-icon">\n
+                                <i class="bi bi-person-gear"></i>\n
+                            </div>\n
+                            <span>\n
+                                Social Accounts\n
+                                <small><i class="bi bi-chevron-down"></i></small>\n
+                            </span>\n
+                        </a>\n
+\n
+                        <div class="side-menu-dropdown ">\n
+                            <ul class="sub-menu">\n
+                                <li class="sub-menu-item">\n
+                                    <a class="sidebar-menu-link " href="http://localhost/user/social/accounts">\n
+                                        <span>\n
+                                            <i class="bi bi-person-lines-fill"></i>\n
+                                        </span>\n
+                                        <p>\n
+                                            Account List\n
+                                        </p>\n
+                                    </a>\n
+                                </li>\n
+\n
+                                <li class="sub-menu-item">\n
+                                    <a class="sidebar-menu-link " href="http://localhost/user/social/platforms">\n
+                                        <span>\n
+                                            <i class="bi bi-gear-wide-connected"></i>\n
+                                        </span>\n
+                                        <p>\n
+                                            Platform\n
+                                        </p>\n
+                                    </a>\n
+                                </li>\n
+                            </ul>\n
+                        </div>\n
+                    </li>\n
+\n
+                    <li class="sidemenu-item">\n
+                        <a href="javascript:void(0)" class="sidemenu-link sidemenu-collapse\n
+                            ">\n
+                            <div class="sidemenu-icon">\n
+                                <i class="bi bi-play-btn"></i>\n
+                            </div>\n
+                            <span>\n
+                                AI Contents\n
+                                <small><i class="bi bi-chevron-down"></i></small>\n
+                            </span>\n
+                        </a>\n
+\n
+                        <div class="side-menu-dropdown ">\n
+                            <ul class="sub-menu">\n
+                                <li class="sub-menu-item">\n
+                                    <a class="sidebar-menu-link " href="http://localhost/user/ai/content">\n
+                                        <span><i class="bi bi-card-text"></i></span>\n
+                                        <p>Text Contents</p>\n
+                                    </a>\n
+                                </li>\n
+\n
+                                <li class="sub-menu-item">\n
+                                    <a class="sidebar-menu-link " href="http://localhost/user/ai/image">\n
+                                        <span><i class="bi bi-image"></i></span>\n
+                                        <p>Image Contents</p>\n
+                                    </a>\n
+                                </li>\n
+\n
+                                <li class="sub-menu-item">\n
+                                    <a class="sidebar-menu-link " href="http://localhost/user/ai/video">\n
+                                        <span><i class="bi bi-camera-video"></i></span>\n
+                                        <p>Video Contents</p>\n
+                                    </a>\n
+                                </li>\n
+\n
+\n
+                            </ul>\n
+                        </div>\n
+                    </li>\n
+\n
+\n
+                    <li class="sidemenu-item">\n
+                        <a href="javascript:void(0)" class="sidemenu-link sidemenu-collapse\n
+                            ">\n
+                            <div class="sidemenu-icon">\n
+                                <i class="bi bi-collection-play"></i>\n
+                            </div>\n
+                            <span>\n
+                                AI Galleries\n
+                                <small><i class="bi bi-chevron-down"></i></small>\n
+                            </span>\n
+                        </a>\n
+\n
+                        <div class="side-menu-dropdown ">\n
+                            <ul class="sub-menu">\n
+                                <li class="sub-menu-item">\n
+                                    <a class="sidebar-menu-link " href="http://localhost/user/ai/image/gallery">\n
+                                        <span><i class="bi bi-images"></i></span>\n
+                                        <p>Image Gallery</p>\n
+                                    </a>\n
+                                </li>\n
+\n
+                                <li class="sub-menu-item">\n
+                                    <a class="sidebar-menu-link " href="http://localhost/user/ai/video/gallery">\n
+                                        <span><i class="bi bi-film"></i></span>\n
+                                        <p>Video Gallery</p>\n
+                                    </a>\n
+                                </li>\n
+                            </ul>\n
+                        </div>\n
+                    </li>\n
+\n
+\n
+                    <li class="sidemenu-item">\n
+                        <a href="http://localhost/user/plans" class="sidemenu-link  ">\n
+                            <div class="sidemenu-icon" data-bs-toggle="tooltip" data-bs-placement="right" data-bs-custom-class="custom-tooltip" data-bs-title="Plans">\n
+                                <i class="bi bi-box-seam"></i>\n
+                            </div>\n
+                            <span>\n
+                                Plans\n
+                            </span>\n
+                        </a>\n
+                    </li>\n
+\n
+                    <li class="sidemenu-item">\n
+                        <a href="javascript:void(0)" class='sidemenu-link sidemenu-collapse\n
+                                '>\n
+                            <div class="sidemenu-icon">\n
+                                <i class="bi bi-graph-up"></i>\n
+                            </div>\n
+                            <span>\n
+                                Reports <small><i class="bi bi-chevron-down"></i></small>\n
+                            </span>\n
+                        </a>\n
+\n
+                        <div class="side-menu-dropdown  ">\n
+                            <ul class="sub-menu">\n
+\n
+                                <li class="sub-menu-item">\n
+                                    <a class="sidebar-menu-link " href="http://localhost/user/report/subscription">\n
+                                        <span>\n
+                                            <i class="bi bi-bookmarks"></i>\n
+                                        </span>\n
+\n
+                                        <p>\n
+                                            Subscription Reports\n
+                                        </p>\n
+                                    </a>\n
+                                </li>\n
+\n
+                                <li class="sub-menu-item">\n
+                                    <a class="sidebar-menu-link " href="http://localhost/user/report/credit">\n
+                                        <span><i class="bi bi-credit-card-2-front"></i></span>\n
+                                        <p>\n
+                                            Credit Reports\n
+                                        </p>\n
+                                    </a>\n
+                                </li>\n
+\n
+                                <li class="sub-menu-item">\n
+                                    <a class="sidebar-menu-link  " href="http://localhost/user/report/deposit">\n
+                                        <span><i class="bi bi-wallet"></i></span>\n
+                                        <p>\n
+                                            Deposit Reports\n
+                                        </p>\n
+                                    </a>\n
+                                </li>\n
+\n
+                                <li class="sub-menu-item">\n
+                                    <a class="sidebar-menu-link " href="http://localhost/user/report/withdraw">\n
+                                        <span><i class="bi bi-box-arrow-in-up-left"></i></span>\n
+                                        <p>\n
+                                            Withdraw Reports\n
+                                        </p>\n
+                                    </a>\n
+                                </li>\n
+\n
+                                \n
+                                <li class="sub-menu-item">\n
+                                    <a class="sidebar-menu-link " href="http://localhost/user/report/transaction">\n
+                                        <span><i class="bi bi-arrow-left-right"></i></span>\n
+                                        <p>Transaction Reports</p>\n
+                                    </a>\n
+                                </li>\n
+\n
+                                <li class="sub-menu-item">\n
+                                    <a class="sidebar-menu-link " href="http://localhost/user/report/kyc">\n
+                                        <span><i class="bi bi-shield-lock"></i></span>\n
+                                        <p>\n
+                                            KYC Reports\n
+                                        </p>\n
+                                    </a>\n
+                                </li>\n
+\n
+                                \n
+                            </ul>\n
+                        </div>\n
+                    </li>\n
+\n
+                    <li class="sidemenu-item">\n
+                        <a href="http://localhost/user/tickets" class="sidemenu-link  ">\n
+                            <div class="sidemenu-icon">\n
+                                <i class="bi bi-patch-question"></i>\n
+                            </div>\n
+\n
+                            <span>\n
+                                Tickets\n
+                            </span>\n
+                        </a>\n
+                    </li>\n
+\n
+                    <li class="side-menu-title">\n
+                        Setting\n
+                    </li>\n
+\n
+                    <li class="sidemenu-item">\n
+                        <a href="http://localhost/user/profile" class="sidemenu-link  ">\n
+                            <div class="sidemenu-icon">\n
+                                <i class="bi bi-gear"></i>\n
+                            </div>\n
+\n
+                            <span>\n
+                                Profile\n
+                            </span>\n
+                        </a>\n
+                    </li>\n
+                </ul>\n
+            </div>\n
+\n
+            <div class="sidebar-footer">\n
+                <div class="header-right-item">\n
+                    <div class="dropdown currency">\n
+                        <button class="dropdown-toggle" type="button" >\n
+                            \n
+                        </button>\n
+\n
+                                            </div>\n
+                </div>\n
+\n
+                <div class="total-balance">\n
+                    <h4>\n
+                        0\n
+                    </h4>\n
+                    <p>\n
+                        Total Balance\n
+                    </p>\n
+                </div>\n
+                <a href="http://localhost/user/logout"><span><i class="bi bi-box-arrow-right"></i></span>\n
+                    Logout\n
+                </a>\n
+            </div>\n
+        </div>\n
+    </div>\n
+</aside>\n
+                <main class="main" id="main">\n
+                     <section class='main-wrapper '>\n
+                    <div class="i-card-md">\r\n
+        <div class="card-header">\r\n
+            <h4 class="card-title">My Stores</h4>\r\n
+            <a href="http://localhost/user/stores/create" class="i-btn btn--primary btn--lg">\r\n
+                <i class="bi bi-plus"></i> Create Store / Website\r\n
+            </a>\r\n
+        </div>\r\n
+        <div class="card-body">\r\n
+            \r\n
+                        <div class="alert d-flex align-items-center justify-content-between alert-secondary mb-4">\r\n
+                <span>\r\n
+                    <span class="badge bg-danger me-2">Account Connection Failed</span>\r\n
+                                            <small class="text-muted">Your Store Actions Will Retry Automatically At Your Next Login.</small>\r\n
+                                    </span>\r\n
+                                    <form method="POST" action="http://localhost/user/stores/identity/retry" class="d-inline">\r\n
+                        <input type="hidden" name="_token" value="xlB1OGgwCDYPxgpNlW3rZazSxy7bFi1H9ijkoGiz" autocomplete="off">                        <button type="submit" class="i-btn btn--sm primary circle">Retry</button>\r\n
+                    </form>\r\n
+                            </div>\r\n
+\r\n
+                        \r\n
+                            <div class="text-center py-5">\r\n
+                    <i class="bi bi-shop fs-1 text-muted"></i>\r\n
+                    <p class="text-muted mt-2">You Have No Stores Yet. Create Your Online Store To Start Selling.</p>\r\n
+                    <a href="http://localhost/user/stores/create" class="i-btn btn--primary btn--lg mt-2">\r\n
+                        Create Store / Website\r\n
+                    </a>\r\n
+                </div>\r\n
+                    </div>\r\n
+    </div>\r\n
+            </section>\n
+             </main>\n
+        \n
+    <script nonce="NKxrVhAEHd3w60hC9PSbRrMIbQeGL5k7"  src="http://localhost/GrowthBoost/assets/global/js/jquery-3.7.1.min.js"></script>\n
+    <script  nonce="NKxrVhAEHd3w60hC9PSbRrMIbQeGL5k7" src="http://localhost/GrowthBoost/assets/global/js/bootstrap.bundle.min.js"></script>\n
+    <script nonce="NKxrVhAEHd3w60hC9PSbRrMIbQeGL5k7" src="http://localhost/GrowthBoost/assets/frontend/js/swiper-bundle.min.js"></script>\n
+    <script nonce="NKxrVhAEHd3w60hC9PSbRrMIbQeGL5k7" src="http://localhost/GrowthBoost/assets/frontend/js/venobox.min.js"></script>\n
+    <script nonce="NKxrVhAEHd3w60hC9PSbRrMIbQeGL5k7" src="http://localhost/GrowthBoost/assets/global/js/nice-select.min.js"></script>\n
+    <script nonce="NKxrVhAEHd3w60hC9PSbRrMIbQeGL5k7" src="http://localhost/GrowthBoost/assets/global/js/select2.min.js"></script>\n
+    <script nonce="NKxrVhAEHd3w60hC9PSbRrMIbQeGL5k7" src="http://localhost/GrowthBoost/assets/global/js/aos.js"></script>\n
+    <script nonce="NKxrVhAEHd3w60hC9PSbRrMIbQeGL5k7" src="http://localhost/GrowthBoost/assets/global/js/purify.js"></script>\n
+          <script nonce="NKxrVhAEHd3w60hC9PSbRrMIbQeGL5k7" src="http://localhost/GrowthBoost/assets/frontend/js/dashboard.js"></script>\n
+      <script nonce="NKxrVhAEHd3w60hC9PSbRrMIbQeGL5k7" src="http://localhost/GrowthBoost/assets/global/js/simplebar.min.js"></script>\n
+      <script nonce="NKxrVhAEHd3w60hC9PSbRrMIbQeGL5k7" src="http://localhost/GrowthBoost/assets/frontend/js/initiate.js"></script>\n
+        <script nonce="NKxrVhAEHd3w60hC9PSbRrMIbQeGL5k7" src="http://localhost/GrowthBoost/assets/global/js/toastify-js.js"></script>\n
+    <script nonce="NKxrVhAEHd3w60hC9PSbRrMIbQeGL5k7" src="http://localhost/GrowthBoost/assets/global/js/helper.js"></script>\n
+\n
+    <script nonce="NKxrVhAEHd3w60hC9PSbRrMIbQeGL5k7">\n
+      "use strict";\n
+\n
+      $(document).on('click', '.mega-menu-click', function (e) {\n
+\n
+        e.preventDefault()\n
+\n
+      });\n
+\n
+\n
+       $('img[data-fallback]').on('error', function() {\n
+            var fallbackImage = $(this).data('fallback');\n
+            $(this).attr('src', fallbackImage);\n
+        });\n
+\n
+               // update status event start\n
+         $(document).on('click', '.status-update', function (e) {\n
+            const id = $(this).attr('data-id')\n
+            const key = $(this).attr('data-key')\n
+            var column = ($(this).attr('data-column'))\n
+            var route = ($(this).attr('data-route'))\n
+            var modelName = ($(this).attr('data-model'))\n
+            var status = ($(this).attr('data-status'))\n
+            const data = {\n
+                'id': id,\n
+                'model': modelName,\n
+                'column': column,\n
+                'status': status,\n
+                'key': key,\n
+                "_token" :"xlB1OGgwCDYPxgpNlW3rZazSxy7bFi1H9ijkoGiz",\n
+            }\n
+            updateStatus(route, data)\n
+            })\n
+\n
+            // update status method\n
+            function updateStatus(route, data) {\n
+            var responseStatus;\n
+            $.ajax({\n
+                method: 'POST',\n
+                url: route,\n
+                data: data,\n
+                dataType: 'json',\n
+                success: function (response) {\n
+                    if (response) {\n
+                        responseStatus = response.status? "success" :"danger"\n
+                        toastr(response.message,responseStatus)\n
+                        if(response.reload){\n
+                            location.reload()\n
+                        }\n
+                    }\n
+                },\n
+                error: function (error) {\n
+\n
+                    handleAjaxError(error);\n
+                                        \n
+                }\n
+            })\n
+            }\n
+      \n
+\n
+\n
+      $('.social-share').on('click', function (e) {\n
+            e.preventDefault();\n
+\n
+            const url = $(this).data('url');\n
+            const name = $(this).data('name');\n
+            const width = $(this).data('width') || 600;\n
+            const height = $(this).data('height') || 450;\n
+\n
+            const left = (screen.width / 2) - (width / 2);\n
+            const top = (screen.height / 2) - (height / 2);\n
+\n
+\n
+            window.open(url, name, `width=${width},height=${height},top=${top},left=${left}`);\n
+        });\n
+\n
+      // read notification\n
+      $(document).on('click','.read-notification',function(e){\n
+          e.preventDefault()\n
+          var href = $(this).attr('data-href')\n
+          var id = $(this).attr('data-id')\n
+          readNotification(href,id)\n
+\n
+      })\n
+\n
+      // read Notification\n
+      function readNotification(href,id){\n
+          $.ajax({\n
+              method:'post',\n
+              url: "http://localhost/user/notification/read",\n
+              data:{\n
+                  "_token": "xlB1OGgwCDYPxgpNlW3rZazSxy7bFi1H9ijkoGiz",\n
+                  'id':id\n
+              },\n
+              dataType: 'json'\n
+              }).then(response =>{\n
+              if(!response.status){\n
+                  toastr(response.message,'danger')\n
+              }\n
+              else{\n
+                  window.location.href = href\n
+              }}).fail((jqXHR, textStatus, errorThrown) => {\n
+                  toastr(jqXHR.statusText, 'danger');\n
+              });\n
+      }\n
+\n
+      // cookie configuration\n
+      $(document).on('click','.cookie-control',function(e){\n
+\n
+        e.preventDefault()\n
+\n
+          var route = $(this).attr('data-route')\n
+\n
+          $.ajax({\n
+                method:'get',\n
+                url: route,\n
+                dataType: 'json',\n
+\n
+                success: function(response){\n
+\n
+                     toastr(response.message,'success')\n
+\n
+                },\n
+                error: function (error){\n
+\n
+                    handleAjaxError(error);\n
+                }\n
+            })\n
+      })\n
+\n
+      $(document).on('click','.toggle-password',function(e){\n
+\n
+        e.preventDefault()\n
+\n
+          var parentAuthInput = $(this).closest('.auth-input');\n
+          var passwordField = parentAuthInput.find('.toggle-input');\n
+          var fieldType = passwordField.attr('type') === 'password' ? 'text' : 'password';\n
+          passwordField.attr('type', fieldType);\n
+          var toggleIcon = parentAuthInput.find('.toggle-icon');\n
+          toggleIcon.toggleClass('bi-eye bi-eye-slash');\n
+      });\n
+\n
+        $(document).on('click','#genarate-captcha',function(e){\n
+            e.preventDefault()\n
+            var url = "http://localhost/captcha?:randId"\n
+            url = (url.replace(':randId',Math.random()))\n
+            document.getElementById('default-captcha').src = url;\n
+\n
+        })\n
+\n
+        //delete event start\n
+        $(document).on('click', ".delete-item", function (e) {\n
+            e.preventDefault();\n
+            var href = $(this).attr('data-href');\n
+            var message = "Are You Sure You Want To Remove These Record ?"\n
+            if (($(this).attr('data-message'))) {\n
+                message = $(this).attr('data-message')\n
+            }\n
+\n
+            var cleanContent = DOMPurify.sanitize(message);\n
+\n
+            var src = "http://localhost/GrowthBoost/assets/images/default/trash-bin.gif";\n
+            $('.action-img').attr("src",src)\n
+            $("#action-href").attr("href", href);\n
+            $(".warning-message").html(cleanContent)\n
+            $("#actionModal").modal("show");\n
+        })\n
+\n
+\n
+          $(document).on('click', ".subscribe-plan", function (e) {\n
+                e.preventDefault();\n
+                var href = $(this).attr('data-href');\n
+                var message = "Are You Sure You Want To Subscribe In This Plan?"\n
+                if (($(this).attr('data-message'))) {\n
+                    message = $(this).attr('data-message')\n
+                }\n
+\n
+                var cleanContent = DOMPurify.sanitize(message);\n
+\n
+                $("#action-href").attr("href", href);\n
+                $(".warning-message").html(cleanContent)\n
+                $("#actionModal").modal("show");\n
+         })\n
+\n
+\n
+        // Summer note\n
+        $(document).on("click", ".close", function (e) {\n
+            $(this).closest(".modal").modal("hide");\n
+        });\n
+        $(document).on('click', '.note-btn.dropdown-toggle', function (e) {\n
+\n
+            var $clickedDropdown = $(this).next();\n
+            $('.note-dropdown-menu.show').not($clickedDropdown).removeClass('show');\n
+            $clickedDropdown.toggleClass('show');\n
+            e.stopPropagation();\n
+        });\n
+\n
+        $(document).on('click', function(e) {\n
+            if (!$(e.target).closest('.note-btn.dropdown-toggle').length) {\n
+                $(".note-dropdown-menu").removeClass("show");\n
+            }\n
+        });\n
+\n
+\n
+        const pagination = document.getElementById("pagination");\n
+\n
+        if(pagination){\n
+            if (pagination.children.length > 0) {\n
+                pagination.classList.remove("mt-0");\n
+                pagination.classList.add("mt-5");\n
+            } else {\n
+                pagination.classList.remove("mt-5");\n
+                pagination.classList.add("mt-0");\n
+            }\n
+        }\n
+\n
+        $(document).on('click', ".sidemenu-collapse", function(e) {\n
+            e.preventDefault();\n
+        });\n
+\n
+    </script>\n
+\n
+        <script nonce="NKxrVhAEHd3w60hC9PSbRrMIbQeGL5k7" src="http://localhost/GrowthBoost/assets/frontend/js/pwa.js"></script>\n
+          </body>\n
+' [ASCII](length: 36832) contains "Account connection failed" [ASCII](length: 25).
+
+  at tests\Feature\NazmartIdentityHookTest.php:158
+    154▕         $response = $this->actingAs($user, 'web')->get('/user/stores');
+    155▕ 
+    156▕         // Page renders with the onboarding state (integration configured).
+    157▕         $response->assertOk();
+  ➜ 158▕         $response->assertSee('Account connection failed', false);
+    159▕     }
+    160▕ }
+
+
+  Tests:    1 deprecated, 1 failed, 19 passed (72 assertions)
+  Duration: 99.54s
+

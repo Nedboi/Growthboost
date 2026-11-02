@@ -1,0 +1,21 @@
+
+Deprecated: Laravel\Sanctum\HasApiTokens::createToken(): Implicitly marking parameter $expiresAt as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\vendor\laravel\sanctum\src\HasApiTokens.php on line 46
+
+Deprecated: Laravel\Sanctum\Guard::isValidBearerToken(): Implicitly marking parameter $token as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\vendor\laravel\sanctum\src\Guard.php on line 131
+
+Deprecated: App\Traits\Fileable::getimageURL(): Implicitly marking parameter $file as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\app\Traits\Fileable.php on line 222
+
+Deprecated: App\Traits\Fileable::getFilePath(): Implicitly marking parameter $file as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\app\Traits\Fileable.php on line 257
+
+   DEPR  Tests\Feature\NazmartIdentityHookTest
+  ! queue identity provisioning dispatches job for unlinked user → Return type of Carbon\Traits\Date::createFr… 61.39s  
+  ✓ queue identity provisioning is noop when integration disabled                                                0.18s  
+  ✓ queue identity provisioning is noop for linked user                                                          0.15s  
+  ✓ failed identity is requeued on next login                                                                    0.18s  
+  ✓ explicit retry redispatches stuck provisioning row                                                           0.22s  
+  ✓ identity retry endpoint requires auth and dispatches job                                                     0.53s  
+  ✓ stores page shows identity onboarding state                                                                  0.54s  
+
+  Tests:    1 deprecated, 6 passed (15 assertions)
+  Duration: 63.90s
+

@@ -1,0 +1,98 @@
+PHPUnit 10.5.40 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.26
+Configuration: C:\xampp\htdocs\GrowthBoost\phpunit.xml
+
+
+Deprecated: Sentry\Laravel\Features\ConsoleIntegration::createCheckIn(): Implicitly marking parameter $id as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\vendor\sentry\sentry-laravel\src\Sentry\Laravel\Features\ConsoleIntegration.php on line 162
+
+Deprecated: Carbon\AbstractTranslator::__construct(): Implicitly marking parameter $formatter as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\vendor\nesbot\carbon\src\Carbon\AbstractTranslator.php on line 81
+
+Deprecated: Carbon\CarbonPeriod::getStartDate(): Implicitly marking parameter $rounding as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\vendor\nesbot\carbon\src\Carbon\CarbonPeriod.php on line 1020
+
+Deprecated: Carbon\CarbonPeriod::getEndDate(): Implicitly marking parameter $rounding as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\vendor\nesbot\carbon\src\Carbon\CarbonPeriod.php on line 1034
+
+Deprecated: Carbon\CarbonPeriod::calculateEnd(): Implicitly marking parameter $rounding as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\vendor\nesbot\carbon\src\Carbon\CarbonPeriod.php on line 1902
+
+Deprecated: Sentry\ClientBuilder::__construct(): Implicitly marking parameter $options as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\vendor\sentry\sentry\src\ClientBuilder.php on line 68
+
+Deprecated: Sentry\State\Scope::__construct(): Implicitly marking parameter $propagationContext as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\vendor\sentry\sentry\src\State\Scope.php on line 85
+
+Deprecated: App\Traits\InstallerManager::_systemInstalled(): Implicitly marking parameter $purchaseKey as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\app\Traits\InstallerManager.php on line 395
+
+Deprecated: App\Traits\InstallerManager::_systemInstalled(): Implicitly marking parameter $envatoUsername as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\app\Traits\InstallerManager.php on line 395
+D...........
+Deprecated: App\Traits\Fileable::getimageURL(): Implicitly marking parameter $file as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\app\Traits\Fileable.php on line 222
+
+Deprecated: App\Traits\Fileable::getFilePath(): Implicitly marking parameter $file as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\app\Traits\Fileable.php on line 257
+............
+Deprecated: Laravel\Sanctum\HasApiTokens::createToken(): Implicitly marking parameter $expiresAt as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\vendor\laravel\sanctum\src\HasApiTokens.php on line 46
+.......
+Deprecated: Laravel\Sanctum\Guard::isValidBearerToken(): Implicitly marking parameter $token as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\vendor\laravel\sanctum\src\Guard.php on line 131
+................................  63 / 313 ( 20%)
+............................................................... 126 / 313 ( 40%)
+.........F............................
+Deprecated: App\Models\Growth\JointCampaignMember::markAsPaid(): Implicitly marking parameter $reference as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\app\Models\Growth\JointCampaignMember.php on line 63
+
+Deprecated: App\Models\Growth\JointCampaignMember::markAsPaid(): Implicitly marking parameter $amount as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\app\Models\Growth\JointCampaignMember.php on line 63
+
+Deprecated: App\Models\Growth\JointCampaignMember::markAsFailed(): Implicitly marking parameter $reason as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\app\Models\Growth\JointCampaignMember.php on line 73
+......................... 189 / 313 ( 60%)
+......................................
+Deprecated: App\Http\Services\Account\facebook\Account::getApiUrl(): Optional parameter $params declared before required parameter $configuration is implicitly treated as a required parameter in C:\xampp\htdocs\GrowthBoost\app\Http\Services\Account\facebook\Account.php on line 74
+
+Deprecated: App\Http\Services\Account\facebook\Account::getPagesInfo(): Optional parameter $fields declared before required parameter $token is implicitly treated as a required parameter in C:\xampp\htdocs\GrowthBoost\app\Http\Services\Account\facebook\Account.php on line 181
+
+Deprecated: App\Http\Services\Account\facebook\Account::saveFbAccount(): Implicitly marking parameter $dbId as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\app\Http\Services\Account\facebook\Account.php on line 209
+
+Deprecated: App\Traits\AccountManager::saveAccount(): Implicitly marking parameter $dbId as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\app\Traits\AccountManager.php on line 37
+
+Deprecated: App\Traits\AccountManager::generateCreditLog(): Optional parameter $balance declared before required parameter $remark is implicitly treated as a required parameter in C:\xampp\htdocs\GrowthBoost\app\Traits\AccountManager.php on line 133
+
+Deprecated: App\Http\Services\Account\instagram\Account::getApiUrl(): Optional parameter $params declared before required parameter $configuration is implicitly treated as a required parameter in C:\xampp\htdocs\GrowthBoost\app\Http\Services\Account\instagram\Account.php on line 68
+
+Deprecated: App\Http\Services\Account\instagram\Account::getAccounts(): Optional parameter $fields declared before required parameter $token is implicitly treated as a required parameter in C:\xampp\htdocs\GrowthBoost\app\Http\Services\Account\instagram\Account.php on line 176
+
+Deprecated: App\Http\Services\Account\instagram\Account::getInstagramAccountInfo(): Implicitly marking parameter $fields as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\app\Http\Services\Account\instagram\Account.php on line 202
+
+Deprecated: App\Http\Services\Account\instagram\Account::saveIgAccount(): Implicitly marking parameter $dbId as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\app\Http\Services\Account\instagram\Account.php on line 224
+
+Deprecated: App\Http\Services\Account\instagram\Account::checkUploadStatus(): Optional parameter $delayInSeconds declared before required parameter $token is implicitly treated as a required parameter in C:\xampp\htdocs\GrowthBoost\app\Http\Services\Account\instagram\Account.php on line 755
+
+Deprecated: App\Http\Services\Account\instagram\Account::checkUploadStatus(): Optional parameter $maxAttempts declared before required parameter $token is implicitly treated as a required parameter in C:\xampp\htdocs\GrowthBoost\app\Http\Services\Account\instagram\Account.php on line 755
+
+Deprecated: App\Http\Services\Account\linkedin\Account::getApiUrl(): Optional parameter $params declared before required parameter $configuration is implicitly treated as a required parameter in C:\xampp\htdocs\GrowthBoost\app\Http\Services\Account\linkedin\Account.php on line 25
+
+Deprecated: App\Http\Services\Account\linkedin\Account::saveLdAccount(): Implicitly marking parameter $dbId as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\app\Http\Services\Account\linkedin\Account.php on line 170
+
+Deprecated: App\Http\Services\Account\twitter\Account::getApiUrl(): Optional parameter $params declared before required parameter $configuration is implicitly treated as a required parameter in C:\xampp\htdocs\GrowthBoost\app\Http\Services\Account\twitter\Account.php on line 82
+
+Deprecated: App\Http\Services\Account\twitter\Account::saveTwAccount(): Implicitly marking parameter $dbId as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\app\Http\Services\Account\twitter\Account.php on line 204
+
+Deprecated: App\Http\Services\Account\tiktok\Account::getApiUrl(): Optional parameter $params declared before required parameter $configuration is implicitly treated as a required parameter in C:\xampp\htdocs\GrowthBoost\app\Http\Services\Account\tiktok\Account.php on line 98
+
+Deprecated: App\Http\Services\Account\tiktok\Account::saveTtAccount(): Implicitly marking parameter $dbId as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\app\Http\Services\Account\tiktok\Account.php on line 234
+
+Deprecated: App\Http\Services\Account\youtube\Account::getApiUrl(): Optional parameter $params declared before required parameter $configuration is implicitly treated as a required parameter in C:\xampp\htdocs\GrowthBoost\app\Http\Services\Account\youtube\Account.php on line 94
+
+Deprecated: App\Http\Services\Account\youtube\Account::saveYtAccount(): Implicitly marking parameter $dbId as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\app\Http\Services\Account\youtube\Account.php on line 214
+......................... 252 / 313 ( 80%)
+.............................................................   313 / 313 (100%)
+
+Time: 03:02.263, Memory: 36.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\AiWorkforceOrchestrationTest::test_quiet_hours_do_not_mask_dedupe_or_frequency_reasons
+Failed asserting that two strings are equal.
+--- Expected
++++ Actual
+@@ @@
+-'duplicate_suppressed'
++'duplicate_message'
+
+C:\xampp\htdocs\GrowthBoost\tests\Feature\AiWorkforceOrchestrationTest.php:607
+C:\xampp\htdocs\GrowthBoost\vendor\laravel\framework\src\Illuminate\Foundation\Testing\TestCase.php:61
+
+FAILURES!
+Tests: 313, Assertions: 1214, Failures: 1, Deprecations: 1.

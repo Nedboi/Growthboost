@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="./vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+>
+    <testsuites>
+        <testsuite name="Unit">
+            <directory suffix="Test.php">./tests/Unit</directory>
+        </testsuite>
+        <testsuite name="Feature">
+            <directory suffix="Test.php">./tests/Feature</directory>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory suffix=".php">./app</directory>
+        </include>
+    </source>
+    <php>
+        <env name="APP_ENV" value="testing" force="true"/>
+        <env name="APP_URL" value="http://localhost" force="true"/>
+        <env name="BCRYPT_ROUNDS" value="4"/>
+        <env name="CACHE_DRIVER" value="array"/>
+        <env name="MAIL_MAILER" value="array"/>
+        <env name="QUEUE_CONNECTION" value="sync" force="true"/>
+        <env name="SESSION_DRIVER" value="array"/>
+        <env name="TELESCOPE_ENABLED" value="false"/>
+        <env name="SANCTUM_STATEFUL_DOMAINS" value="*"/>
+        <env name="OPENAI_API_KEY" value="" force="true"/>
+        <env name="ANTHROPIC_API_KEY" value="" force="true"/>
+        <env name="GOOGLE_AI_KEY" value="" force="true"/>
+        <env name="DB_CONNECTION" value="sqlite" force="true"/>
+        <env name="DB_DATABASE" value=":memory:" force="true"/>
+        <env name="FIREWALL_ENABLED" value="false"/>
+        <env name="FIREWALL_MIDDLEWARE_IP_ENABLED" value="false"/>
+        <env name="FIREWALL_MIDDLEWARE_AGENT_ENABLED" value="false"/>
+        <env name="FIREWALL_MIDDLEWARE_BOT_ENABLED" value="false"/>
+        <env name="FIREWALL_MIDDLEWARE_GEO_ENABLED" value="false"/>
+        <env name="FIREWALL_MIDDLEWARE_LFI_ENABLED" value="false"/>
+        <env name="FIREWALL_MIDDLEWARE_PHP_ENABLED" value="false"/>
+        <env name="FIREWALL_MIDDLEWARE_REFERRER_ENABLED" value="false"/>
+        <env name="FIREWALL_MIDDLEWARE_RFI_ENABLED" value="false"/>
+        <env name="FIREWALL_MIDDLEWARE_SESSION_ENABLED" value="false"/>
+        <env name="FIREWALL_MIDDLEWARE_SQLI_ENABLED" value="false"/>
+        <env name="FIREWALL_MIDDLEWARE_SWEAR_ENABLED" value="false"/>
+        <env name="FIREWALL_MIDDLEWARE_URL_ENABLED" value="false"/>
+        <env name="FIREWALL_MIDDLEWARE_WHITELIST_ENABLED" value="false"/>
+        <env name="FIREWALL_MIDDLEWARE_XSS_ENABLED" value="false"/>
+    </php>
+</phpunit>

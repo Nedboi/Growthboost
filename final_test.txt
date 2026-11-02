@@ -1,0 +1,217 @@
+
+   PASS  Tests\Unit\BusinessProfileModelTest
+  ✓ business profile can be created                                                                            110.34s  
+  ✓ business profile has targets audiences                                                                       0.36s  
+  ✓ business profile is complete when profile completed at is set                                                0.44s  
+  ✓ business profile is not complete without completed date                                                      0.42s  
+  ✓ business profile has goals relationship                                                                      0.71s  
+  ✓ business profile has locations relationship                                                                  0.62s  
+  ✓ business profile has social accounts relationship                                                            0.61s  
+
+   PASS  Tests\Unit\BusinessProfileRepositoryTest
+  ✓ create for tenant                                                                                            1.66s  
+  ✓ find by tenant                                                                                               0.74s  
+  ✓ update profile                                                                                               0.60s  
+  ✓ calculate health score                                                                                       0.63s  
+
+   PASS  Tests\Unit\ExampleTest
+  ✓ that true is true                                                                                            0.02s  
+
+   PASS  Tests\Feature\AiTenantIsolationTest
+  ✓ ai opportunities are tenant scoped                                                                           0.51s  
+  ✓ ai worker runs are tenant scoped                                                                             0.51s  
+  ✓ products are tenant scoped                                                                                   0.38s  
+  ✓ opportunity approval only works for owner tenant                                                             0.77s  
+
+=== ALL API ROUTES (190) ===
+GET api/ping
+GET api/user
+GET api/contents
+POST api/contents
+GET api/contents/{content}
+PUT api/contents/{content}
+DELETE api/contents/{content}
+POST api/contents/{content}/adapt
+POST api/contents/{content}/publish
+POST api/contents/{content}/schedule
+GET api/websites/available-connectors
+GET api/websites
+POST api/websites
+GET api/websites/{website}
+PUT api/websites/{website}
+DELETE api/websites/{website}
+POST api/websites/{website}/connect
+POST api/websites/{website}/sync
+POST api/ai/seo-title
+POST api/ai/meta-description
+POST api/ai/product-description
+POST api/ai/blog-content
+POST api/ai/hashtags
+POST api/ai/keywords
+POST api/ai/social-captions
+POST api/ai/call-to-action
+POST api/ai/posting-time
+POST api/ai/translate
+GET api/ai/usage
+POST api/seo/extract-keywords
+=== END ===
+
+=== RESPONSE CONTENT ===
+{"status":"ok"}
+=== STATUS: 200
+
+   PASS  Tests\Feature\DebugRouteTest
+  ✓ ping route exists                                                                                            0.51s  
+  ✓ ping route returns 200                                                                                       1.62s  
+
+   PASS  Tests\Feature\ExampleTest
+  ✓ the application returns a successful response                                                                1.09s  
+
+   PASS  Tests\Feature\GrowthNetwork\GrowthNetworkTest
+  ✓ user can create growth pod                                                                                   1.30s  
+  ✓ user can join growth pod                                                                                     0.77s  
+  ✓ user can create post in pod                                                                                  0.44s  
+  ✓ user can create joint campaign                                                                               0.78s  
+  ✓ user can join campaign                                                                                       0.68s  
+  ✓ merchant profile is created for tenant                                                                       0.31s  
+  ✓ trust score calculation                                                                                      0.39s  
+  ✓ user can search merchants                                                                                    0.51s  
+  ✓ user can create exchange request                                                                             0.39s  
+  ✓ pod member role functionality                                                                                0.30s  
+  ✓ campaign funding progress                                                                                    0.23s  
+  ✓ post like toggle                                                                                             0.40s  
+
+   PASS  Tests\Feature\OnboardingControllerTest
+  ✓ progress endpoint returns onboarding progress                                                                0.51s  
+  ✓ welcome endpoint                                                                                             0.33s  
+  ✓ get business types                                                                                           0.23s  
+  ✓ get target audiences                                                                                         0.24s  
+  ✓ get goals                                                                                                    0.23s  
+  ✓ get brand personalities                                                                                      0.27s  
+  ✓ get ai team                                                                                                  0.35s  
+  ✓ save business type                                                                                           0.43s  
+  ✓ save business info                                                                                           0.35s  
+  ✓ reset onboarding                                                                                             0.96s  
+
+   PASS  Tests\Feature\OnboardingFlowTest
+  ✓ welcome step can be started                                                                                  0.36s  
+  ✓ progress is saved after welcome                                                                              0.30s  
+  ✓ business type can be saved                                                                                   0.27s  
+  ✓ onboarding can be advanced                                                                                   0.64s  
+  ✓ onboarding can be reset                                                                                      0.87s  
+  ✓ onboarding completion dispatches events                                                                      0.92s  
+  ✓ screen data can be persisted                                                                                 1.15s  
+  ✓ progress percentage calculation                                                                              0.75s  
+  ✓ completed onboarding returns 100 percent                                                                     7.79s  
+
+   FAIL  Tests\Feature\SocialContentImportTest
+  ⨯ social content is tenant scoped                                                                              6.94s  
+  ✓ product draft is tenant scoped                                                                               0.53s  
+  ⨯ social content uniqueness prevents duplicates                                                                0.42s  
+  ⨯ product draft confidence scoring                                                                             0.36s  
+  ⨯ duplicate product detection prevents creation                                                                0.25s  
+  ⨯ social content platform filtering                                                                            0.27s  
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\SocialContentImportTest > social content is tenant scoped                     QueryException   
+  SQLSTATE[HY000]: General error: 1364 Field 'social_account_id' doesn't have a default value (Connection: mysql, SQL: insert into `social_contents` (`tenant_id`, `platform`, `platform_post_id`, `caption`, `sync_status`, `uid`, `updated_at`, `created_at`) values (54, instagram, ig_post_1, Nike shoes for sale, synced, 5d983bd6-2a49-40ac-bbfe-4da015863be0, 2026-08-22 21:10:11, 2026-08-22 21:10:11))
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:829
+    825▕                     $this->getName(), $query, $this->prepareBindings($bindings), $e
+    826▕                 );
+    827▕             }
+    828▕ 
+  ➜ 829▕             throw new QueryException(
+    830▕                 $this->getName(), $query, $this->prepareBindings($bindings), $e
+    831▕             );
+    832▕         }
+    833▕     }
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:829
+
+  2   vendor\laravel\framework\src\Illuminate\Database\MySqlConnection.php:45
+      NunoMaduro\Collision\Exceptions\TestException::("SQLSTATE[HY000]: General error: 1364 Field 'social_account_id' doesn't have a default value")
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\SocialContentImportTest > social content uniqueness prevents duplicates       QueryException   
+  SQLSTATE[HY000]: General error: 1364 Field 'social_account_id' doesn't have a default value (Connection: mysql, SQL: insert into `social_contents` (`tenant_id`, `platform`, `platform_post_id`, `caption`, `uid`, `updated_at`, `created_at`) values (58, instagram, ig_post_unique, Unique post, 21af23a1-cbf1-4e51-8a30-44d3ccc36b12, 2026-08-22 21:10:18, 2026-08-22 21:10:18))
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:829
+    825▕                     $this->getName(), $query, $this->prepareBindings($bindings), $e
+    826▕                 );
+    827▕             }
+    828▕ 
+  ➜ 829▕             throw new QueryException(
+    830▕                 $this->getName(), $query, $this->prepareBindings($bindings), $e
+    831▕             );
+    832▕         }
+    833▕     }
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:829
+
+  2   vendor\laravel\framework\src\Illuminate\Database\MySqlConnection.php:45
+      NunoMaduro\Collision\Exceptions\TestException::("SQLSTATE[HY000]: General error: 1364 Field 'social_account_id' doesn't have a default value")
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\SocialContentImportTest > product draft confidence scoring                    QueryException   
+  SQLSTATE[HY000]: General error: 1364 Field 'social_account_id' doesn't have a default value (Connection: mysql, SQL: insert into `social_contents` (`tenant_id`, `platform`, `platform_post_id`, `caption`, `description`, `media_url`, `sync_status`, `uid`, `updated_at`, `created_at`) values (60, instagram, ig_post_1, Nike Air Max 270 - $185 price discount available, Premium sneakers with excellent comfort features, https://example.com/image.jpg, synced, a9a77c05-0f80-4b83-8a40-33e826d200c5, 2026-08-22 21:10:18, 2026-08-22 21:10:18))
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:829
+    825▕                     $this->getName(), $query, $this->prepareBindings($bindings), $e
+    826▕                 );
+    827▕             }
+    828▕ 
+  ➜ 829▕             throw new QueryException(
+    830▕                 $this->getName(), $query, $this->prepareBindings($bindings), $e
+    831▕             );
+    832▕         }
+    833▕     }
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:829
+
+  2   vendor\laravel\framework\src\Illuminate\Database\MySqlConnection.php:45
+      NunoMaduro\Collision\Exceptions\TestException::("SQLSTATE[HY000]: General error: 1364 Field 'social_account_id' doesn't have a default value")
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\SocialContentImportTest > duplicate product detection prevents creation       QueryException   
+  SQLSTATE[HY000]: General error: 1364 Field 'social_account_id' doesn't have a default value (Connection: mysql, SQL: insert into `social_contents` (`tenant_id`, `platform`, `platform_post_id`, `caption`, `uid`, `updated_at`, `created_at`) values (62, instagram, ig_existing, Existing product, 20de33c2-15c5-4b2f-a498-e5989c94d102, 2026-08-22 21:10:19, 2026-08-22 21:10:19))
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:829
+    825▕                     $this->getName(), $query, $this->prepareBindings($bindings), $e
+    826▕                 );
+    827▕             }
+    828▕ 
+  ➜ 829▕             throw new QueryException(
+    830▕                 $this->getName(), $query, $this->prepareBindings($bindings), $e
+    831▕             );
+    832▕         }
+    833▕     }
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:829
+
+  2   vendor\laravel\framework\src\Illuminate\Database\MySqlConnection.php:45
+      NunoMaduro\Collision\Exceptions\TestException::("SQLSTATE[HY000]: General error: 1364 Field 'social_account_id' doesn't have a default value")
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\SocialContentImportTest > social content platform filtering                   QueryException   
+  SQLSTATE[HY000]: General error: 1364 Field 'social_account_id' doesn't have a default value (Connection: mysql, SQL: insert into `social_contents` (`tenant_id`, `platform`, `platform_post_id`, `sync_status`, `uid`, `updated_at`, `created_at`) values (64, instagram, ig_1, synced, 13154cf5-ca1e-4ae6-9a63-9f59d007c51a, 2026-08-22 21:10:19, 2026-08-22 21:10:19))
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:829
+    825▕                     $this->getName(), $query, $this->prepareBindings($bindings), $e
+    826▕                 );
+    827▕             }
+    828▕ 
+  ➜ 829▕             throw new QueryException(
+    830▕                 $this->getName(), $query, $this->prepareBindings($bindings), $e
+    831▕             );
+    832▕         }
+    833▕     }
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:829
+
+  2   vendor\laravel\framework\src\Illuminate\Database\MySqlConnection.php:45
+      NunoMaduro\Collision\Exceptions\TestException::("SQLSTATE[HY000]: General error: 1364 Field 'social_account_id' doesn't have a default value")
+
+
+  Tests:    5 failed, 51 passed (128 assertions)
+  Duration: 169.19s
+

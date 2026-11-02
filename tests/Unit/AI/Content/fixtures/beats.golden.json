@@ -1,0 +1,205 @@
+[
+ {
+  "input": {
+   "text": "I lost $18,000 on one missing contract.\nHere is what that clause should have said.\nCheck your own contracts today.\nFollow for more like this.",
+   "wpm": 165,
+   "target": 30
+  },
+  "expected": {
+   "wpm": 165,
+   "target": 30,
+   "total_seconds": 9.09,
+   "total_words": 25,
+   "beats": [
+    {
+     "n": 1,
+     "start": 0.0,
+     "dur": 2.55,
+     "words": 7,
+     "text": "I lost $18,000 on one missing contract.",
+     "concrete": 2,
+     "label": "HOOK",
+     "flags": []
+    },
+    {
+     "n": 2,
+     "start": 2.55,
+     "dur": 2.91,
+     "words": 8,
+     "text": "Here is what that clause should have said.",
+     "concrete": 0,
+     "label": "MID",
+     "flags": []
+    },
+    {
+     "n": 3,
+     "start": 5.45,
+     "dur": 1.82,
+     "words": 5,
+     "text": "Check your own contracts today.",
+     "concrete": 0,
+     "label": "",
+     "flags": []
+    },
+    {
+     "n": 4,
+     "start": 7.27,
+     "dur": 1.82,
+     "words": 5,
+     "text": "Follow for more like this.",
+     "concrete": 0,
+     "label": "CTA",
+     "flags": []
+    }
+   ],
+   "notes": [
+    "Beats 2-4 have nothing concrete in them. Put a number, a name or a price in one of them.",
+    "No loop. The last beat shares no word with the hook, so the video ends flat. Echoing one word from beat 1 is the cheapest replay you get.",
+    "20.9s under target. Either add 57 words or shoot it short. Short is usually right."
+   ]
+  }
+ },
+ {
+  "input": {
+   "text": "This was $1,200 before I changed one thing.\nThe fix took four minutes.\nIt applies to any handmade business.",
+   "wpm": 165,
+   "target": null
+  },
+  "expected": {
+   "wpm": 165,
+   "target": null,
+   "total_seconds": 6.91,
+   "total_words": 19,
+   "beats": [
+    {
+     "n": 1,
+     "start": 0.0,
+     "dur": 2.91,
+     "words": 8,
+     "text": "This was $1,200 before I changed one thing.",
+     "concrete": 2,
+     "label": "HOOK",
+     "flags": []
+    },
+    {
+     "n": 2,
+     "start": 2.91,
+     "dur": 1.82,
+     "words": 5,
+     "text": "The fix took four minutes.",
+     "concrete": 0,
+     "label": "MID",
+     "flags": []
+    },
+    {
+     "n": 3,
+     "start": 4.73,
+     "dur": 2.18,
+     "words": 6,
+     "text": "It applies to any handmade business.",
+     "concrete": 0,
+     "label": "CTA",
+     "flags": []
+    }
+   ],
+   "notes": [
+    "No loop. The last beat shares no word with the hook, so the video ends flat. Echoing one word from beat 1 is the cheapest replay you get."
+   ]
+  }
+ },
+ {
+  "input": {
+   "text": "Here is a very long single paragraph that the beat splitter will have to break apart because it runs well past six seconds when spoken aloud at a normal pace, with several sentences inside it to give the splitter something to work with.",
+   "wpm": 165,
+   "target": 20
+  },
+  "expected": {
+   "wpm": 165,
+   "target": 20,
+   "total_seconds": 15.64,
+   "total_words": 43,
+   "beats": [
+    {
+     "n": 1,
+     "start": 0.0,
+     "dur": 15.64,
+     "words": 43,
+     "text": "Here is a very long single paragraph that the beat splitter will have to break apart because it runs well past six seconds when spoken aloud at a normal pace, with several sentences inside it to give the splitter something to work with.",
+     "concrete": 0,
+     "label": "HOOK/CTA",
+     "flags": [
+      "hook runs 15.6s, past the 3s mark",
+      "15.6s on one beat"
+     ]
+    }
+   ],
+   "notes": [
+    "Beat 1 takes 15.6s to say. Cut it to 8 words or fewer, or the hook lands after the decision has been made.",
+    "Beat 1 has no number and no name in it. Hooks without something checkable are the ones that get scrolled.",
+    "Beat(s) 1 run past 4s. Either split the line or change what is on screen inside it. A static frame is where people leave.",
+    "Loops: the last beat repeats \"aloud, apart, beat\" from the hook. Second watches are free reach.",
+    "4.4s under target. Either add 12 words or shoot it short. Short is usually right."
+   ]
+  }
+ },
+ {
+  "input": {
+   "text": "Beat one.\nBeat two.\nBeat three.\nBeat four.",
+   "wpm": 165,
+   "target": null
+  },
+  "expected": {
+   "wpm": 165,
+   "target": null,
+   "total_seconds": 2.91,
+   "total_words": 8,
+   "beats": [
+    {
+     "n": 1,
+     "start": 0.0,
+     "dur": 0.73,
+     "words": 2,
+     "text": "Beat one.",
+     "concrete": 0,
+     "label": "HOOK",
+     "flags": []
+    },
+    {
+     "n": 2,
+     "start": 0.73,
+     "dur": 0.73,
+     "words": 2,
+     "text": "Beat two.",
+     "concrete": 0,
+     "label": "HOOK",
+     "flags": []
+    },
+    {
+     "n": 3,
+     "start": 1.45,
+     "dur": 0.73,
+     "words": 2,
+     "text": "Beat three.",
+     "concrete": 0,
+     "label": "HOOK",
+     "flags": []
+    },
+    {
+     "n": 4,
+     "start": 2.18,
+     "dur": 0.73,
+     "words": 2,
+     "text": "Beat four.",
+     "concrete": 0,
+     "label": "HOOK/CTA",
+     "flags": []
+    }
+   ],
+   "notes": [
+    "Beat 1 has no number and no name in it. Hooks without something checkable are the ones that get scrolled.",
+    "Beats 1-3 have nothing concrete in them. Put a number, a name or a price in one of them.",
+    "Loops: the last beat repeats \"beat\" from the hook. Second watches are free reach."
+   ]
+  }
+ }
+]

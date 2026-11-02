@@ -1,0 +1,29 @@
+
+   FAIL  Tests\Feature\SocialContentImportTest
+  ✓ social content is tenant scoped                                                                            105.87s  
+  ✓ product draft is tenant scoped                                                                               1.47s  
+  ✓ social content uniqueness prevents duplicates                                                                2.76s  
+  ⨯ product draft confidence scoring                                                                             1.73s  
+  ✓ duplicate product detection prevents creation                                                                4.02s  
+  ✓ social content platform filtering                                                                            3.46s  
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\SocialContentImportTest > product draft confidence scoring                                     
+  Failed asserting that true is false.
+
+  at tests\Feature\SocialContentImportTest.php:177
+    173▕             'category' => 'Shoes',
+    174▕             'confidence_scores' => ['name' => 90],
+    175▕         ]);
+    176▕ 
+  ➜ 177▕         $this->assertFalse($fullDraft->isComplete());
+    178▕ 
+    179▕         $missingDraft = ProductDraft::create([
+    180▕             'tenant_id' => $this->tenantA->id,
+    181▕             'name' => 'Missing Fields Product',
+
+  1   tests\Feature\SocialContentImportTest.php:177
+
+
+  Tests:    1 failed, 5 passed (16 assertions)
+  Duration: 121.18s
+

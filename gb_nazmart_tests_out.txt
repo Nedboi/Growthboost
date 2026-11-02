@@ -1,0 +1,30 @@
+
+Deprecated: Laravel\Sanctum\HasApiTokens::createToken(): Implicitly marking parameter $expiresAt as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\vendor\laravel\sanctum\src\HasApiTokens.php on line 46
+
+   DEPR  Tests\Feature\NazmartIntegrationTest
+  ! client signs requests with hmac headers → Return type of Carbon\Traits\Date::createFromTimestamp($timestam… 56.15s  
+  ✓ mutations without idempotency key are rejected client side                                                   0.22s  
+  ✓ structured error is raised for api failures                                                                  0.17s  
+  ✓ identity provisioning creates and persists mapping                                                           0.21s  
+  ✓ identity provisioning failure marks link failed and is retryable                                             0.54s  
+
+   PASS  Tests\Feature\NazmartProductPostTest
+  ✓ product post creates nazmart product and records canonical url                                               0.23s  
+  ✓ product retry does not duplicate the nazmart product                                                         0.16s  
+  ✓ product creation requires mandatory fields                                                                   0.14s  
+  ✓ product creation blocked without active store                                                                0.14s  
+
+Deprecated: Laravel\Sanctum\Guard::isValidBearerToken(): Implicitly marking parameter $token as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\vendor\laravel\sanctum\src\Guard.php on line 131
+
+   PASS  Tests\Feature\NazmartStoreProvisioningTest
+  ✓ store creation job provisions and is idempotent                                                              0.24s  
+  ✓ store creation conflict marks failed with error code                                                         0.17s  
+  ✓ double submission creates a single store link                                                                0.21s  
+  ✓ store status endpoint enforces tenant isolation                                                              0.44s  
+
+   PASS  Tests\Feature\SocialProductPublishingTest
+  ✓ publishes product through nazmart and stores url                                                             0.32s  
+
+  Tests:    1 deprecated, 13 passed (57 assertions)
+  Duration: 60.03s
+

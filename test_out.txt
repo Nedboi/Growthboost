@@ -1,0 +1,87 @@
+PHPUnit 10.5.40 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.26
+Configuration: C:\xampp\htdocs\GrowthBoost\phpunit.xml
+
+
+Deprecated: Sentry\Laravel\Features\ConsoleIntegration::createCheckIn(): Implicitly marking parameter $id as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\vendor\sentry\sentry-laravel\src\Sentry\Laravel\Features\ConsoleIntegration.php on line 162
+
+Deprecated: Carbon\AbstractTranslator::__construct(): Implicitly marking parameter $formatter as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\vendor\nesbot\carbon\src\Carbon\AbstractTranslator.php on line 81
+
+Deprecated: Carbon\CarbonPeriod::getStartDate(): Implicitly marking parameter $rounding as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\vendor\nesbot\carbon\src\Carbon\CarbonPeriod.php on line 1020
+
+Deprecated: Carbon\CarbonPeriod::getEndDate(): Implicitly marking parameter $rounding as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\vendor\nesbot\carbon\src\Carbon\CarbonPeriod.php on line 1034
+
+Deprecated: Carbon\CarbonPeriod::calculateEnd(): Implicitly marking parameter $rounding as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\vendor\nesbot\carbon\src\Carbon\CarbonPeriod.php on line 1902
+
+Deprecated: Sentry\ClientBuilder::__construct(): Implicitly marking parameter $options as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\vendor\sentry\sentry\src\ClientBuilder.php on line 68
+
+Deprecated: Sentry\State\Scope::__construct(): Implicitly marking parameter $propagationContext as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\vendor\sentry\sentry\src\State\Scope.php on line 85
+
+Deprecated: App\Traits\InstallerManager::_systemInstalled(): Implicitly marking parameter $purchaseKey as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\app\Traits\InstallerManager.php on line 395
+
+Deprecated: App\Traits\InstallerManager::_systemInstalled(): Implicitly marking parameter $envatoUsername as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\app\Traits\InstallerManager.php on line 395
+D...
+Deprecated: Laravel\Sanctum\HasApiTokens::createToken(): Implicitly marking parameter $expiresAt as nullable is deprecated, the explicit nullable type must be used instead in C:\xampp\htdocs\GrowthBoost\vendor\laravel\sanctum\src\HasApiTokens.php on line 46
+.....FFF.......                                               19 / 19 (100%)
+
+Time: 01:01.611, Memory: 24.00 MB
+
+Ai Tenant Isolation (Tests\Feature\AiTenantIsolation)
+ ✔ Ai opportunities are tenant scoped
+ ✔ Ai worker runs are tenant scoped
+ ✔ Products are tenant scoped
+ ✔ Opportunity approval only works for owner tenant
+
+Ai Workforce Orchestration (Tests\Feature\AiWorkforceOrchestration)
+ ✔ Customer 360 separates facts from predictions
+ ✔ Customer intelligence worker emits reorder signal
+ ✔ Back in stock finds previous buyer and gates message
+ ✔ Back in stock refuses out of stock product
+ ✔ Governance suppresses opted out customer
+ ✘ Governance suppresses duplicate idempotency key
+   │
+   │ Failed asserting that two strings are equal.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │ -'duplicate_message'
+   │ +'quiet_hours'
+   │
+   │ C:\xampp\htdocs\GrowthBoost\tests\Feature\AiWorkforceOrchestrationTest.php:262
+   │ C:\xampp\htdocs\GrowthBoost\vendor\laravel\framework\src\Illuminate\Foundation\Testing\TestCase.php:61
+   │
+ ✘ Governance enforces frequency cap
+   │
+   │ Failed asserting that two strings are equal.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │ -'frequency_cap_reached'
+   │ +'quiet_hours'
+   │
+   │ C:\xampp\htdocs\GrowthBoost\tests\Feature\AiWorkforceOrchestrationTest.php:286
+   │ C:\xampp\htdocs\GrowthBoost\vendor\laravel\framework\src\Illuminate\Foundation\Testing\TestCase.php:61
+   │
+ ✘ Governance requires approval for customer facing worker by default
+   │
+   │ Failed asserting that two strings are equal.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │ -'approval_required'
+   │ +'suppress'
+   │
+   │ C:\xampp\htdocs\GrowthBoost\tests\Feature\AiWorkforceOrchestrationTest.php:300
+   │ C:\xampp\htdocs\GrowthBoost\vendor\laravel\framework\src\Illuminate\Foundation\Testing\TestCase.php:61
+   │
+ ✔ Gate and send records suppression with reason
+ ✔ Referral never creates code without permission
+ ✔ Referral code created on explicit approval
+ ✔ Tenant a cannot match tenant b customers or products
+ ✔ Market basket analysis is tenant scoped
+ ✔ Orchestrator interprets event and respects disabled mode
+ ✔ Opportunity service deduplicates
+
+FAILURES!
+Tests: 19, Assertions: 71, Failures: 3, Deprecations: 1.

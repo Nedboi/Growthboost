@@ -1,0 +1,17 @@
+{
+  "folders": [
+	{
+		"path": "../.."
+	},
+	{
+		"path": "../../../laravel-instagram-feed-master"
+	},
+	{
+		"path": "../../../laravel-instagram-main/laravel-instagram-main"
+	},
+	{
+		"path": "../../../instagram-agent-skill-main"
+	}
+],
+  "settings": {}
+}

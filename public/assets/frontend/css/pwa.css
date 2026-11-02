@@ -1,0 +1,350 @@
+/**
+ * GrowthBoost PWA install prompt styles (pwa.js injects the markup).
+ * Loaded by both the marketing master layout and the mobile app shell.
+ */
+
+html.gb-pwa-lock {
+    overflow: hidden;
+}
+
+/* Overlay */
+.gb-pwa-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(16, 24, 40, 0.55);
+    backdrop-filter: blur(2px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.gb-pwa-overlay.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Bottom sheet */
+.gb-pwa-sheet {
+    background: #fff;
+    width: 100%;
+    max-width: 440px;
+    border-radius: 20px 20px 0 0;
+    padding: 12px 24px calc(24px + env(safe-area-inset-bottom));
+    text-align: center;
+    transform: translateY(100%);
+    transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+    box-shadow: 0 -8px 32px rgba(16, 24, 40, 0.18);
+}
+
+.gb-pwa-overlay.is-open .gb-pwa-sheet {
+    transform: translateY(0);
+}
+
+@media (min-width: 640px) {
+    .gb-pwa-overlay {
+        align-items: center;
+    }
+    .gb-pwa-sheet {
+        border-radius: 20px;
+        transform: translateY(24px) scale(0.96);
+    }
+    .gb-pwa-overlay.is-open .gb-pwa-sheet {
+        transform: translateY(0) scale(1);
+    }
+}
+
+.gb-pwa-handle {
+    width: 40px;
+    height: 4px;
+    border-radius: 999px;
+    background: #d0d5dd;
+    margin: 0 auto 16px;
+}
+
+.gb-pwa-badge img {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    display: block;
+    margin: 0 auto 14px;
+    box-shadow: 0 4px 12px rgba(127, 86, 217, 0.3);
+}
+
+.gb-pwa-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: #101828;
+    margin-bottom: 8px;
+}
+
+.gb-pwa-text {
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #475467;
+    margin-bottom: 18px;
+}
+
+/* iOS steps */
+.gb-pwa-steps-ios {
+    text-align: left;
+    background: #f9fafb;
+    border: 1px solid #eaecf0;
+    border-radius: 12px;
+    padding: 14px 16px 14px 34px;
+    margin-bottom: 18px;
+}
+
+.gb-pwa-steps-ios ol {
+    margin: 0;
+    padding-left: 4px;
+}
+
+.gb-pwa-steps-ios li {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #344054;
+}
+
+/* Buttons */
+.gb-pwa-btn-primary,
+.gb-pwa-btn-ghost {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-radius: 999px;
+    font-size: 15.5px;
+    font-weight: 600;
+    padding: 13px 20px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.gb-pwa-btn-primary {
+    background: #7f56d9;
+    color: #fff;
+    margin-bottom: 8px;
+    transition: background 0.15s ease;
+}
+
+.gb-pwa-btn-primary:hover,
+.gb-pwa-btn-primary:focus-visible {
+    background: #6941c6;
+}
+
+.gb-pwa-btn-ghost {
+    background: transparent;
+    color: #667085;
+}
+
+.gb-pwa-btn-ghost:hover,
+.gb-pwa-btn-ghost:focus-visible {
+    color: #101828;
+}
+
+/* Landing-page inline CTA states */
+[data-gb-pwa-cta].is-installed {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* ============ Landing "Get the App" section ============ */
+
+.gb-appinstall-section {
+    position: relative;
+}
+
+.gb-appinstall-kicker {
+    display: inline-block;
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+}
+
+.gb-appinstall-title {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    color: #101828;
+}
+
+.gb-appinstall-text {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #475467;
+    margin-bottom: 20px;
+}
+
+.gb-appinstall-perks {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 26px;
+}
+
+.gb-appinstall-perks li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    color: #344054;
+    padding: 7px 0;
+}
+
+.gb-appinstall-perks li i {
+    color: #12b76a;
+    font-size: 18px;
+}
+
+.gb-appinstall-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.gb-appinstall-actions .i-btn {
+    border: 0;
+    cursor: pointer;
+    gap: 8px;
+}
+
+.gb-appinstall-note {
+    font-size: 13px;
+    color: #98a2b3;
+}
+
+/* Phone mock */
+.gb-appinstall-phone {
+    position: relative;
+    background: #101828;
+    border-radius: 36px;
+    padding: 14px;
+    box-shadow: 0 24px 60px rgba(16, 24, 40, 0.28);
+    max-width: 320px;
+    margin: 0 auto;
+}
+
+.gb-appinstall-phone-notch {
+    width: 96px;
+    height: 6px;
+    border-radius: 999px;
+    background: #344054;
+    margin: 4px auto 12px;
+}
+
+.gb-appinstall-screen {
+    background: #f4f5fa;
+    border-radius: 24px;
+    padding: 30px 18px 22px;
+    text-align: center;
+}
+
+.gb-appinstall-screen-icon {
+    border-radius: 20px;
+    box-shadow: 0 6px 16px rgba(127, 86, 217, 0.35);
+}
+
+.gb-appinstall-screen-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #101828;
+    margin-top: 12px;
+}
+
+.gb-appinstall-screen-sub {
+    font-size: 12px;
+    color: #667085;
+    margin-bottom: 16px;
+}
+
+.gb-appinstall-screen-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.gb-appinstall-screen-grid span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-size: 10.5px;
+    color: #475467;
+    background: #fff;
+    border-radius: 12px;
+    padding: 10px 4px;
+    box-shadow: 0 1px 3px rgba(16, 24, 40, 0.06);
+}
+
+.gb-appinstall-screen-grid i {
+    font-size: 18px;
+    color: #7f56d9;
+}
+
+.gb-appinstall-homescreen {
+    position: absolute;
+    right: -14px;
+    bottom: 26px;
+    background: #fff;
+    border-radius: 16px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 8px 24px rgba(16, 24, 40, 0.18);
+    transform: rotate(-4deg);
+}
+
+.gb-appinstall-homescreen img {
+    border-radius: 12px;
+}
+
+.gb-appinstall-homescreen em {
+    font-style: normal;
+    font-size: 10px;
+    color: #475467;
+    font-weight: 600;
+}
+
+@media (max-width: 575.98px) {
+    .gb-appinstall-homescreen {
+        right: 0;
+        bottom: 14px;
+    }
+}
+
+/* ============ App shell: install row (More screen) ============ */
+
+.gb-install-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    border: 1px solid #e4e7ec;
+    background: #fff;
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #101828;
+    cursor: pointer;
+    text-align: left;
+}
+
+.gb-install-row i {
+    color: #7f56d9;
+    font-size: 20px;
+}
+
+.gb-install-row small {
+    display: block;
+    font-weight: 400;
+    font-size: 12.5px;
+    color: #667085;
+    margin-top: 2px;
+}
+
