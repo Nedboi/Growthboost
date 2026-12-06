@@ -35,6 +35,13 @@
 @endphp
 
 <div class="gb-dashboard">
+    {{-- PWA / mobile app install banner --}}
+    <div class="gb-install-row" data-gb-pwa-install role="button" tabindex="0" aria-label="{{ translate('Install GrowthBoost mobile app') }}">
+        <i class="bi bi-download"></i>
+        <span>{{ translate('Install GrowthBoost App') }}</span>
+        <small>{{ translate('Add to home screen for full-screen, offline and push notifications') }}</small>
+    </div>
+
     <div class="gb-store-header">
         <div class="gb-store-logo">
             <img src="{{asset('assets/images/default/default.jpg')}}" alt="{{$platform->name ?? translate('Store')}}" class="gb-store-img-placeholder">

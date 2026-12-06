@@ -1,13 +1,16 @@
 <?php
 
-namespace App\Services\AI\Workers;
+namespace App\Services\AI;
 
 use App\Models\Tenant;
+use Illuminate\Support\Facades\Cache;
 
 abstract class AIWorker
 {
     protected Tenant $tenant;
+
     protected array $memory;
+
     protected string $workerName;
 
     abstract public function handle(Tenant $tenant, array $data = []): array;
@@ -21,7 +24,7 @@ abstract class AIWorker
     {
         $tenantId = $this->tenant->id ?? 1;
         $stored = Cache::get("ai_memory_{$tenantId}");
-        
+
         return $stored ? json_decode($stored, true) : [];
     }
 
@@ -60,7 +63,7 @@ abstract class AIWorker
     protected function getTenantProducts(Tenant $tenant): Collection
     {
         return $tenant->connectedWebsites()->connected()->get()
-            ->flatMap(fn($site) => $site->syncProducts());
+            ->flatMap(fn ($site) => $site->syncProducts());
     }
 
     protected function getTenantContent(Tenant $tenant): Collection
@@ -82,14 +85,14 @@ abstract class AIWorker
     {
         $content = $this->getTenantContent($tenant);
         $keywords = collect($content->pluck('title', 'content')->implode(' '))->unique();
-        
+
         return $keywords->take(10);
     }
 
     protected function getWebsiteHealth(Tenant $tenant): array
     {
         $websites = $tenant->connectedWebsites()->connected()->get();
-        
+
         $health = [];
         foreach ($websites as $website) {
             $health[] = [
@@ -99,15 +102,15 @@ abstract class AIWorker
                 'has_error' => $website->hasError(),
             ];
         }
-        
+
         return $health;
     }
 
     protected function getSocialAccountHealth(Tenant $tenant): array
     {
         $accounts = $tenant->socialAccounts()->where('is_connected', 1)->get();
-        
-        return $accounts->map(fn($account) => [
+
+        return $accounts->map(fn ($account) => [
             'platform' => $account->platform->name ?? 'Unknown',
             'username' => $account->username ?? $account->platform_id,
             'is_connected' => $account->is_connected,
@@ -119,7 +122,7 @@ abstract class AIWorker
     {
         $totalImpressions = $analytics['impressions'] ?? 0;
         $totalEngagement = ($analytics['likes'] ?? 0) + ($analytics['shares'] ?? 0) + ($analytics['comments'] ?? 0);
-        
+
         return $totalImpressions > 0 ? round(($totalEngagement / $totalImpressions) * 100, 2) : 0;
     }
 
@@ -132,13 +135,13 @@ abstract class AIWorker
         $hourlyEngagement = [];
         foreach ($analytics as $analytic) {
             $hour = $analytic->created_at->hour;
-            $hourlyEngagement[$hour] = ($hourlyEngagement[$hour] ?? 0) + 
-                ($analytic->likes ?? 0) + 
+            $hourlyEngagement[$hour] = ($hourlyEngagement[$hour] ?? 0) +
+                ($analytic->likes ?? 0) +
                 ($analytic->shares ?? 0);
         }
 
         arsort($hourlyEngagement);
-        
+
         return array_slice($hourlyEngagement, 0, 5, true);
     }
 
@@ -153,26 +156,28 @@ abstract class AIWorker
 
     protected function generateHashtags(string $content, int $count = 10): array
     {
-        $seoService = new \App\Services\SEOServices\SeoOptimizationService();
+        $seoService = new \App\Services\SEOServices\SeoOptimizationService;
         $keywords = $seoService->extractKeywords($content, $count);
-        
+
         $hashtags = [];
         foreach ($keywords as $keyword) {
-            $hashtags[] = '#' . str_replace(' ', '', $keyword['keyword']);
+            $hashtags[] = '#'.str_replace(' ', '', $keyword['keyword']);
         }
-        
+
         return array_slice($hashtags, 0, $count);
     }
 
     protected function generateSeoTitle(string $title, array $keywords = []): string
     {
-        $seoService = new \App\Services\SEOServices\SeoOptimizationService();
+        $seoService = new \App\Services\SEOServices\SeoOptimizationService;
+
         return $seoService->generateSeoTitle($title, $keywords);
     }
 
     protected function generateMetaDescription(string $content, array $keywords = []): string
     {
-        $seoService = new \App\Services\SEOServices\SeoOptimizationService();
+        $seoService = new \App\Services\SEOServices\SeoOptimizationService;
+
         return $seoService->generateMetaDescription($content, $keywords);
     }
 }

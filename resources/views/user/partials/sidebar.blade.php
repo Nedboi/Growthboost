@@ -42,7 +42,7 @@
                     </li>
 
                     <li class="sidemenu-item">
-                        <a href="{{route('user.whatsapp.nazmart.store.index')}}" class="sidemenu-link {{request()->routeIs('user.whatsapp.nazmart.store.*') ? 'active' :''}}">
+                        <a href="{{route('user.nazmart.store.index')}}" class="sidemenu-link {{request()->routeIs('user.nazmart.store.*') ? 'active' :''}}">
                             <div class="sidemenu-icon">
                                 <i class="bi bi-shop"></i>
                             </div>
@@ -58,7 +58,7 @@
 
                     <li class="sidemenu-item">
                         <a href="javascript:void(0)" class="sidemenu-link sidemenu-collapse
-                            @if(request()->routeIs('user.whatsapp.social.post.*'))
+                            @if(request()->routeIs('user.social.post.*'))
                                 active
                             @endif">
                             <div class="sidemenu-icon">
@@ -70,10 +70,10 @@
                             </span>
                         </a>
 
-                        <div class="side-menu-dropdown @if(request()->routeIs('user.whatsapp.social.post.*')) show-sideMenu @endif">
+                        <div class="side-menu-dropdown @if(request()->routeIs('user.social.post.*')) show-sideMenu @endif">
                             <ul class="sub-menu">
                                 <li class="sub-menu-item">
-                                    <a class="sidebar-menu-link {{request()->routeIs('user.whatsapp.social.post.create') ? 'active' :''}}" href="{{route('user.whatsapp.social.post.create')}}">
+                                    <a class="sidebar-menu-link {{request()->routeIs('user.social.post.create') ? 'active' :''}}" href="{{route('user.social.post.create')}}">
                                         <span>
                                             <i class="bi bi-pencil-square"></i>
                                         </span>
@@ -84,7 +84,7 @@
                                 </li>
 
                                 <li class="sub-menu-item">
-                                    <a class="sidebar-menu-link {{request()->routeIs('user.whatsapp.social.post.show') || request()->routeIs('user.whatsapp.social.post.list')  ? 'active' :''}}" href="{{route('user.whatsapp.social.post.list')}}">
+                                    <a class="sidebar-menu-link {{request()->routeIs('user.social.post.show') || request()->routeIs('user.social.post.list')  ? 'active' :''}}" href="{{route('user.social.post.list')}}">
                                         <span>
                                             <i class="bi bi-newspaper"></i>
                                         </span>
@@ -140,7 +140,7 @@
 
                     <li class="sidemenu-item">
                         <a href="javascript:void(0)" class="sidemenu-link sidemenu-collapse
-                            @if(request()->routeIs('user.whatsapp.ai.content.list') || request()->routeIs('user.whatsapp.ai.content.image.list')||request()->routeIs('user.whatsapp.ai.content.video.list'))
+                            @if(request()->routeIs('user.ai.content.list') || request()->routeIs('user.ai.content.image.list')||request()->routeIs('user.ai.content.video.list'))
                                 active
                             @endif">
                             <div class="sidemenu-icon">
@@ -152,24 +152,24 @@
                             </span>
                         </a>
 
-                        <div class="side-menu-dropdown @if(request()->routeIs('user.whatsapp.ai.content.list') || request()->routeIs('user.whatsapp.ai.content.image.list')||request()->routeIs('user.whatsapp.ai.content.video.list')) show-sideMenu @endif">
+                        <div class="side-menu-dropdown @if(request()->routeIs('user.ai.content.list') || request()->routeIs('user.ai.content.image.list')||request()->routeIs('user.ai.content.video.list')) show-sideMenu @endif">
                             <ul class="sub-menu">
                                 <li class="sub-menu-item">
-                                    <a class="sidebar-menu-link {{ request()->routeIs('user.whatsapp.ai.content.list') ? 'active' : '' }}" href="{{ route('user.whatsapp.ai.content.list') }}">
+                                    <a class="sidebar-menu-link {{ request()->routeIs('user.ai.content.list') ? 'active' : '' }}" href="{{ route('user.ai.content.list') }}">
                                         <span><i class="bi bi-card-text"></i></span>
                                         <p>{{ translate('Text Contents') }}</p>
                                     </a>
                                 </li>
 
                                 <li class="sub-menu-item">
-                                    <a class="sidebar-menu-link {{ request()->routeIs('user.whatsapp.ai.content.image.list') ? 'active' : '' }}" href="{{ route('user.whatsapp.ai.content.image.list') }}">
+                                    <a class="sidebar-menu-link {{ request()->routeIs('user.ai.content.image.list') ? 'active' : '' }}" href="{{ route('user.ai.content.image.list') }}">
                                         <span><i class="bi bi-image"></i></span>
                                         <p>{{ translate('Image Contents') }}</p>
                                     </a>
                                 </li>
 
                                 <li class="sub-menu-item">
-                                    <a class="sidebar-menu-link {{ request()->routeIs('user.whatsapp.ai.content.video.list') ? 'active' : '' }}" href="{{ route('user.whatsapp.ai.content.video.list') }}">
+                                    <a class="sidebar-menu-link {{ request()->routeIs('user.ai.content.video.list') ? 'active' : '' }}" href="{{ route('user.ai.content.video.list') }}">
                                         <span><i class="bi bi-camera-video"></i></span>
                                         <p>{{ translate('Video Contents') }}</p>
                                     </a>
@@ -183,7 +183,7 @@
 
                     <li class="sidemenu-item">
                         <a href="javascript:void(0)" class="sidemenu-link sidemenu-collapse
-                            @if(request()->routeIs('user.whatsapp.ai.content.image.gallery') || request()->routeIs('user.whatsapp.ai.content.video.gallery'))
+                            @if(request()->routeIs('user.ai.content.image.gallery') || request()->routeIs('user.ai.content.video.gallery'))
                                 active
                             @endif">
                             <div class="sidemenu-icon">
@@ -195,17 +195,17 @@
                             </span>
                         </a>
 
-                        <div class="side-menu-dropdown @if(request()->routeIs('user.whatsapp.ai.content.image.gallery') || request()->routeIs('user.whatsapp.ai.content.video.gallery')) show-sideMenu @endif">
+                        <div class="side-menu-dropdown @if(request()->routeIs('user.ai.content.image.gallery') || request()->routeIs('user.ai.content.video.gallery')) show-sideMenu @endif">
                             <ul class="sub-menu">
                                 <li class="sub-menu-item">
-                                    <a class="sidebar-menu-link {{ request()->routeIs('user.whatsapp.ai.content.image.gallery') ? 'active' : '' }}" href="{{ route('user.whatsapp.ai.content.image.gallery') }}">
+                                    <a class="sidebar-menu-link {{ request()->routeIs('user.ai.content.image.gallery') ? 'active' : '' }}" href="{{ route('user.ai.content.image.gallery') }}">
                                         <span><i class="bi bi-images"></i></span>
                                         <p>{{ translate('Image Gallery') }}</p>
                                     </a>
                                 </li>
 
                                 <li class="sub-menu-item">
-                                    <a class="sidebar-menu-link {{ request()->routeIs('user.whatsapp.ai.content.video.gallery') ? 'active' : '' }}" href="{{ route('user.whatsapp.ai.content.video.gallery') }}">
+                                    <a class="sidebar-menu-link {{ request()->routeIs('user.ai.content.video.gallery') ? 'active' : '' }}" href="{{ route('user.ai.content.video.gallery') }}">
                                         <span><i class="bi bi-film"></i></span>
                                         <p>{{ translate('Video Gallery') }}</p>
                                     </a>
@@ -346,7 +346,7 @@
                     </li>
 
                     <li class="sidemenu-item">
-                        <a href="{{route('user.whatsapp.ticket.list')}}" class="sidemenu-link  {{request()->routeIs('user.whatsapp.ticket.*') ? 'active' :''}}">
+                        <a href="{{route('user.ticket.list')}}" class="sidemenu-link  {{request()->routeIs('user.ticket.*') ? 'active' :''}}">
                             <div class="sidemenu-icon">
                                 <i class="bi bi-patch-question"></i>
                             </div>

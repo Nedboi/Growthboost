@@ -90,7 +90,7 @@ class NazmartIntegrationTest extends TestCase
         $this->expectException(NazmartClientException::class);
         $this->expectExceptionMessageMatches('/idempotency/i');
 
-        $client->createStore(1, 'a@example.com', 'A', 'shop', null, '');
+        $client->createStore(1, 1, 'a@example.com', 'A', null, 'Business Name', 'shop', null, null, '');
     }
 
     public function test_structured_error_is_raised_for_api_failures(): void

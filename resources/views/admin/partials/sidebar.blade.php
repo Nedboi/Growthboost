@@ -255,6 +255,40 @@
             </li>
             @endif
 
+            @if (check_permission('view_store_requests') || check_permission('view_whatsapp_requests'))
+            <li class="sidebar-menu-item">
+                <a class="sidebar-menu-link " data-bs-toggle="collapse" href="#requests" role="button" aria-expanded="false" aria-controls="requests">
+                    <span><i class="las la-box"></i></span>
+                    <p>
+                        {{ translate('Store & Connection Requests') }}
+                    </p>
+                    <small>
+                        <i class="las la-angle-down"></i>
+                    </small>
+                </a>
+                <div class="side-menu-dropdown collapse {{ sidebar_awake(['admin.store-creation.*', 'admin.whatsapp-requests.*'], 'drop_down') }} " id="requests">
+                    <ul class="sub-menu">
+                        @if (check_permission('view_store_requests'))
+                        <li class="sub-menu-item">
+                            <a href="{{ route('admin.store-creation.list') }}" class='sidebar-menu-link {{ sidebar_awake('admin.store-creation.*') }}'>
+                                <span></span>
+                                <p>{{ translate('Store Creation Requests') }}</p>
+                            </a>
+                        </li>
+                        @endif
+                        @if (check_permission('view_whatsapp_requests'))
+                        <li class="sub-menu-item">
+                            <a href="{{ route('admin.whatsapp-requests.list') }}" class='sidebar-menu-link {{ sidebar_awake('admin.whatsapp-requests.*') }}'>
+                                <span></span>
+                                <p>{{ translate('WhatsApp Connection Requests') }}</p>
+                            </a>
+                        </li>
+                        @endif
+                    </ul>
+                </div>
+            </li>
+            @endif
+
             @if (check_permission('view_report'))
             <li class="sidebar-menu-item">
                 <a class="sidebar-menu-link " data-bs-toggle="collapse" href="#report" role="button" aria-expanded="false" aria-controls="report">

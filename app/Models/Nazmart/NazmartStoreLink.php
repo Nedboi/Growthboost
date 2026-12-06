@@ -18,10 +18,15 @@ class NazmartStoreLink extends Model
     use SoftDeletes;
 
     public const STATUS_DRAFT = 'draft';
+
     public const STATUS_PROVISIONING = 'provisioning';
+
     public const STATUS_ACTIVE = 'active';
+
     public const STATUS_FAILED = 'failed';
+
     public const STATUS_PENDING_DOMAIN = 'pending_domain';
+
     public const STATUS_SUSPENDED = 'suspended';
 
     protected $fillable = [
@@ -29,6 +34,7 @@ class NazmartStoreLink extends Model
         'tenant_id',
         'user_id',
         'nazmart_tenant_id',
+        'nazmart_store_id',
         'requested_subdomain',
         'store_name',
         'storefront_url',
@@ -69,5 +75,15 @@ class NazmartStoreLink extends Model
     public function isActive(): bool
     {
         return $this->status === self::STATUS_ACTIVE && $this->nazmart_tenant_id !== null;
+    }
+
+    /**
+     * The Nazmart store identifier used when publishing to Nazmart.
+     * Falls back to the Nazmart tenant ID when a distinct store ID was not
+     * recorded during provisioning.
+     */
+    public function effectiveStoreId(): string
+    {
+        return $this->nazmart_store_id ?? $this->nazmart_tenant_id ?? '';
     }
 }

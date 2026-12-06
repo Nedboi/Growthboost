@@ -10,6 +10,7 @@ use App\Models\Admin\PaymentMethod;
 use App\Models\Nazmart\NazmartStoreLink;
 use App\Models\Package;
 use App\Models\PaymentLog;
+use App\Models\StoreCreationRequest;
 use App\Services\Nazmart\NazmartIntegrationService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -97,6 +98,17 @@ class StorePaymentController extends Controller
             'tenant_id'  => $this->user->tenant_id,
         ];
         $depositLog->save();
+
+        // Record the store creation request for admin tracking.
+        StoreCreationRequest::create([
+            'tenant_id'        => $this->user->tenant_id,
+            'user_id'          => $this->user->id,
+            'store_name'       => $validated['store_name'],
+            'requested_subdomain' => $validated['subdomain'],
+            'theme'            => $validated['theme'] ?? null,
+            'status'           => StoreCreationRequest::STATUS_PENDING,
+            'payment_trx_code' => $depositLog->trx_code,
+        ]);
 
         return $this->storePaymentConfirm($depositLog);
     }
@@ -277,6 +289,15 @@ class StorePaymentController extends Controller
         $tenant->update([
             'subscription_ends_at' => now()->addMonths($duration),
         ]);
+
+        // Mark the store creation request as completed.
+        StoreCreationRequest::where('user_id', $this->user->id)
+            ->where('tenant_id', $this->user->tenant_id)
+            ->where('status', StoreCreationRequest::STATUS_PENDING)
+            ->update([
+                'status'       => StoreCreationRequest::STATUS_COMPLETED,
+                'reviewed_at'  => now(),
+            ]);
 
         Log::info('[store-payment] Subscription activated for tenant', [
             'tenant_id' => $tenant->id,

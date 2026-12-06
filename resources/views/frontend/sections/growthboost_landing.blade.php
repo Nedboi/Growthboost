@@ -55,6 +55,64 @@
 
 
 {{-- ============================================================
+    APP INSTALL SECTION (mobile app / PWA)
+--============================================================ --}}
+<section class="gb-appinstall-section py-110 bg-light" id="app-install">
+    <div class="container">
+        <div class="row align-items-center gy-5">
+            <div class="col-lg-6 order-lg-last">
+                <div class="gb-appinstall-phone">
+                    <div class="gb-appinstall-phone-notch"></div>
+                    <div class="gb-appinstall-screen">
+                        <div class="gb-appinstall-screen-icon">
+                            <img src="{{ asset('public/pwa/icons/icon-192.png') }}" alt="GrowthBoost" width="72" height="72" class="gb-appinstall-screen-icon" />
+                        </div>
+                        <div class="gb-appinstall-screen-name">GrowthBoost AI</div>
+                        <div class="gb-appinstall-screen-sub">Your AI business assistant</div>
+                        <div class="gb-appinstall-screen-grid">
+                            <span><i class="bi bi-robot"></i><span>AI Copilot</span></span>
+                            <span><i class="bi bi-shop"></i><span>Store</span></span>
+                            <span><i class="bi bi-megaphone"></i><span>Campaigns</span></span>
+                            <span><i class="bi bi-graph-up-arrow"></i><span>Analytics</span></span>
+                        </div>
+                        <div class="gb-appinstall-homescreen">
+                            <img src="{{ asset('public/pwa/icons/icon-192.png') }}" alt="Home screen" width="56" height="56" />
+                            <em>Added to Home Screen</em>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 order-lg-first">
+                <div class="gb-appinstall-kicker" data-aos="fade-up" data-aos-duration="700">
+                    {{ translate('Get the Mobile App') }}
+                </div>
+                <h2 class="gb-appinstall-title" data-aos="fade-up" data-aos-duration="800">
+                    {{ translate('GrowthBoost, in your pocket.') }}
+                </h2>
+                <p class="gb-appinstall-text" data-aos="fade-up" data-aos-duration="900">
+                    {{ translate('Install GrowthBoost to your home screen for full-screen mode, offline support, push notifications and faster access to your dashboard — just like a native app. No app store required.') }}
+                </p>
+                <ul class="gb-appinstall-perks" data-aos="fade-up" data-aos-duration="1000">
+                    <li><i class="bi bi-check2"></i> {{ translate('One-tap install') }}</li>
+                    <li><i class="bi bi-check2"></i> {{ translate('Works offline') }}</li>
+                    <li><i class="bi bi-check2"></i> {{ translate('Push notifications') }}</li>
+                    <li><i class="bi bi-check2"></i> {{ translate('No app store download') }}</li>
+                </ul>
+                <div class="gb-appinstall-actions" data-aos="fade-up" data-aos-duration="1100">
+                    <button type="button" class="i-btn btn--lg btn--primary capsuled" data-gb-pwa-install>
+                        <i class="bi bi-download"></i> {{ translate('Install App') }}
+                    </button>
+                    <span class="gb-appinstall-note">
+                        {{ translate('Opens the browser install prompt. Already installed? It will launch in full-screen mode.') }}
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+{{-- ============================================================
     2. TRUST SECTION
 --============================================================ --}}
 <section class="gb-trust-section pb-110">

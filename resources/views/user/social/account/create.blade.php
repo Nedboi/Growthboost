@@ -103,11 +103,26 @@
 
                                         @foreach ($inputs as $key )
                                             <div class="form-inner">
-                                                <label for="{{$key}}">
-                                                    {{translate(k2t($key))}} <span class="text-danger">*</span>
-                                                </label>
-                                                <input required id="{{$key}}" type="text" name="{{$key}}"
-                                                    placeholder=' {{translate(k2t($key))}}' value="{{old('access_token')}}">
+                                                @if($key === 'company_registration' && $platform->slug === 'whatsapp')
+                                                    <label for="company_registration">
+                                                        {{translate("Company Registration Document")}} <span class="text-danger">*</span>
+                                                    </label>
+                                                    <input required id="company_registration" type="file" name="company_registration"
+                                                        accept=".pdf,.jpg,.jpeg,.png" value="{{old('company_registration')}}">
+                                                    <small class="form-text text-muted">{{translate("PDF, JPG or PNG. Max 5MB.")}}</small>
+                                                @elseif(in_array($key, ['phone_id', 'access_token', 'waba_id']) && $platform->slug === 'whatsapp')
+                                                    <label for="{{$key}}">
+                                                        {{translate(k2t($key))}}
+                                                    </label>
+                                                    <input id="{{$key}}" type="text" name="{{$key}}"
+                                                        placeholder=' {{translate(k2t($key))}}' value="{{old($key)}}">
+                                                @else
+                                                    <label for="{{$key}}">
+                                                        {{translate(k2t($key))}} <span class="text-danger">*</span>
+                                                    </label>
+                                                    <input required id="{{$key}}" type="text" name="{{$key}}"
+                                                        placeholder=' {{translate(k2t($key))}}' value="{{old('access_token')}}">
+                                                @endif
                                             </div>
                                         @endforeach
                                     @endif

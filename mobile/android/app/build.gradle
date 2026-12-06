@@ -1,0 +1,123 @@
+apply plugin: "com.android.application"
+apply plugin: "com.facebook.react"
+
+// Enable Hermes for faster startup and smaller bundle size.
+project.ext.react = [
+    entryFile: "index.js",
+    enableHermes: true,
+    hermesFlags: ["-O", "-output-source-map"],
+]
+
+apply from: "../../node_modules/react-native/react.gradle"
+
+/**
+ * Set this to true to create two separate APKs instead of one:
+ *   - An APK that only works on ARM devices
+ *   - An APK that only works on x86 devices
+ * The advantage is the size of each APK is reduced by about 4MB.
+ */
+def enableSeparateBuildPerCPUArchitecture = false
+
+/**
+ * Run Proguard to shrink the Java bytecode in release builds.
+ */
+def enableProguardInReleaseBuilds = false
+
+/**
+ * The preferred build flavor of JavaScriptCore.
+ *
+ * For example, to use the international variant, you can use:
+ * `def jscFlavor = 'org.webkit:android-jsc-intl:+'`
+ *
+ * The international variant includes ICU i18n library and is needed
+ * if you need to support non-english languages.
+ *
+ * See https://github.com/facebook/react-native/releases/tag/v0.73.0
+ * for more information on JSC and WebKit variants.
+ */
+def jscFlavor = 'org.webkit:android-jsc:+'
+
+/**
+ * Whether to enable the Hermes VM.
+ */
+def enableHermes = project.ext.react.get("enableHermes", true);
+
+android {
+    namespace "com.growthboost.app"
+    compileSdkVersion rootProject.ext.compileSdkVersion
+
+    namespace "com.growthboost.app"
+    defaultConfig {
+        applicationId "com.growthboost.app"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode 1
+        versionName "1.0.0"
+        multiDexEnabled true
+    }
+    splits {
+        abi {
+            reset()
+            enable enableSeparateBuildPerCPUArchitecture
+            universalApk false  // If true, also generate a universal APK
+            exclude "armeabi-v7a", "arm64-v8a", "x86", "x86_64"
+        }
+    }
+    signingConfigs {
+        debug {
+            storeFile file("debug.keystore")
+            storePassword "android"
+            keyAlias "androiddebugkey"
+            keyPassword "android"
+        }
+    }
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+        }
+        release {
+            signingConfig signingConfigs.debug
+            minifyEnabled enableProguardInReleaseBuilds
+            proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    if (enableHermes) {
+        hermesEnabled true
+    }
+    packagingOptions {
+        pickFirst "**/libc++_shared.so"
+    }
+}
+
+dependencies {
+    implementation "com.facebook.react:react-android"
+    implementation "androidx.multidex:multidex:2.0.1"
+    implementation "com.facebook.soloader:soloader:0.10.1"
+    if (enableHermes) {
+        implementation("com.facebook.react:hermes-android")
+    } else {
+        implementation jscFlavor
+    }
+    implementation project(':react-native-webview')
+    implementation project(':react-native-safe-area-context')
+    implementation project(':react-native-share')
+    implementation project(':react-native-toast-message')
+    implementation project(':react-native-netinfo')
+    implementation project(':react-native-background-timer')
+    implementation project(':react-native-device-info')
+}
+
+apply from: file("../../node_modules/@react-native-community/cli-platform-android/native_modules.gradle"); applyNativeModulesAppBuildGradle(project)
+
+if (enableHermes) {
+    apply from: "../../node_modules/hermes-engine/Hermes.gradle"
+}
+
+/**
+ * Run Proguard to shrink the Java bytecode in release builds.
+ */
+def enableProguardInReleaseBuilds = false

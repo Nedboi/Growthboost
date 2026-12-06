@@ -42,34 +42,58 @@ class NazmartClient
     public function provisionAccount(int $gbUserId, string $email, string $name, string $idempotencyKey): array
     {
         return $this->request('POST', '/api/integration/v1/accounts/provision', [
-            'growthboost_user_id' => $gbUserId,
+            'source_application' => 'growthboost',
+            'external_user_id' => $gbUserId,
             'email' => $email,
             'name' => $name,
         ], ['idempotency_key' => $idempotencyKey, 'timeout' => 'request']);
     }
 
-    public function createStore(int $gbUserId, string $email, string $name, string $subdomain, ?string $theme, string $idempotencyKey): array
-    {
+    /**
+     * Request store provisioning from Nazmart using the generalized
+     * integration payload (source_application, external_user_id, …).
+     */
+    public function createStore(
+        int $gbUserId,
+        ?int $gbTenantId,
+        string $email,
+        string $name,
+        ?string $phone,
+        string $businessName,
+        string $subdomain,
+        ?string $businessCategory,
+        ?string $theme,
+        string $idempotencyKey,
+        ?string $callbackUrl = null
+    ): array {
         return $this->request('POST', '/api/integration/v1/stores', [
-            'growthboost_user_id' => $gbUserId,
-            'email' => $email,
-            'name' => $name,
-            'subdomain' => $subdomain,
-            'theme' => $theme,
+            'source_application' => 'growthboost',
+            'external_user_id' => $gbUserId,
+            'external_tenant_id' => $gbTenantId,
+            'owner_name' => $name,
+            'owner_email' => $email,
+            'owner_phone' => $phone,
+            'business_name' => $businessName,
+            'preferred_store_slug' => $subdomain,
+            'business_category' => $businessCategory,
+            'callback_url' => $callbackUrl,
+            'idempotency_key' => $idempotencyKey,
         ], ['idempotency_key' => $idempotencyKey, 'timeout' => 'provisioning']);
     }
 
     public function getStore(int $gbUserId, string $store): array
     {
         return $this->request('GET', '/api/integration/v1/stores/' . rawurlencode($store), [
-            'growthboost_user_id' => $gbUserId,
+            'source_application' => 'growthboost',
+            'external_user_id' => $gbUserId,
         ]);
     }
 
     public function listStores(int $gbUserId): array
     {
         return $this->request('GET', '/api/integration/v1/stores', [
-            'growthboost_user_id' => $gbUserId,
+            'source_application' => 'growthboost',
+            'external_user_id' => $gbUserId,
         ]);
     }
 
@@ -83,7 +107,7 @@ class NazmartClient
         return $this->request(
             'POST',
             '/api/integration/v1/stores/' . rawurlencode($store) . '/products',
-            array_merge(['growthboost_user_id' => $gbUserId], $product),
+            array_merge(['source_application' => 'growthboost', 'external_user_id' => $gbUserId], $product),
             ['idempotency_key' => $idempotencyKey, 'timeout' => 'request']
         );
     }
@@ -93,7 +117,7 @@ class NazmartClient
         return $this->request(
             'GET',
             '/api/integration/v1/stores/' . rawurlencode($store) . '/products',
-            array_merge(['growthboost_user_id' => $gbUserId], $query)
+            array_merge(['source_application' => 'growthboost', 'external_user_id' => $gbUserId], $query)
         );
     }
 
@@ -102,7 +126,7 @@ class NazmartClient
         return $this->request(
             'GET',
             '/api/integration/v1/stores/' . rawurlencode($store) . '/orders',
-            array_merge(['growthboost_user_id' => $gbUserId], $query)
+            array_merge(['source_application' => 'growthboost', 'external_user_id' => $gbUserId], $query)
         );
     }
 
@@ -111,16 +135,17 @@ class NazmartClient
         return $this->request(
             'GET',
             '/api/integration/v1/stores/' . rawurlencode($store) . '/analytics',
-            array_merge(['growthboost_user_id' => $gbUserId], $query)
+            array_merge(['source_application' => 'growthboost', 'external_user_id' => $gbUserId], $query)
         );
     }
 
     public function issueSsoTicket(int $gbUserId, ?string $store = null): array
     {
         return $this->request('POST', '/api/integration/v1/sso/ticket', [
-            'growthboost_user_id' => $gbUserId,
+            'source_application' => 'growthboost',
+            'external_user_id' => $gbUserId,
             'store' => $store,
-        ], ['timeout' => 'request']);
+        ], ['idempotency_key' => 'sso:' . $gbUserId . ':' . (string) Str::uuid(), 'timeout' => 'request']);
     }
 
     /**
@@ -147,9 +172,6 @@ class NazmartClient
         $backoffMs = (int) config('nazmart.retries.backoff_ms', 400);
 
         $url = rtrim((string) config('nazmart.base_url'), '/') . $path;
-        // Query parameters belong in the URL for GET requests; mutation bodies
-        // are sent as JSON. Including them in a POST URL would break URL-based
-        // Http::fake matching and signature verification.
         if ($query !== [] && strtoupper($method) === 'GET') {
             $url .= (str_contains($path, '?') ? '&' : '?') . http_build_query($query);
         }
@@ -220,7 +242,6 @@ class NazmartClient
             } catch (NazmartClientException $e) {
                 throw $e;
             } catch (\Throwable $e) {
-                // Network-level failure (DNS, refused, timeout).
                 $exception = new NazmartClientException(
                     'Nazmart API unreachable: ' . $e->getMessage(),
                     null,
@@ -264,4 +285,3 @@ class NazmartClient
         return (int) config('nazmart.timeouts.' . $spec, 30);
     }
 }
-

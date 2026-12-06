@@ -57,8 +57,11 @@ class TenantWhatsappSettings extends Model
         'preferred_language',
         'api_key',
         'phone_id',
+        'account_type',
+        'phone_number',
         'waba_id',
         'access_token',
+        'company_registration_path',
         'token_expires_at',
         'webhook_status',
         'webhook_subscribed_at',
@@ -91,6 +94,7 @@ class TenantWhatsappSettings extends Model
         'disconnection_reason',
         'onboarding_correlation_id',
         'whatsapp_subscription_expires_at',
+        'admin_notes',
     ];
 
     protected $casts = [
@@ -110,6 +114,12 @@ class TenantWhatsappSettings extends Model
         'disconnected_at' => 'datetime',
         'verification_attempts' => 'integer',
         'whatsapp_subscription_expires_at' => 'datetime',
+    ];
+
+    public const ACCOUNT_TYPES = [
+        'profile' => 'Profile',
+        'business' => 'Business',
+        'enterprise' => 'Enterprise',
     ];
 
     public const VERIFICATION_STATUSES = [

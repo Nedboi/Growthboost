@@ -17,3 +17,10 @@ yarn-error.log
 /.fleet
 /.idea
 /.vscode
+
+.env
+.envlocal
+.env.backup
+.env.production
+/storage/framework/
+*.code-workspace

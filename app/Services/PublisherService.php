@@ -16,6 +16,7 @@ class PublisherService
         'twitter' => \App\Http\Services\Account\twitter\Account::class,
         'tiktok' => \App\Http\Services\Account\tiktok\Account::class,
         'youtube' => \App\Http\Services\Account\youtube\Account::class,
+        'whatsapp' => \App\Http\Services\Account\whatsapp\Account::class,
     ];
 
     public function publishToAllPlatforms(Content $content, array $platforms): Collection

@@ -118,9 +118,18 @@ class NazmartIntegrationService
      * Create the store link row and dispatch the provisioning job.
      * The unique idempotency key makes repeated clicks/jobs a no-op.
      */
-    public function requestStoreCreation(User $user, string $storeName, string $subdomain, ?string $theme): NazmartStoreLink
-    {
-        $tenantId = (int) $user->tenant_id;
+    public function requestStoreCreation(
+        User $user,
+        string $storeName,
+        string $subdomain,
+        ?string $theme,
+        ?int $tenantId = null,
+        ?string $phone = null,
+        ?string $businessCategory = null,
+        ?string $callbackUrl = null,
+        ?string $businessName = null
+    ): NazmartStoreLink {
+        $tenantId = $tenantId ?? (int) $user->tenant_id;
 
         $idempotencyKey = 'store:' . $tenantId . ':' . strtolower($subdomain);
 
@@ -138,6 +147,10 @@ class NazmartIntegrationService
             'tenant_id' => $tenantId,
             'user_id' => $user->id,
             'store_name' => $storeName,
+            'business_name' => $businessName ?? $storeName,
+            'phone' => $phone,
+            'business_category' => $businessCategory,
+            'callback_url' => $callbackUrl,
             'requested_subdomain' => strtolower(trim($subdomain)),
             'status' => NazmartStoreLink::STATUS_PROVISIONING,
             'idempotency_key' => $idempotencyKey,

@@ -59,6 +59,13 @@ class NazmartStoreController extends Controller
             return back()->with(response_status(translate('A business workspace is required before creating a store.'), 'error'));
         }
 
+        // Subscription gate: active subscription required before store creation.
+        $tenant = $this->user->tenant;
+        if (! $tenant || ! $tenant->hasActiveSubscription()) {
+            return redirect()->route('plan')
+                ->with('warning', translate('You need an active subscription before creating a store. Please choose a plan first.'));
+        }
+
         // Store creation requires payment first — redirect to the payment page.
         return redirect()->route('store.payment.create');
     }
@@ -80,6 +87,10 @@ class NazmartStoreController extends Controller
 
         $validated = $request->validate([
             'store_name' => ['required', 'string', 'max:100'],
+            'business_name' => ['required', 'string', 'max:100'],
+            'phone' => ['nullable', 'string', 'max:64'],
+            'business_category' => ['nullable', 'string', 'max:64'],
+            'callback_url' => ['nullable', 'url', 'max:500'],
             'subdomain' => ['required', 'string', 'min:3', 'max:50', 'regex:/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/'],
             'theme' => ['nullable', 'string', 'max:64'],
         ], [
@@ -99,6 +110,11 @@ class NazmartStoreController extends Controller
             $validated['store_name'],
             $validated['subdomain'],
             $validated['theme'] ?? null,
+            (int) $this->user->tenant_id,
+            $validated['phone'] ?? null,
+            $validated['business_category'] ?? null,
+            $validated['callback_url'] ?? null,
+            $validated['business_name'],
         );
 
         return redirect()

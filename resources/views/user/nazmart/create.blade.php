@@ -3,13 +3,13 @@
 @section('content')
     <div class="i-card-md" style="max-width:720px;">
         <div class="card-header">
-            <h4 class="card-title">{{ translate('Create Store / Website') }}</h4>
+            <h4 class="card-title">{{ translate('Create Your Nazmart Store') }}</h4>
             <a href="{{ route('user.nazmart.store.index') }}" class="i-btn btn--sm light circle">
-                <i class="bi bi-arrow-left"></i> {{ translate('Back') }}
+                <i class="bi bi-arrow-left"></i> {{ translate('Back to My Stores') }}
             </a>
         </div>
         <div class="card-body">
-            <p class="text-muted">{{ translate('Your store will be powered by Nazmart. We will prepare the website, theme and dashboard for you automatically.') }}</p>
+            <p class="text-muted">{{ translate('Your store will be created on Nazmart and powered by its ecommerce engine. GrowthBoost does not create a second store engine.') }}</p>
 
             @if ($errors->any())
                 <div class="alert alert-danger">
@@ -21,37 +21,72 @@
                 </div>
             @endif
 
-            @if($themeError)
-                <div class="alert alert-warning">{{ $themeError }}</div>
-            @endif
-
             <form method="POST" action="{{ route('user.nazmart.store.store') }}" id="nazmartStoreForm">
                 @csrf
+
+                <!-- Prepopulated from GrowthBoost account (read-only context) -->
                 <div class="mb-3">
-                    <label class="form-label">{{ translate('Store / Business name') }} <span class="text-danger">*</span></label>
-                    <input type="text" name="store_name" id="store_name" value="{{ old('store_name') }}" class="form-control" maxlength="100" required />
+                    <label class="form-label">{{ translate('Your name') }}</label>
+                    <input type="text" name="owner_name" id="owner_name" value="{{ old('owner_name', auth_user('web')->name ?? '') }}" class="form-control" maxlength="191" readonly />
+                    <small class="text-muted">{{ translate('Prepopulated from your GrowthBoost account.') }}</small>
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label">{{ translate('Store address (subdomain)') }} <span class="text-danger">*</span></label>
+                    <label class="form-label">{{ translate('Your email') }} <span class="text-danger">*</span></label>
+                    <input type="email" name="owner_email" id="owner_email" value="{{ old('owner_email', auth_user('web')->email ?? '') }}" class="form-control" maxlength="191" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">{{ translate('Your phone') }}</label>
+                    <input type="tel" name="owner_phone" id="owner_phone" value="{{ old('owner_phone') }}" class="form-control" maxlength="64" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">{{ translate('Business name') }} <span class="text-danger">*</span></label>
+                    <input type="text" name="business_name" id="business_name" value="{{ old('business_name') }}" class="form-control" maxlength="191" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">{{ translate('Business category') }}</label>
+                    <select name="business_category" id="business_category" class="form-select">
+                        <option value="">{{ translate('Select a category') }}</option>
+                        <option value="supermarket" @selected(old('business_category') === 'supermarket')>{{ translate('Supermarket') }}</option>
+                        <option value="pharmacy" @selected(old('business_category') === 'pharmacy')>{{ translate('Pharmacy') }}</option>
+                        <option value="general-retail" @selected(old('business_category') === 'general-retail')>{{ translate('General Retail') }}</option>
+                        <option value="fashion" @selected(old('business_category') === 'fashion')>{{ translate('Fashion') }}</option>
+                        <option value="electronics" @selected(old('business_category') === 'electronics')>{{ translate('Electronics') }}</option>
+                        <option value="other" @selected(old('business_category') === 'other')>{{ translate('Other') }}</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">{{ translate('Preferred store name / slug') }} <span class="text-danger">*</span></label>
                     <div class="input-group">
-                        <input type="text" name="subdomain" id="subdomain" value="{{ old('subdomain') }}" class="form-control" pattern="[a-z0-9](?:[a-z0-9-]*[a-z0-9])?" minlength="3" maxlength="50" required />
-                        <span class="input-group-text" id="domainSuffix">{{ parse_url(config('nazmart.base_url') ?? '', PHP_URL_HOST) ? '.' . parse_url(config('nazmart.base_url'), PHP_URL_HOST) : '' }}</span>
+                        <input type="text" name="preferred_store_slug" id="preferred_store_slug" value="{{ old('preferred_store_slug') }}" class="form-control" maxlength="64" required />
+                        <span class="input-group-text" id="domainSuffix">
+                            @php
+                                $host = parse_url(config('nazmart.base_url') ?? '', PHP_URL_HOST);
+                                echo $host ? '.' . $host : '';
+                            @endphp
+                        </span>
                     </div>
-                    <small class="text-muted">{{ translate('Lowercase letters, numbers and hyphens only. This cannot be changed easily later.') }}</small>
+                    <small class="text-muted">{{ translate('Lowercase letters, numbers and hyphens only. This becomes your store URL and cannot be changed easily later.') }}</small>
                 </div>
 
                 <div class="mb-3">
                     <label class="form-label">{{ translate('Theme') }}</label>
+                    @php
+                        $themes = $themes ?? collect();
+                    @endphp
                     @if(count($themes) > 0)
-                        <select name="theme" class="form-select">
+                        <select name="theme" id="theme" class="form-select">
                             <option value="">{{ translate('Default theme') }}</option>
                             @foreach($themes as $theme)
                                 <option value="{{ $theme->slug }}" @selected(old('theme') === $theme->slug)>{{ $theme->title ?: $theme->slug }}</option>
                             @endforeach
                         </select>
                     @else
-                        <input type="text" name="theme" value="{{ old('theme') }}" class="form-control" placeholder="{{ translate('Theme unavailable — leave empty for default') }}" />
+                        <input type="text" name="theme" id="theme" value="{{ old('theme') }}" class="form-control" placeholder="{{ translate('Theme unavailable — leave empty for default') }}" />
                     @endif
                 </div>
 
@@ -67,19 +102,19 @@
 @push('script-include')
     <script nonce="{{ csp_nonce() }}">
         (function () {
-            // Live slug preview from the store name + guard against double submits.
-            var name = document.getElementById('store_name');
-            var sub = document.getElementById('subdomain');
+            // Live slug preview from the business name.
+            var bizName = document.getElementById('business_name');
+            var sub = document.getElementById('preferred_store_slug');
             var touched = false;
 
             if (sub) {
                 sub.addEventListener('input', function () { touched = true; });
             }
 
-            if (name && sub) {
-                name.addEventListener('input', function () {
+            if (bizName && sub) {
+                bizName.addEventListener('input', function () {
                     if (touched) return;
-                    sub.value = name.value.toLowerCase().trim()
+                    sub.value = bizName.value.toLowerCase().trim()
                         .replace(/[^a-z0-9\s-]/g, '')
                         .replace(/[\s-]+/g, '-')
                         .replace(/^-+|-+$/g, '')
@@ -87,12 +122,13 @@
                 });
             }
 
+            // Disable double submits with loading state.
             var form = document.getElementById('nazmartStoreForm');
             var submit = document.getElementById('nazmartStoreSubmit');
             if (form && submit) {
                 form.addEventListener('submit', function () {
                     submit.disabled = true;
-                    submit.innerHTML = '{{ translate("Provisioning…") }}';
+                    submit.innerHTML = '{{ translate("Provisioning your store…") }} <i class="bi bi-hourglass-split"></i>';
                 });
             }
         })();

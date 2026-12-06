@@ -670,6 +670,23 @@ Route::middleware([
             Route::get('/{integration}/health', 'health')->name('health');
         });
 
+        /** Store Creation Requests */
+        Route::controller(\App\Http\Controllers\Admin\StoreCreationRequestController::class)
+            ->name('store-creation.')->prefix('store-creation/')->group(function () {
+            Route::get('/', 'index')->name('list');
+            Route::get('/{request}', 'show')->name('show');
+            Route::post('/{request}/approve', 'approve')->name('approve');
+            Route::post('/{request}/reject', 'reject')->name('reject');
+        });
+
+        /** WhatsApp Connection Requests */
+        Route::controller(\App\Http\Controllers\Admin\WhatsappRequestController::class)
+            ->name('whatsapp-requests.')->prefix('whatsapp-requests/')->group(function () {
+            Route::get('/', 'index')->name('list');
+            Route::get('/{request}', 'show')->name('show');
+            Route::post('/{request}/approve', 'approve')->name('approve');
+            Route::post('/{request}/reject', 'reject')->name('reject');
+        });
 
     });
 

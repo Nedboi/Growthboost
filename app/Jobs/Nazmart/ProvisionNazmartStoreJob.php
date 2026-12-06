@@ -2,7 +2,6 @@
 
 namespace App\Jobs\Nazmart;
 
-use App\Models\Nazmart\NazmartIdentityLink;
 use App\Models\Nazmart\NazmartStoreLink;
 use App\Models\User;
 use App\Services\Nazmart\NazmartClientException;
@@ -59,11 +58,16 @@ class ProvisionNazmartStoreJob implements ShouldQueue
 
             $data = $service->client()->createStore(
                 $user->id,
+                (int) $link->tenant_id,
                 (string) $user->email,
                 (string) $user->name,
+                $link->phone ?? null,
+                $link->business_name ?? $link->store_name,
                 $subdomain,
+                $link->business_category ?? null,
                 $link->theme,
                 $link->idempotency_key,
+                $link->callback_url ?? null,
             );
 
             $status = $data['status'] ?? 'provisioning';

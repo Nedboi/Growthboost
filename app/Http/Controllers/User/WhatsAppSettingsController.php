@@ -9,10 +9,10 @@ use App\Models\Tenant;
 use App\Models\TenantWhatsappSettings;
 use App\Models\WhatsappConversation;
 use App\Services\AI\Workforce\WorkerSettingsService;
-use App\Services\WhatsApp\WhatsAppCloudApiService;
 use App\Services\WhatsApp\WhatsAppConversationService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 
 /**
@@ -154,6 +154,11 @@ class WhatsAppSettingsController extends Controller
     /**
      * Connect (or update) the tenant's WhatsApp Cloud API credentials.
      * Credentials are entered ONLY here — never in chat messages.
+     *
+     * Flow:
+     * 1. Subscription gate — active WhatsApp Business subscription required.
+     * 2. Save as PENDING request (not yet connected).
+     * 3. Admin reviews, sets up WABA on Meta, then approves → connection goes active.
      */
     public function store(Request $request)
     {
@@ -176,50 +181,47 @@ class WhatsAppSettingsController extends Controller
         }
 
         $validator = Validator::make($request->all(), [
+            'account_type' => 'required|string|in:profile,business,enterprise',
             'phone_id' => 'required|string|max:64',
+            'phone_number' => 'required|string|max:32',
             'api_key' => 'required|string|max:500',
             'waba_id' => 'nullable|string|max:64',
             'access_token' => 'nullable|string|max:2000',
             'business_number' => 'nullable|string|max:32',
             'display_name' => 'nullable|string|max:191',
+            'company_registration' => 'required|file|mimes:pdf,jpg,jpeg,png|max:5120',
         ]);
 
         if ($validator->fails()) {
             return back()->withErrors($validator)->withInput();
         }
 
-        // Validate credentials against Meta BEFORE saving
-        $tempConnection = new TenantWhatsappSettings([
-            'phone_id' => $request->string('phone_id'),
-            'access_token' => $request->input('access_token'),
-            'waba_id' => $request->input('waba_id'),
-        ]);
-
-        $api = new WhatsAppCloudApiService($tempConnection);
-        $validation = $api->validateCredentials();
-
-        if (!$validation['valid']) {
-            $errorMsg = 'WhatsApp connection failed: ' . ($validation['details'] ?? $validation['error']);
-            return $request->expectsJson()
-                ? response()->json(['error' => $validation['error'], 'details' => $validation['details'] ?? null], 422)
-                : back()->with('error', $errorMsg)->withInput();
+        // Upload company registration document
+        $registrationPath = null;
+        if ($request->hasFile('company_registration')) {
+            $registrationPath = $request->file('company_registration')->store('company-registrations', 'public');
         }
 
+        // Save as PENDING request — admin must review and approve before connection goes live.
         $connection = $tenant->whatsappConnections()
             ->where('phone_id', $request->string('phone_id')->toString())
             ->first();
 
         $attributes = [
             'phone_id' => $request->string('phone_id')->toString(),
+            'account_type' => $request->string('account_type'),
+            'phone_number' => $request->input('phone_number'),
             'api_key' => $request->string('api_key')->toString(),
             'waba_id' => $request->input('waba_id'),
             'access_token' => $request->input('access_token'),
-            'business_number' => $validation['display_phone_number'] ?? $request->input('business_number'),
-            'display_name' => $validation['verified_name'] ?? $request->input('display_name') ?? $tenant->company_name,
-            'is_connected' => true,
-            'verification_status' => 'verified',
+            'business_number' => $request->input('business_number'),
+            'company_registration_path' => $registrationPath,
+            'display_name' => $request->input('display_name') ?? $tenant->company_name,
+            'is_connected' => false,
+            'verification_status' => 'pending',
             'webhook_status' => 'pending',
-            'connected_at' => now(),
+            'onboarding_state' => 'onboarding_started',
+            'connected_at' => null,
         ];
 
         if ($connection) {
@@ -231,9 +233,10 @@ class WhatsAppSettingsController extends Controller
         return $request->expectsJson()
             ? response()->json([
                 'connection' => $this->presentConnection($connection->refresh()),
-                'validation' => $validation,
+                'status' => 'pending_admin_review',
+                'message' => translate('Your WhatsApp credentials have been submitted for admin review. You will be notified once approved.'),
             ])
-            : back()->with('success', translate('WhatsApp account connected successfully.'));
+            : back()->with('success', translate('Your WhatsApp credentials have been submitted for admin review. You will be notified once approved.'));
     }
 
     /**

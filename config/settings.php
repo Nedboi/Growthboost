@@ -513,6 +513,18 @@ return [
             'view_option'   => StatusEnum::true->status(),
             'is_feature'    => StatusEnum::true->status()
 
+        ],
+        'whatsapp' => [
+            'name'       => "WhatsApp",
+            'credential' => [
+                'client_id'        => '@@',
+                'client_secret'     => '@@',
+                'app_version'       => 'v22.0',
+                'graph_api_url'     => 'https://graph.facebook.com',
+            ],
+            'is_integrated' => StatusEnum::true->status(),
+            'unofficial'    => StatusEnum::true->status(),
+            'is_feature'    => StatusEnum::true->status()
         ]
 
     ],
@@ -544,6 +556,14 @@ return [
             'client_secret',
             'access_token',
             'refresh_token'
+        ],
+        "whatsapp" => [
+            'business_name',
+            'phone_id',
+            'phone_number',
+            'access_token',
+            'waba_id',
+            'company_registration'
         ]
     ]
 
