@@ -26,3 +26,4 @@ yarn-error.log
 *.code-workspace
 *.rar
 BeePost v2.2 Nulled.rar
+app/Http/Services/Gateway/stripe/stripe-php/
